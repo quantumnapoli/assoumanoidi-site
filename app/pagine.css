@@ -1001,28 +1001,70 @@
   background: var(--oro);
 }
 
-/* indice delle norme: 7 voci non riempiono la griglia, e con il fondo-linea
-   dell'indice dello statuto le caselle vuote sembrano un pannello chiaro.
-   Qui le linee sono bordi delle celle, quindi il vuoto resta vuoto. */
+/* indice delle norme: schede separate, tutte uguali — numero in un tondo,
+   titolo e freccia; le voci senza numero hanno un punto d'oro al suo posto. */
 .au-riv-indice {
-  gap: 0;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
   background: transparent;
   border: none;
-  border-top: 1px solid var(--linea-i);
-  border-left: 1px solid var(--linea-i);
   border-radius: 0;
+  overflow: visible;
 }
 .au-riv-indice a {
-  border-right: 1px solid var(--linea-i);
-  border-bottom: 1px solid var(--linea-i);
-  background: transparent;
+  position: relative;
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+  min-height: 72px;
+  padding: 14px 44px 14px 16px;
+  background: rgba(244, 244, 244, 0.03);
+  border: 1px solid var(--linea-i);
+  border-radius: 14px;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.au-riv-indice a::after {
+  content: "→";
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--oro);
+  opacity: 0.55;
+  transition: opacity 0.2s, right 0.2s;
 }
 .au-riv-indice a:hover {
-  background: rgba(244, 244, 244, 0.04);
+  background: rgba(244, 244, 244, 0.06);
+  border-color: rgba(212, 162, 58, 0.55);
+  transform: translateY(-2px);
 }
-/* le voci senza numero tengono comunque lo spazio dell'etichetta */
+.au-riv-indice a:hover::after {
+  opacity: 1;
+  right: 12px;
+}
 .au-riv-indice em {
-  min-height: 1.2em;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 162, 58, 0.5);
+  background: rgba(212, 162, 58, 0.08);
+  font-size: 13px;
+  letter-spacing: 0;
+  color: var(--oro);
+}
+.au-riv-indice em:empty::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--oro);
+}
+.au-riv-indice span {
+  font-size: 15px;
+  color: var(--su-inchiostro);
 }
 
 /* sulla landing: i due rimandi sotto la CTA della rivista */
