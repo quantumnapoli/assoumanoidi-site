@@ -105,6 +105,8 @@ export type RigaDirectory = {
   sitoVerificato: boolean;
   sulMercato: boolean;
   paese: string;
+  /** paesi con il nome italiano dei dati (per la mappa), uno o due */
+  paeseIt: string[];
   area: string;
   tipo: string;
   stadio: string;
@@ -125,6 +127,7 @@ export function vista(s: Produttore, l: Lingua): RigaDirectory {
     sitoVerificato: s.sitoVerificato,
     sulMercato: s.stadio === "Sul mercato",
     paese: en ? s.paese.split(" / ").map((p) => tr(PAESE, p)).join(" / ") : s.paese,
+    paeseIt: s.paese.split(" / ").map((p) => p.trim()).filter(Boolean),
     area: en ? tr(AREA, s.area) : s.area,
     tipo: en ? tr(TIPO, s.tipo) : s.tipo,
     stadio: en ? tr(STADIO, s.stadio) : s.stadio,

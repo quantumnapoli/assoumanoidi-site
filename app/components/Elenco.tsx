@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import type { DIRECTORY } from "../contenuti";
 import type { RigaDirectory } from "../societa-en";
+import { MappaAziende } from "./MappaAziende";
 
 /**
  * Elenco filtrabile dei costruttori (pagina /directory).
@@ -33,6 +34,7 @@ export function Elenco({
   const [area, setArea] = useState(TUTTE);
   const [stadio, setStadio] = useState(TUTTE);
   const [tipo, setTipo] = useState(TUTTE);
+  const [paese, setPaese] = useState<string | null>(null);
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const aree = useMemo(() => unici((s) => s.area), [righe]);
@@ -47,6 +49,7 @@ export function Elenco({
       if (area !== TUTTE && s.area !== area) return false;
       if (stadio !== TUTTE && s.stadio !== stadio) return false;
       if (tipo !== TUTTE && s.tipo !== tipo) return false;
+      if (paese && !s.paeseIt.includes(paese)) return false;
       if (!q) return true;
       return [s.nome, s.paese, s.area, s.tipo, s.stadio, ...s.modelli, ...s.usi]
         .join(" ")
@@ -56,12 +59,22 @@ export function Elenco({
     // chi ha il premium in corso sta in cima, in ordine alfabetico; gli altri seguono nell'ordine di prima (già alfabetico)
     const premium = trovate.filter((s) => s.premium).sort((a, b) => a.nome.localeCompare(b.nome, "it", { sensitivity: "base" }));
     return [...premium, ...trovate.filter((s) => !s.premium)];
-  }, [righe, cerca, area, stadio, tipo]);
+  }, [righe, cerca, area, stadio, tipo, paese]);
 
-  const filtrato = area !== TUTTE || stadio !== TUTTE || tipo !== TUTTE || cerca.trim() !== "";
+  const filtrato = area !== TUTTE || stadio !== TUTTE || tipo !== TUTTE || cerca.trim() !== "" || !!paese;
 
   return (
     <>
+      <MappaAziende
+        righe={righe}
+        scelto={paese}
+        lingua={lingua}
+        onScegli={(p) => {
+          setPaese(p);
+          // dopo la scelta si scende all'elenco filtrato
+          if (p) document.querySelector(".au-dir-conta")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }}
+      />
       <div className="au-dir-attrezzi">
         <label className="au-dir-cerca">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
@@ -118,6 +131,7 @@ export function Elenco({
               setArea(TUTTE);
               setStadio(TUTTE);
               setTipo(TUTTE);
+              setPaese(null);
             }}
           >
             {t.azzera}
