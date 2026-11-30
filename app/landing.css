@@ -100,6 +100,8 @@
   font-size: clamp(23px, 3.4vw, 36px);
   letter-spacing: -0.03em;
   will-change: transform;
+  /* nascoste finché l'animazione non le posiziona: prima stavano tutte e tre impilate */
+  visibility: hidden;
 }
 
 /* --------------------------------------------------------------------------
@@ -463,7 +465,7 @@ div[id] {
   margin: 26px 0 40px;
 }
 .au-perche-corpo {
-  max-width: var(--misura);
+  max-width: 70%;
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -2677,4 +2679,20 @@ div[id] {
 }
 .au-statica .au-rete-griglia {
   gap: 10px;
+}
+
+.au-riv-copertina { position: relative; }
+.au-riv-bozza {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(8, 14, 26, 0.82);
+  border: 1px solid rgba(226, 183, 90, 0.6);
+  color: #e2b75a;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }

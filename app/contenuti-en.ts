@@ -37,6 +37,7 @@ export const NAV = (r: Rotte): VoceNav[] => [
       { testo: "Humanoide, issue 1", href: r.rivista },
       { testo: "Author guidelines", href: r.normeAutori.href },
       { testo: "Colophon", href: r.colophon.href },
+      { testo: "HumanoidOnline.com", href: "https://humanoideonline.com", esterno: true },
     ],
   },
 ];
@@ -292,6 +293,7 @@ export const RIVISTA = {
   sito: "Humanoide online",
   ariaNav: "The journal",
   altCopertina: (numero: string, periodo: string) => `Cover of Humanoide ${numero}, ${periodo}`,
+  copertinaProva: "Draft cover — not final",
   uscita: "Issue 1 comes out in March",
   cta: "Subscribe to receive it",
   numeroUno: {

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { SOCIETA, SOCIETA_CONTI } from "../societa";
 import { vista } from "../societa-en";
 import { daFile } from "../dati";
@@ -277,9 +278,9 @@ export function Home({ lingua }: { lingua: Lingua }) {
 
           <div className="au-soc-piede">
             <span className="au-soc-nota">{SOCIETA_TESTI.nota}</span>
-            <a className="btn btn-sm btn-linea" href={ROTTE.directory.href}>
+            <Link className="btn btn-sm btn-linea" href={ROTTE.directory.href} prefetch>
               {SOCIETA_TESTI.apri}
-            </a>
+            </Link>
             <span className="au-soc-nota">{SOCIETA_TESTI.oro}</span>
           </div>
         </section>
@@ -595,6 +596,7 @@ export function Home({ lingua }: { lingua: Lingua }) {
                   loading="lazy"
                   decoding="async"
                 />
+                <figcaption className="au-riv-bozza">{RIVISTA.copertinaProva}</figcaption>
               </figure>
 
               <div className="au-riv-lato">
@@ -633,17 +635,6 @@ export function Home({ lingua }: { lingua: Lingua }) {
                 </nav>
               </div>
             </div>
-
-            {/* i richiami di copertina, nell'ordine in cui stanno in copertina */}
-            <ol className="au-riv-sommario">
-              {RIVISTA.numeroUno.sommario.map((v) => (
-                <li key={v.titolo}>
-                  <em>{v.rubrica}</em>
-                  <h3>{v.titolo}</h3>
-                  <p>{v.testo}</p>
-                </li>
-              ))}
-            </ol>
           </div>
         </section>
 

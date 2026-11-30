@@ -367,12 +367,12 @@ export function Motore({ children }: { children: ReactNode }) {
 
         if (intro && parole.length && !document.hidden && !introGiaVista()) {
           document.documentElement.style.overflow = "hidden";
-          gsap.set(parole, { yPercent: 130 });
+          gsap.set(parole, { yPercent: 130, autoAlpha: 1 });
           gsap.set(marchio, { autoAlpha: 0, scale: 0.8 });
           const tl = gsap.timeline();
           tl.to(marchio, { autoAlpha: 1, scale: 1, duration: 1, ease: "back.out(1.6)" }, 0.05);
           parole.forEach((p, i) => {
-            tl.to(p, { yPercent: 0, duration: 0.3, ease: "power3.out" }, i === 0 ? 0.3 : "-=0.05").to(
+            tl.to(p, { yPercent: 0, duration: 0.3, ease: "power3.out" }, i === 0 ? 0.3 : "+=0.04").to(
               p,
               { yPercent: -130, duration: 0.24, ease: "power3.in" },
               "+=0.16",
@@ -551,7 +551,7 @@ export function Motore({ children }: { children: ReactNode }) {
       }
 
       if (parole.length && inPrimoPiano && !giaVista) {
-        gsap.set(parole, { yPercent: 130 });
+        gsap.set(parole, { yPercent: 130, autoAlpha: 1 });
         const intro = gsap.timeline();
         // il marchio entra, poi scorrono le parole
         gsap.set(introMarchio, { autoAlpha: 0, scale: 0.82 });
@@ -563,9 +563,9 @@ export function Motore({ children }: { children: ReactNode }) {
           )
           .to(parole[0], { yPercent: 0, duration: 0.28, ease: "power3.out" }, 0.3)
           .to(parole[0], { yPercent: -130, duration: 0.24, ease: "power3.in" }, "+=0.14")
-          .to(parole[1], { yPercent: 0, duration: 0.3, ease: "power3.out" }, "-=0.05")
+          .to(parole[1], { yPercent: 0, duration: 0.3, ease: "power3.out" }, "+=0.04")
           .to(parole[1], { yPercent: -130, duration: 0.24, ease: "power3.in" }, "+=0.14")
-          .to(parole[2], { yPercent: 0, duration: 0.3, ease: "power3.out" }, "-=0.05")
+          .to(parole[2], { yPercent: 0, duration: 0.3, ease: "power3.out" }, "+=0.04")
           .to(parole[2], { yPercent: -130, duration: 0.24, ease: "power3.in" }, "+=0.14");
         contaIntro(intro, intro.duration());
         intro

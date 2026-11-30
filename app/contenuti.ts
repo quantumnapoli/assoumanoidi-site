@@ -17,7 +17,7 @@ export const SOCIAL = [
   { nome: "YouTube", href: "https://www.youtube.com/@assoumanoidi" },
 ];
 
-export type VoceNav = { testo: string; href: string; sotto?: { testo: string; href: string }[] };
+export type VoceNav = { testo: string; href: string; sotto?: { testo: string; href: string; esterno?: boolean }[] };
 
 export const NAV = (r: Rotte): VoceNav[] => [
   {
@@ -42,6 +42,7 @@ export const NAV = (r: Rotte): VoceNav[] => [
       { testo: "Humanoide, il numero 1", href: r.rivista },
       { testo: "Norme per gli autori", href: r.normeAutori.href },
       { testo: "Colophon", href: r.colophon.href },
+      { testo: "HumanoidOnline.com", href: "https://humanoideonline.com", esterno: true },
     ],
   },
 ];
@@ -305,6 +306,7 @@ export const RIVISTA = {
   sito: "Humanoide online",
   ariaNav: "La rivista",
   altCopertina: (numero: string, periodo: string) => `Copertina di Humanoide ${numero}, ${periodo}`,
+  copertinaProva: "Copertina di prova — non definitiva",
   uscita: "Il numero 1 esce a marzo",
   cta: "Iscriviti per riceverla",
   numeroUno: {
