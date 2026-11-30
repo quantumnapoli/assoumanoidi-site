@@ -4,7 +4,7 @@ import { inLingua, notizia, notizie } from "../../../../dati";
 import { PAGINE } from "../../../../lingue";
 import { NotiziaPagina } from "../../../../views/Notizie";
 
-export const revalidate = 300;
+export const revalidate = 60;
 export const dynamicParams = true;
 
 export async function generateStaticParams() {

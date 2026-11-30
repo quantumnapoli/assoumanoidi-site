@@ -1519,3 +1519,12 @@
   .au-top-panoramica, .au-top-contatti { grid-template-columns: 1fr; }
   .au-top-marchio { flex-direction: column; align-items: flex-start; }
 }
+
+/* testo formattato delle notizie ------------------------------------------ */
+.au-not-corpo h2 { font-size: clamp(26px, 3vw, 34px); line-height: 1.2; letter-spacing: -0.02em; margin: 1.8em 0 0.6em; }
+.au-not-corpo h3 { font-size: clamp(20px, 2.2vw, 24px); line-height: 1.3; margin: 1.5em 0 0.5em; }
+.au-not-corpo ul { font-size: 18px; line-height: 1.75; color: var(--su-inchiostro-m); margin: 0 0 20px; padding-left: 1.3em; }
+.au-not-corpo li { margin-bottom: 6px; }
+.au-not-corpo strong { color: var(--su-inchiostro); font-weight: 700; }
+.au-not-corpo p a, .au-not-corpo li a { color: var(--oro-chiaro); text-decoration: underline; text-underline-offset: 3px; }
+.au-not-corpo p a:hover, .au-not-corpo li a:hover { color: var(--oro); }
