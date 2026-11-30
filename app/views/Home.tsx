@@ -596,6 +596,7 @@ export function Home({ lingua }: { lingua: Lingua }) {
                   loading="lazy"
                   decoding="async"
                 />
+                <figcaption className="au-riv-bozza">{RIVISTA.copertinaProva}</figcaption>
               </figure>
 
               <div className="au-riv-lato">
@@ -634,17 +635,6 @@ export function Home({ lingua }: { lingua: Lingua }) {
                 </nav>
               </div>
             </div>
-
-            {/* i richiami di copertina, nell'ordine in cui stanno in copertina */}
-            <ol className="au-riv-sommario">
-              {RIVISTA.numeroUno.sommario.map((v) => (
-                <li key={v.titolo}>
-                  <em>{v.rubrica}</em>
-                  <h3>{v.titolo}</h3>
-                  <p>{v.testo}</p>
-                </li>
-              ))}
-            </ol>
           </div>
         </section>
 

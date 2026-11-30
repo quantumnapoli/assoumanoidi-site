@@ -306,6 +306,7 @@ export const RIVISTA = {
   sito: "Humanoide online",
   ariaNav: "La rivista",
   altCopertina: (numero: string, periodo: string) => `Copertina di Humanoide ${numero}, ${periodo}`,
+  copertinaProva: "Copertina di prova — non definitiva",
   uscita: "Il numero 1 esce a marzo",
   cta: "Iscriviti per riceverla",
   numeroUno: {
