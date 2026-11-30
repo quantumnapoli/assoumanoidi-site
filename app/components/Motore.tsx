@@ -1,6 +1,6 @@
 "use client";
 
-import { creaOcchio } from "./occhio";
+import { creaMani } from "./mani";
 import { useEffect, useRef, type ReactNode } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -316,7 +316,7 @@ export function Motore({ children }: { children: ReactNode }) {
       }, root);
 
       const heroTela = uno<HTMLCanvasElement>(".au-hero-tela");
-      const particelle = heroTela ? creaOcchio(heroTela, true) : null;
+      const particelle = heroTela ? creaMani(heroTela, true) : null;
       const ricalcola = () => ScrollTrigger.refresh();
       window.addEventListener("load", ricalcola);
       document.fonts?.ready.then(ricalcola);
@@ -509,7 +509,7 @@ export function Motore({ children }: { children: ReactNode }) {
       }
 
       const heroTela = uno<HTMLCanvasElement>(".au-hero-tela");
-      const particelleAria = heroTela ? creaOcchio(heroTela) : null;
+      const particelleAria = heroTela ? creaMani(heroTela) : null;
       if (particelleAria) daPulire.push(particelleAria.pulisci);
 
       /* rail: la firma. Si chiude lungo tutta la pagina. ----------------- */
