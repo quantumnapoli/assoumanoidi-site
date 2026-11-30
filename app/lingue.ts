@@ -14,6 +14,7 @@ export const PAGINE = {
   colophon: { it: "/rivista/colophon", en: "/en/journal/colophon" },
   normeAutori: { it: "/rivista/norme-per-autori", en: "/en/journal/author-guidelines" },
   privacy: { it: "/privacy", en: "/en/privacy" },
+  cookie: { it: "/cookie-policy", en: "/en/cookie-policy" },
   chiSiamo: { it: "/chi-siamo", en: "/en/about" },
   notizie: { it: "/notizie", en: "/en/news" },
   libri: { it: "/libri", en: "/en/books" },

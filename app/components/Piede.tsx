@@ -1,4 +1,3 @@
-import { COOKIE_POLICY_URL } from "../getterms";
 import type { Lingua } from "../lingue";
 import { rotte } from "../rotte";
 import { testi } from "../testi";
@@ -80,7 +79,7 @@ export function Piede({ lingua = "it" }: { lingua?: Lingua }) {
         </span>
         <span>{PIEDE.paese}</span>
         <LinkFuturo chiave="privacy">{lingua === "en" ? "Privacy policy" : "Privacy"}</LinkFuturo>
-        <a href={COOKIE_POLICY_URL} target="_blank" rel="noopener noreferrer">Cookie policy</a>
+        <a href={rotte(lingua).cookie.href}>Cookie policy</a>
       </div>
     </footer>
   );

@@ -34,7 +34,8 @@ export type ChiaveFutura =
   | "chiSiamo"
   | "consiglioScientifico"
   | "contatti"
-  | "privacy";
+  | "privacy"
+  | "cookie";
 
 export type Rotte = Record<Ancora, string> & Record<ChiaveFutura, Destinazione>;
 
@@ -66,6 +67,7 @@ const IT: Rotte = {
   consiglioScientifico: { href: "/consiglio-scientifico", pronta: false },
   contatti: { href: "/contatti", pronta: false },
   privacy: { href: "/privacy", pronta: true },
+  cookie: { href: "/cookie-policy", pronta: true },
 };
 
 const EN: Rotte = {
@@ -82,6 +84,7 @@ const EN: Rotte = {
   consiglioScientifico: { href: "/en/scientific-council", pronta: false },
   contatti: { href: "/en/contact", pronta: false },
   privacy: { href: "/en/privacy", pronta: true },
+  cookie: { href: "/en/cookie-policy", pronta: true },
 };
 
 export const rotte = (l: Lingua): Rotte => (l === "en" ? EN : IT);
