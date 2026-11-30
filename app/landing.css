@@ -100,6 +100,8 @@
   font-size: clamp(23px, 3.4vw, 36px);
   letter-spacing: -0.03em;
   will-change: transform;
+  /* nascoste finché l'animazione non le posiziona: prima stavano tutte e tre impilate */
+  visibility: hidden;
 }
 
 /* --------------------------------------------------------------------------
