@@ -179,8 +179,9 @@ button {
 }
 .anello circle {
   fill: none;
-  stroke-width: 2;
-  vector-effect: non-scaling-stroke;
+  /* niente non-scaling-stroke: con quello i tratteggi si misurano in pixel e pathLength=100
+     non vale più, quindi l'anello si chiudeva a metà pagina. 4.3 ≈ 2px sul disco da 46px. */
+  stroke-width: 4.3;
 }
 .an-fondo {
   stroke: rgba(244, 244, 244, 0.16);
