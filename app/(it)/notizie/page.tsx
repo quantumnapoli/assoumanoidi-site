@@ -3,7 +3,7 @@ import { notizie } from "../../dati";
 import { alternative } from "../../lingue";
 import { Notizie } from "../../views/Notizie";
 
-export const revalidate = 300;
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Notizie — AssoUmanoidi",

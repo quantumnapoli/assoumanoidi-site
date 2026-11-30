@@ -4,6 +4,7 @@ import { rotte } from "../rotte";
 import { testi } from "../testi";
 import { Nav } from "../components/Nav";
 import { Piede } from "../components/Piede";
+import { TestoFormattato } from "../components/TestoFormattato";
 
 /**
  * Notizie dell'associazione (eventi, comunicati, attività). Le scrive la redazione nell'area riservata
@@ -89,6 +90,8 @@ export function Notizie({ voci, lingua }: { voci: Notizia[]; lingua: Lingua }) {
 export function NotiziaPagina({ n, lingua }: { n: NotiziaCompleta; lingua: Lingua }) {
   const t = NOTIZIE_TESTI[lingua];
   const soloIt = lingua === "en" && !n.title.en;
+  // testo formattato della piattaforma; con una piattaforma più vecchia (senza blocchi) resta il testo semplice a capoversi
+  const blocchi = n.content ? (lingua === "en" ? n.content.en ?? n.content.it : n.content.it) : null;
   const ld = {
     "@context": "https://schema.org",
     "@type": "NewsArticle",
@@ -119,7 +122,9 @@ export function NotiziaPagina({ n, lingua }: { n: NotiziaCompleta; lingua: Lingu
           )}
           {soloIt && <p className="au-not-avviso">{t.soloIt}</p>}
           <div lang={soloIt ? "it" : undefined}>
-            {capoversi(inLingua(n.body, lingua)).map((c, i) => <p key={i}>{c}</p>)}
+            {blocchi
+              ? <TestoFormattato blocchi={blocchi} />
+              : capoversi(inLingua(n.body, lingua)).map((c, i) => <p key={i}>{c}</p>)}
           </div>
         </section>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />

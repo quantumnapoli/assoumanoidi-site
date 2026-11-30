@@ -10,10 +10,12 @@ import { SOCIETA, type Societa } from "./societa";
 
 const API = (process.env.ASSO_API_URL ?? "https://web-production-5f011.up.railway.app").replace(/\/$/, "");
 export const RINFRESCO = 300;
+/** Le notizie dell'associazione si vedono entro un paio di minuti dalla pubblicazione (la directory può aspettare di più). */
+export const RINFRESCO_NOTIZIE = 60;
 
-async function leggi<T>(percorso: string): Promise<T | null> {
+async function leggi<T>(percorso: string, rinfresco = RINFRESCO): Promise<T | null> {
   try {
-    const r = await fetch(`${API}${percorso}`, { next: { revalidate: RINFRESCO }, signal: AbortSignal.timeout(8000) });
+    const r = await fetch(`${API}${percorso}`, { next: { revalidate: rinfresco }, signal: AbortSignal.timeout(8000) });
     if (!r.ok) return null;
     return (await r.json()) as T;
   } catch {
@@ -162,15 +164,18 @@ export type Notizia = {
   summary: Bilingue;
   image: { thumb: string; full: string; alt: string | null } | null;
 };
-export type NotiziaCompleta = Notizia & { body: Bilingue; updated: string };
+/** Testo formattato come lo manda la piattaforma (lib/rich-text.ts): blocchi, mai HTML. */
+export type Inline = { t: "text"; v: string } | { t: "b"; c: Inline[] } | { t: "i"; c: Inline[] } | { t: "a"; href: string; c: Inline[] };
+export type Blocco = { t: "p" | "h2" | "h3"; c: Inline[] } | { t: "ul"; items: Inline[][] };
+export type NotiziaCompleta = Notizia & { body: Bilingue; updated: string; content?: { it: Blocco[]; en: Blocco[] | null } };
 
 export async function notizie(n = 30): Promise<Notizia[]> {
-  const r = await leggi<{ items: Notizia[] }>(`/api/notizie?n=${n}`);
+  const r = await leggi<{ items: Notizia[] }>(`/api/notizie?n=${n}`, RINFRESCO_NOTIZIE);
   return r?.items ?? [];
 }
 
 export async function notizia(slug: string): Promise<NotiziaCompleta | null> {
-  const r = await leggi<NotiziaCompleta>(`/api/notizie/${encodeURIComponent(slug)}`);
+  const r = await leggi<NotiziaCompleta>(`/api/notizie/${encodeURIComponent(slug)}`, RINFRESCO_NOTIZIE);
   return r?.slug ? r : null;
 }
 
