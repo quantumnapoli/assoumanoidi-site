@@ -203,7 +203,7 @@
 .au-hero-alone {
   position: absolute;
   inset: -20%;
-  background: radial-gradient(circle at 76% 30%, rgba(212, 162, 58, 0.22), transparent 36%);
+  background: radial-gradient(circle at 50% 47%, rgba(212, 162, 58, 0.2), transparent 34%);
   filter: blur(52px);
   opacity: 0.9;
   transform: translateZ(0);
@@ -2782,29 +2782,49 @@ div[id] {
   display: none;
 }
 
-/* taglio tra le pagine (vedi components/Transizione.tsx) */
+/* taglio tra le pagine (vedi components/Transizione.tsx): due strati con il bordo obliquo,
+   un filo d'oro davanti e il blu che lo riempie, al centro solo il simbolo */
 .au-trans {
   position: fixed;
   inset: 0;
   z-index: 1000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--inchiostro);
-  transform: translateY(100%);
   visibility: hidden;
   pointer-events: none;
 }
-.au-trans img {
-  width: clamp(150px, 20vw, 240px);
+.au-trans-oro,
+.au-trans-blu {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0% 135%, 100% 100%, 100% 135%, 0% 135%);
+}
+.au-trans-oro {
+  background: linear-gradient(120deg, #e8b04a, var(--oro) 45%, #8f6b19);
+}
+.au-trans-blu {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(212, 162, 58, 0.16), transparent 34%),
+    var(--inchiostro);
+}
+.au-trans-logo {
+  width: clamp(76px, 9vw, 120px);
   height: auto;
+  opacity: 0;
+  filter: drop-shadow(0 0 28px rgba(212, 162, 58, 0.45));
 }
 .au-entra .au-trans {
-  transform: none;
   visibility: visible;
   pointer-events: auto;
   /* rete di sicurezza: se lo script non parte la tenda si toglie da sola */
   animation: au-trans-scadenza 0s linear 4s forwards;
+}
+.au-entra .au-trans-oro,
+.au-entra .au-trans-blu {
+  clip-path: polygon(0% -35%, 100% -35%, 100% 135%, 0% 135%);
+}
+.au-entra .au-trans-logo {
+  opacity: 1;
 }
 @keyframes au-trans-scadenza {
   to {
