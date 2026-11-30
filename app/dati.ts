@@ -188,6 +188,8 @@ export const capoversi = (t: string) => t.split(/\n\s*\n/).map((p) => p.trim()).
 /* ---------------------------------------------------------------- libri sugli umanoidi (area nascosta) */
 
 export type Libro = {
+  /** indirizzo della copertina (piattaforma), null se non trovata */
+  cover?: string | null;
   slug: string; title: { original: string; it: string | null }; author: string; year: number | null; language: string | null; country: string | null;
   kind: string | null; level: string | null; topic: string | null; strands: string[];
   italian: { publisher: string | null; year: number | null; isbn: string | null } | null;

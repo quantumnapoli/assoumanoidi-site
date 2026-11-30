@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { libro } from "../../../dati";
+import { libri, libro } from "../../../dati";
 import { LibroPagina } from "../../../views/Libri";
 
 export const dynamic = "force-dynamic";
@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Libri sugli umanoidi — AssoUmanoid
 
 export default async function Pagina({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ anteprima?: string }> }) {
   const token = (await searchParams).anteprima ?? null;
-  const l = await libro((await params).slug, token);
+  const [l, tutti] = await Promise.all([libro((await params).slug, token), libri(token)]);
   if (!l) notFound();
-  return <LibroPagina l={l} lingua="it" token={token} />;
+  return <LibroPagina l={l} lingua="it" token={token} altri={tutti ?? []} />;
 }
