@@ -2466,3 +2466,215 @@ div[id] {
     max-width: none;
   }
 }
+
+
+/* --------------------------------------------------------------------------
+   Home da telefono (modalità statica): schede al posto delle scene animate.
+   Il desktop non cambia: tutto è sotto .au-statica, che Motore.tsx attiva
+   sugli schermi piccoli e con prefers-reduced-motion.
+   -------------------------------------------------------------------------- */
+.au-cam-venn {
+  display: none;
+}
+.au-statica .au-perche,
+.au-statica .au-carta-sez,
+.au-statica .au-anagrafe,
+.au-statica .au-rivista,
+.au-statica .au-rete,
+.au-statica .au-adesione {
+  padding-block: clamp(44px, 11vw, 64px);
+}
+.au-statica .au-manifesto {
+  padding-block: 72px;
+}
+.au-statica .au-societa {
+  padding-block: 56px 44px;
+}
+
+/* chi li sta costruendo: tre numeri in tre schede e un muro di schede 2 × N */
+.au-statica .au-soc-conti {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.au-statica .au-soc-conto {
+  background: rgba(244, 244, 244, 0.05);
+  border: 1px solid var(--linea-i);
+  border-radius: 16px;
+  padding: 14px 12px;
+  min-width: 0;
+}
+.au-statica .au-soc-conto b {
+  font-size: clamp(26px, 8vw, 34px);
+}
+.au-statica .au-soc-conto span {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+.au-statica .au-soc-muro {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 18px 0 0;
+  padding: 0 var(--gutter);
+  overflow: visible;
+  mask-image: none;
+  -webkit-mask-image: none;
+}
+.au-statica .au-soc-riga {
+  display: contents;
+  transform: none !important;
+}
+.au-statica .au-soc-riga > a:nth-child(n + 5) {
+  display: none;
+}
+.au-statica .au-soc-chip {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  padding: 14px;
+  border-radius: 18px;
+  background: rgba(244, 244, 244, 0.05);
+}
+.au-statica .au-soc-chip b,
+.au-statica .au-soc-chip em {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* i quattro pilastri: quattro schede */
+.au-statica .au-pil-pista {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 44px var(--gutter) 48px;
+}
+.au-statica .au-pil-pan,
+.au-statica .au-pil-pan.apri {
+  width: auto;
+  min-width: 0;
+  padding: 0;
+}
+.au-statica .au-pil-pan.apri {
+  padding-bottom: 12px;
+}
+.au-statica .au-pil-carta {
+  border: 1px solid var(--linea-i);
+  border-radius: 18px;
+  background: rgba(244, 244, 244, 0.05);
+  padding: 20px 20px 18px;
+}
+.au-statica .au-pil-num {
+  display: inline-block;
+  align-self: flex-start;
+  width: fit-content;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  color: var(--oro);
+  -webkit-text-stroke: 0;
+  padding: 6px 11px;
+  border: 1px solid rgba(212, 162, 58, 0.55);
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+.au-statica .au-pil-carta h3 {
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+.au-statica .au-pil-carta p {
+  font-size: 15px;
+  line-height: 1.6;
+}
+.au-statica .au-pil-volto {
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+/* le tre Camere: un diagramma piccolo e tre schede, una per Camera */
+.au-statica .au-cam-scena {
+  display: block;
+  padding: 52px var(--gutter) 56px;
+}
+.au-statica .au-cam-diagramma {
+  display: none;
+}
+.au-statica .au-cam-intro {
+  margin-bottom: 22px;
+}
+.au-statica .au-cam-venn {
+  display: block;
+  position: relative;
+  height: 150px;
+  margin: 0 auto 22px;
+  width: 210px;
+}
+.au-statica .au-cam-venn i {
+  position: absolute;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  border: 2.4px solid;
+  mix-blend-mode: multiply;
+}
+.au-statica .au-cam-venn i:nth-child(1) {
+  left: 0;
+  top: 4px;
+  border-color: var(--oro);
+  background: rgba(212, 162, 58, 0.14);
+}
+.au-statica .au-cam-venn i:nth-child(2) {
+  right: 0;
+  top: 4px;
+  border-color: var(--navy);
+  background: rgba(11, 29, 58, 0.1);
+}
+.au-statica .au-cam-venn i:nth-child(3) {
+  left: 53px;
+  top: 44px;
+  border-color: var(--grigio);
+  background: rgba(141, 141, 141, 0.16);
+}
+.au-statica .au-cam-passi {
+  gap: 12px;
+}
+.au-statica .au-cam-passo {
+  background: #fff;
+  border: 1px solid var(--linea-c);
+  border-left-width: 5px;
+  border-radius: 18px;
+  padding: 18px 18px 18px 20px;
+}
+.au-statica .au-cam-passo:nth-child(1) {
+  border-left-color: var(--oro);
+}
+.au-statica .au-cam-passo:nth-child(2) {
+  border-left-color: var(--navy);
+}
+.au-statica .au-cam-passo:nth-child(3) {
+  border-left-color: var(--grigio);
+}
+.au-statica .au-cam-passo h3 {
+  font-size: 22px;
+  margin-bottom: 6px;
+}
+.au-statica .au-cam-passo p {
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+/* leggi di Asimov, rete e rivista: meno vuoto sopra e sotto */
+.au-statica .au-asi-testa {
+  padding-top: 56px;
+  padding-bottom: 24px;
+}
+.au-statica .au-rete-cella {
+  min-height: 0;
+  padding: 18px;
+  gap: 10px;
+  border-radius: 18px;
+}
+.au-statica .au-rete-griglia {
+  gap: 10px;
+}
