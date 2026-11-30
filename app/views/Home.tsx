@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { SOCIETA, SOCIETA_CONTI } from "../societa";
 import { vista } from "../societa-en";
 import { daFile } from "../dati";
@@ -277,9 +278,9 @@ export function Home({ lingua }: { lingua: Lingua }) {
 
           <div className="au-soc-piede">
             <span className="au-soc-nota">{SOCIETA_TESTI.nota}</span>
-            <a className="btn btn-sm btn-linea" href={ROTTE.directory.href}>
+            <Link className="btn btn-sm btn-linea" href={ROTTE.directory.href} prefetch>
               {SOCIETA_TESTI.apri}
-            </a>
+            </Link>
             <span className="au-soc-nota">{SOCIETA_TESTI.oro}</span>
           </div>
         </section>

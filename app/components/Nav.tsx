@@ -73,7 +73,7 @@ export function Nav({
                 <ul className="nav-sotto">
                   {v.sotto.map((s) => (
                     <li key={s.href}>
-                      <a href={dove(s.href)}>{s.testo}</a>
+                      <a href={dove(s.href)} {...(s.esterno ? { target: "_blank", rel: "noopener" } : {})}>{s.testo}</a>
                     </li>
                   ))}
                 </ul>
@@ -137,7 +137,7 @@ export function Nav({
                   {v.sotto
                     .filter((s) => s.href !== v.href)
                     .map((s) => (
-                      <a key={s.href} href={dove(s.href)} onClick={() => setAperto(false)}>
+                      <a key={s.href} href={dove(s.href)} onClick={() => setAperto(false)} {...(s.esterno ? { target: "_blank", rel: "noopener" } : {})}>
                         {s.testo}
                       </a>
                     ))}

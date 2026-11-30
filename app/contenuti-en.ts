@@ -37,6 +37,7 @@ export const NAV = (r: Rotte): VoceNav[] => [
       { testo: "Humanoide, issue 1", href: r.rivista },
       { testo: "Author guidelines", href: r.normeAutori.href },
       { testo: "Colophon", href: r.colophon.href },
+      { testo: "HumanoidOnline.com", href: "https://humanoideonline.com", esterno: true },
     ],
   },
 ];
