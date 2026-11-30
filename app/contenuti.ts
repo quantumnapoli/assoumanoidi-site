@@ -920,53 +920,8 @@ export const CARICHE = {
         },
         {
           ruolo: "Membro",
-          persona: "Anna Malavisi",
-          nota: "PhD, professore associato e Chair · Dipartimento di Storia, Filosofia e Prospettive mondiali · Western Connecticut State University",
-        },
-        {
-          ruolo: "Membro",
-          persona: "Carla Petrocelli",
-          nota: "Università di Bari Aldo Moro · Storia della scienza e delle tecniche",
-        },
-        {
-          ruolo: "Membro",
-          persona: "Dorota Domalewska",
-          nota: "War Studies University, Varsavia · Scuola di dottorato",
-        },
-        {
-          ruolo: "Membro",
-          persona: "Giangiacomo Vale",
-          nota: "PhD, professore associato di Filosofia politica · Università Niccolò Cusano, Roma · Dipartimento di Scienze economiche, psicologiche e della comunicazione",
-        },
-        {
-          ruolo: "Membro",
-          persona: "Greg Simons",
-          nota: "PhD, professore · Dipartimento di Giornalismo, media e comunicazione, Facoltà di Scienze umane e sociali · Daffodil International University, Dacca, Bangladesh",
-        },
-        {
-          ruolo: "Membro",
-          persona: "István Polgár",
-          nota: "Università di Oradea, Romania · Relazioni internazionali e studi europei",
-        },
-        {
-          ruolo: "Membro",
-          persona: "Jesús Ignacio Delgado Rojas",
-          nota: "Università di Siviglia · Filosofia del diritto",
-        },
-        {
-          ruolo: "Membro",
-          persona: "Małgorzata Kamola-Cieślik",
-          nota: "Università di Szczecin · Sistemi politici e politiche pubbliche",
-        },
-        {
-          ruolo: "Membro",
-          persona: "Marek Górka",
-          nota: "Koszalin University of Technology · Facoltà di Scienze umanistiche",
-        },
-        {
-          ruolo: "Membro",
-          persona: "Özgür Tüfekçi",
-          nota: "Karadeniz Technical University, Trebisonda · Relazioni internazionali",
+          persona: "Mircea Brie",
+          nota: "PhD, professore di Relazioni internazionali e studi europei · Università di Oradea, Romania · Direttore del Centro di ricerca EuroINCLUS, Centro di eccellenza Jean Monnet",
         },
         {
           ruolo: "Membro",
@@ -980,8 +935,58 @@ export const CARICHE = {
         },
         {
           ruolo: "Membro",
+          persona: "Jesús Ignacio Delgado Rojas",
+          nota: "Università di Siviglia · Filosofia del diritto",
+        },
+        {
+          ruolo: "Membro",
+          persona: "Dorota Domalewska",
+          nota: "War Studies University, Varsavia · Scuola di dottorato",
+        },
+        {
+          ruolo: "Membro",
           persona: "Salome Dundua",
           nota: "PhD, professoressa associata · Università statale di Tbilisi Iv. Javakhishvili, Georgia · Preside della Facoltà di Scienze sociali e politiche",
+        },
+        {
+          ruolo: "Membro",
+          persona: "Marek Górka",
+          nota: "Koszalin University of Technology · Facoltà di Scienze umanistiche",
+        },
+        {
+          ruolo: "Membro",
+          persona: "Małgorzata Kamola-Cieślik",
+          nota: "Università di Szczecin · Sistemi politici e politiche pubbliche",
+        },
+        {
+          ruolo: "Membro",
+          persona: "Anna Malavisi",
+          nota: "PhD, professore associato e Chair · Dipartimento di Storia, Filosofia e Prospettive mondiali · Western Connecticut State University",
+        },
+        {
+          ruolo: "Membro",
+          persona: "Carla Petrocelli",
+          nota: "Università di Bari Aldo Moro · Storia della scienza e delle tecniche",
+        },
+        {
+          ruolo: "Membro",
+          persona: "István Polgár",
+          nota: "Università di Oradea, Romania · Relazioni internazionali e studi europei",
+        },
+        {
+          ruolo: "Membro",
+          persona: "Greg Simons",
+          nota: "PhD, professore · Dipartimento di Giornalismo, media e comunicazione, Facoltà di Scienze umane e sociali · Daffodil International University, Dacca, Bangladesh",
+        },
+        {
+          ruolo: "Membro",
+          persona: "Özgür Tüfekçi",
+          nota: "Karadeniz Technical University, Trebisonda · Relazioni internazionali",
+        },
+        {
+          ruolo: "Membro",
+          persona: "Giangiacomo Vale",
+          nota: "PhD, professore associato di Filosofia politica · Università Niccolò Cusano, Roma · Dipartimento di Scienze economiche, psicologiche e della comunicazione",
         },
       ],
     },
