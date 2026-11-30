@@ -1328,25 +1328,79 @@
 }
 
 /* libri sugli umanoidi (area nascosta) */
-.au-lib-filtri { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
-.au-lib-filtri a { font-size: 13px; padding: 7px 14px; border: 1px solid var(--linea-i); border-radius: 999px; color: inherit; text-decoration: none; }
+.au-lib-filtri { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+.au-lib-filtri a { font-size: 13px; padding: 8px 15px; border: 1px solid var(--linea-i); border-radius: 999px; color: inherit; text-decoration: none; transition: border-color .2s, background .2s; }
+.au-lib-filtri a:hover { border-color: var(--su-inchiostro-m); }
+.au-lib-filtri a span { opacity: .55; margin-left: 4px; font-variant-numeric: tabular-nums; }
 .au-lib-filtri a[aria-current="page"] { background: var(--oro); border-color: var(--oro); color: #111; font-weight: 700; }
-.au-lib-gruppo { margin-bottom: 56px; }
-.au-lib-gruppo h2 { font-size: 24px; letter-spacing: -0.02em; margin-bottom: 20px; }
-.au-lib-gruppo h2 span { font-size: 13px; color: var(--oro); margin-left: 8px; }
-.au-lib-lista { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
-.au-lib-lista a { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 0 0 20px; color: inherit; text-decoration: none; border-bottom: 1px solid var(--linea-i); }
-.au-lib-aut { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--oro); }
-.au-lib-lista strong { font-size: 19px; line-height: 1.25; letter-spacing: -0.01em; }
-.au-lib-lista em { font-size: 13px; color: var(--su-inchiostro-d); }
-.au-lib-lista p { font-size: 14.5px; line-height: 1.6; color: var(--su-inchiostro-m); }
+.au-lib-filtri a[aria-current="page"] span { opacity: .7; }
+.au-lib-gruppo { margin-bottom: clamp(56px, 8vh, 88px); }
+.au-lib-gruppo h2 { font-size: clamp(22px, 2.2vw, 28px); letter-spacing: -0.02em; margin-bottom: 26px; padding-bottom: 14px; border-bottom: 1px solid var(--linea-i); display: flex; align-items: baseline; gap: 12px; }
+.au-lib-gruppo h2 span { font-size: 13px; font-weight: 600; color: var(--oro); letter-spacing: 0; }
 .au-lib-bozza { align-self: flex-start; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #b3261e; color: #fff; }
 .au-lib-tag { font-size: 13px; color: var(--su-inchiostro-d); margin-top: 10px; }
-.au-libro h2 { font-size: 20px; margin: 28px 0 10px; }
-.au-lib-edizioni { margin-top: 28px; font-size: 15px; line-height: 1.6; }
-.au-lib-edizioni dt { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--oro); margin-top: 14px; }
-.au-lib-edizioni dd { margin: 2px 0 0; color: var(--su-inchiostro-m); }
-.au-lib-fonti { font-size: 13px; line-height: 1.8; word-break: break-all; }
+.au-lib-fonti { font-size: 13px; line-height: 1.8; word-break: break-all; padding-left: 18px; }
+
+/* scaffale: copertine in griglia ------------------------------------------ */
+.au-scaffale { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: clamp(26px, 3vw, 40px) clamp(18px, 2vw, 28px); }
+.au-scaffale-libro { display: flex; flex-direction: column; gap: 6px; color: inherit; text-decoration: none; }
+.au-scaffale-libro .au-cop { transition: transform .25s ease, box-shadow .25s ease; }
+.au-scaffale-libro:hover .au-cop, .au-scaffale-libro:focus-visible .au-cop { transform: translateY(-6px) rotate(-.6deg); box-shadow: 0 22px 40px -14px rgba(0, 0, 0, .75), 0 0 0 1px rgba(212, 162, 58, .55); }
+.au-scaffale-tit { margin-top: 10px; font-size: 15px; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.au-scaffale-aut { font-size: 12.5px; color: var(--su-inchiostro-d); }
+
+/* copertina (vera o tipografica) ------------------------------------------- */
+.au-cop { position: relative; aspect-ratio: 2 / 3; border-radius: 3px 6px 6px 3px; overflow: hidden; background: #1b1f27;
+  box-shadow: 0 14px 28px -14px rgba(0, 0, 0, .8), 0 0 0 1px rgba(255, 255, 255, .06); }
+.au-cop::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 7%; background: linear-gradient(90deg, rgba(0,0,0,.35), rgba(255,255,255,.06) 60%, transparent); pointer-events: none; }
+.au-cop img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.au-cop-tipo { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 14% 12% 12% 16%; gap: 10px; color: #f6efe0;
+  background: linear-gradient(160deg, var(--cop-a), var(--cop-b)); }
+.au-cop[data-filone="narrativa"] { --cop-a: #4a3578; --cop-b: #1d1533; }
+.au-cop[data-filone="creazione"] { --cop-a: #1f5c6e; --cop-b: #0d2229; }
+.au-cop[data-filone="etica"] { --cop-a: #7a4a24; --cop-b: #2b190c; }
+.au-cop[data-filone="saggistica"] { --cop-a: #2f5a35; --cop-b: #0f2112; }
+.au-cop-aut { font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--oro); }
+.au-cop-tit { font-family: Georgia, "Times New Roman", serif; font-size: clamp(15px, 1.4vw, 19px); line-height: 1.15; display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+.au-cop-anno { margin-top: auto; font-size: 11px; opacity: .6; }
+.au-cop-grande .au-cop-aut { font-size: 12px; }
+.au-cop-grande .au-cop-tit { font-size: clamp(22px, 2.6vw, 32px); }
+
+/* pagina del libro --------------------------------------------------------- */
+.au-libro-in { padding: clamp(28px, 5vh, 56px) var(--lato-pag) clamp(48px, 8vh, 90px); border-bottom: 1px solid var(--linea-i);
+  background: radial-gradient(ellipse 60% 70% at 18% 30%, rgba(212, 162, 58, .10), transparent 70%); }
+.au-libro-testa { display: grid; grid-template-columns: minmax(200px, 360px) minmax(0, 1fr); gap: clamp(32px, 6vw, 88px); align-items: start; margin-top: 26px; }
+.au-libro-cop { position: sticky; top: calc(var(--nav-h) + 24px); }
+.au-libro-cop .au-cop { box-shadow: 0 40px 70px -24px rgba(0, 0, 0, .9), 0 0 0 1px rgba(255, 255, 255, .08); }
+.au-libro-info { max-width: 70ch; }
+.au-libro-info h1 { font-family: var(--font-manrope), system-ui, sans-serif; font-weight: 800; font-size: clamp(32px, 4.6vw, 64px); line-height: 1.02; letter-spacing: -0.04em; margin-top: 14px; }
+.au-libro-orig { font-size: 15px; color: var(--su-inchiostro-d); margin-top: 12px; font-style: italic; }
+.au-libro-filoni { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.au-libro-filoni a { font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: rgba(212, 162, 58, .14); color: var(--oro); text-decoration: none; }
+.au-libro-tema { font-size: 14px; color: var(--su-inchiostro-m); margin-top: 14px; }
+.au-libro-descr { margin-top: 28px; font-size: clamp(16px, 1.25vw, 18px); line-height: 1.72; color: var(--su-inchiostro-m); }
+.au-libro-descr p + p { margin-top: 14px; }
+.au-libro-perche { margin-top: 32px; padding: 22px 26px; border-left: 3px solid var(--oro); background: rgba(255, 255, 255, .04); border-radius: 0 10px 10px 0; }
+.au-libro-perche h2 { font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--oro); margin: 0 0 10px; }
+.au-libro-perche p { font-size: clamp(16px, 1.3vw, 19px); line-height: 1.6; }
+.au-libro-scheda { margin-top: 34px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px 28px; padding-top: 24px; border-top: 1px solid var(--linea-i); }
+.au-libro-scheda dt { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--su-inchiostro-d); }
+.au-libro-scheda dd { margin: 4px 0 0; font-size: 15px; line-height: 1.5; }
+.au-libro-fonti { margin-top: 26px; font-size: 14px; color: var(--su-inchiostro-d); }
+.au-libro-fonti summary { cursor: pointer; font-weight: 600; }
+.au-libro-fonti ul { margin-top: 10px; }
+.au-libro-altri { padding: clamp(40px, 7vh, 72px) var(--lato-pag) clamp(70px, 12vh, 130px); }
+.au-libro-altri-testa { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 26px; }
+.au-libro-altri-testa h2 { font-size: clamp(22px, 2.2vw, 30px); letter-spacing: -0.02em; }
+.au-libro-altri-testa a { font-size: 14px; color: var(--oro); text-decoration: none; }
+@media (max-width: 760px) {
+  .au-libro-testa { grid-template-columns: 1fr; }
+  .au-libro-cop { position: static; width: min(46vw, 190px); }
+  .au-scaffale { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); }
+  .au-libro-altri .au-scaffale { grid-auto-flow: column; grid-auto-columns: 132px; grid-template-columns: none; overflow-x: auto; padding-bottom: 12px; scroll-snap-type: x mandatory; }
+  .au-libro-altri .au-scaffale > li { scroll-snap-align: start; }
+}
+@media (prefers-reduced-motion: reduce) { .au-scaffale-libro .au-cop { transition: none; } }
 
 /* modelli di umanoidi ---------------------------------------------------- */
 .au-mod-filtri { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 22px; }
