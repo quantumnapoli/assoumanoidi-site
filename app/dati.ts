@@ -126,9 +126,16 @@ const daApi = (a: ApiAzienda): Produttore => ({
 export const daFile = (s: Societa): Produttore => ({ ...s, slug: slugDi(s.nome), premium: false, logo: null, frase: null });
 
 /** Tutti i produttori pubblicati, in ordine alfabetico. `fonte` dice da dove vengono (per i log e i conteggi). */
+/**
+ * Aziende la cui scheda premium è in preparazione: per tutti risultano NON premium (niente stella, niente pagina),
+ * anche se in piattaforma hanno un periodo attivo. La scheda si vede solo con `?premium=1`, con i dati di anteprima.
+ */
+const PREMIUM_NASCOSTO = new Set<string>([ESEMPIO_PREMIUM.slug]);
+
 export async function produttori(): Promise<{ lista: Produttore[]; fonte: "database" | "file" }> {
   const r = await leggi<{ items: ApiAzienda[] }>("/api/directory");
-  if (r?.items?.length) return { lista: r.items.map(daApi), fonte: "database" };
+  if (r?.items?.length)
+    return { lista: r.items.map(daApi).map((p) => (PREMIUM_NASCOSTO.has(p.slug) ? { ...p, premium: false } : p)), fonte: "database" };
   return { lista: SOCIETA.map(daFile), fonte: "file" };
 }
 
@@ -147,10 +154,9 @@ export async function produttore(slug: string): Promise<SchedaProduttore | null>
  * (dati raccolti dalla stampa) pur senza un periodo premium in corso: serve per vederla prima del lancio.
  */
 export async function produttoreConAnteprima(slug: string, premium?: string): Promise<SchedaProduttore | null> {
-  const reale = await produttore(slug);
-  if (reale) return reale;
-  if (premium === "1" && slug === ESEMPIO_PREMIUM.slug) return ESEMPIO_PREMIUM;
-  return null;
+  // la scheda in preparazione: solo con ?premium=1, e sempre quella di anteprima (non i dati vecchi della piattaforma)
+  if (PREMIUM_NASCOSTO.has(slug)) return premium === "1" && slug === ESEMPIO_PREMIUM.slug ? ESEMPIO_PREMIUM : null;
+  return produttore(slug);
 }
 
 /** Produttori che hanno la propria pagina (premium in corso): per i percorsi statici e la sitemap. */

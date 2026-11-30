@@ -1,5 +1,6 @@
 "use client";
 
+import { creaOcchio } from "./occhio";
 import { useEffect, useRef, type ReactNode } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -149,241 +150,6 @@ export function Motore({ children }: { children: ReactNode }) {
     };
 
     /* ------------------------------------------------------------ hero */
-    /** Le particelle dell'atmosfera dell'hero, in stile antigravity.google:
-     * ognuna riposa nella sua origine, il mouse le spinge via, una molla le
-     * riporta indietro. Il tratto si allunga con la velocità (un trattino,
-     * non un punto) solo mentre si muovono: è quello che dà l'aria di scia,
-     * non di pioggerella. */
-    const creaParticelleAria = (tela: HTMLCanvasElement, autonoma = false) => {
-      const ctx = tela.getContext("2d");
-      if (!ctx) return null;
-      let W = 0;
-      let H = 0;
-      type Particella = { ox: number; oy: number; x: number; y: number; vx: number; vy: number; r: number; f?: boolean };
-      let particelle: Particella[] = [];
-      const mouse = { x: -1e4, y: -1e4 };
-      const RAGGIO = autonoma ? 150 : 260;
-      // sul telefono non c'è un mouse: un punto invisibile gira da solo nella
-      // scena e spinge le particelle; un tocco lo sostituisce per qualche secondo
-      let ultimoTocco = -1e9;
-      let visibile = true;
-
-      const misura = () => {
-        const r = tela.getBoundingClientRect();
-        const dpr = Math.min(2, window.devicePixelRatio || 1);
-        W = r.width;
-        H = r.height;
-        tela.width = W * dpr;
-        tela.height = H * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        const n = Math.min(autonoma ? 1100 : 3200, Math.floor((W * H) / (autonoma ? 420 : 350)));
-        particelle = Array.from({ length: n }, () => {
-          const x = Math.random() * W;
-          const y = Math.random() * H;
-          return { ox: x, oy: y, x, y, vx: 0, vy: 0, r: 1 + Math.random() * 1.5 };
-        });
-        daiForma(particelle, W, H);
-      };
-
-      /** Una parte delle particelle ha per origine un busto umanoide (testa, collo,
-       * spalle, visiera): si compone da sola all'apertura e, se il mouse la disfa,
-       * la molla la ricompone. Il busto si disegna su una tela fuori schermo e i
-       * punti di arrivo si campionano dai pixel pieni. */
-      const daiForma = (lista: Particella[], w: number, h: number) => {
-        if (w < 360 || h < 300) return;
-        const fuori = document.createElement("canvas");
-        fuori.width = Math.floor(w);
-        fuori.height = Math.floor(h);
-        const c = fuori.getContext("2d");
-        if (!c) return;
-        const S = h * (w < 700 ? 0.5 : 0.66);
-        const cx = w * (w < 700 ? 0.5 : 0.79);
-        const top = h * (w < 700 ? 0.3 : 0.2);
-        c.fillStyle = "#000";
-        // testa
-        c.beginPath();
-        c.ellipse(cx, top + 0.2 * S, 0.165 * S, 0.205 * S, 0, 0, Math.PI * 2);
-        c.fill();
-        // mascella più stretta
-        c.beginPath();
-        c.moveTo(cx - 0.15 * S, top + 0.28 * S);
-        c.quadraticCurveTo(cx - 0.1 * S, top + 0.43 * S, cx, top + 0.44 * S);
-        c.quadraticCurveTo(cx + 0.1 * S, top + 0.43 * S, cx + 0.15 * S, top + 0.28 * S);
-        c.fill();
-        // collo
-        c.fillRect(cx - 0.05 * S, top + 0.38 * S, 0.1 * S, 0.14 * S);
-        // spalle e torace
-        c.beginPath();
-        c.moveTo(cx - 0.46 * S, top + S);
-        c.quadraticCurveTo(cx - 0.44 * S, top + 0.6 * S, cx - 0.1 * S, top + 0.5 * S);
-        c.lineTo(cx + 0.1 * S, top + 0.5 * S);
-        c.quadraticCurveTo(cx + 0.44 * S, top + 0.6 * S, cx + 0.46 * S, top + S);
-        c.closePath();
-        c.fill();
-        // visiera: una fascia vuota sugli occhi, con due punti luce
-        c.globalCompositeOperation = "destination-out";
-        c.beginPath();
-        c.roundRect?.(cx - 0.125 * S, top + 0.165 * S, 0.25 * S, 0.055 * S, 0.027 * S);
-        c.fill();
-        // linee di giuntura: collo e sterno
-        c.fillRect(cx - 0.004 * S, top + 0.56 * S, 0.008 * S, 0.34 * S);
-        c.fillRect(cx - 0.17 * S, top + 0.095 * S, 0.34 * S, 0.004 * S);
-        c.globalCompositeOperation = "source-over";
-        c.fillStyle = "#000";
-        [-1, 1].forEach((l) => {
-          c.beginPath();
-          c.arc(cx + l * 0.06 * S, top + 0.1925 * S, 0.012 * S, 0, Math.PI * 2);
-          c.fill();
-        });
-
-        const dati = c.getImageData(0, 0, fuori.width, fuori.height).data;
-        const punti: Array<[number, number]> = [];
-        for (let y = 0; y < fuori.height; y += 2) {
-          for (let x = 0; x < fuori.width; x += 2) {
-            if (dati[(y * fuori.width + x) * 4 + 3] > 128) punti.push([x, y]);
-          }
-        }
-        if (!punti.length) return;
-        const n = Math.min(punti.length, Math.floor(lista.length * 0.9));
-        for (let i = 0; i < n; i++) {
-          const j = i + Math.floor(Math.random() * (punti.length - i));
-          [punti[i], punti[j]] = [punti[j], punti[i]];
-          const p = lista[i];
-          p.f = true;
-          p.r = 0.8 + Math.random() * 0.6;
-          p.ox = punti[i][0] + (Math.random() - 0.5) * 2;
-          p.oy = punti[i][1] + (Math.random() - 0.5) * 2;
-          // partono sparse: l'apertura è il busto che si compone
-          p.x = Math.random() * w;
-          p.y = Math.random() * h;
-        }
-      };
-
-      // a migliaia, un stroke() per particella è troppo lento (ogni chiamata ha
-      // un costo fisso, oltre a quello del tratto in sé). Le si raggruppa invece
-      // in poche fasce di luminosità — ognuna un solo Path2D, un solo stroke() —
-      // così il costo per frame resta quasi piatto anche a 3000 particelle.
-      const FASCE = [
-        { sotto: 0.15, colore: "rgba(212,162,58,0.16)", larghezza: 1.1 },
-        { sotto: 0.4, colore: "rgba(212,162,58,0.38)", larghezza: 1.4 },
-        { sotto: 0.7, colore: "rgba(255,241,209,0.55)", larghezza: 1.7 },
-        { sotto: 1.01, colore: "rgba(255,241,209,0.82)", larghezza: 2 },
-      ];
-      const disegna = () => {
-        if (autonoma && performance.now() - ultimoTocco > 2500) {
-          const k = performance.now() / 1000;
-          mouse.x = W * (0.5 + 0.38 * Math.sin(k * 0.5));
-          mouse.y = H * (0.45 + 0.32 * Math.sin(k * 0.77 + 1.2));
-        }
-        ctx.clearRect(0, 0, W, H);
-        // Path2D non si svuota: se ne crea uno nuovo per fascia a ogni frame
-        const percorsi = FASCE.map(() => new Path2D());
-        // le particelle del busto: un tratto più chiaro e fermo, che si allunga solo in corsa
-        const busto = new Path2D();
-        const bustoCaldo = new Path2D();
-
-        for (const p of particelle) {
-          const dx = p.x - mouse.x;
-          const dy = p.y - mouse.y;
-          const d = Math.hypot(dx, dy);
-          const vicino = Math.max(0, 1 - d / RAGGIO);
-          if (vicino > 0) {
-            const ang = Math.atan2(dy, dx);
-            p.vx += Math.cos(ang) * vicino * 2.4;
-            p.vy += Math.sin(ang) * vicino * 2.4;
-          }
-          // la molla che riporta ogni particella alla propria origine
-          p.vx += (p.ox - p.x) * 0.012;
-          p.vy += (p.oy - p.y) * 0.012;
-          p.vx *= 0.9;
-          p.vy *= 0.9;
-          p.x += p.vx;
-          p.y += p.vy;
-
-          const vel = Math.hypot(p.vx, p.vy);
-          const lunghezza = p.r + Math.min(9, vel * 1.6);
-          const ang2 = Math.atan2(p.vy, p.vx);
-          const x2 = p.x + Math.cos(ang2) * lunghezza;
-          const y2 = p.y + Math.sin(ang2) * lunghezza;
-
-          if (p.f) {
-            // il busto: oro chiaro di base, bianco-caldo dove la scansione lo sfiora
-            const scan = (performance.now() / 4200) % 1.6;
-            const alt = (p.oy / H - 0.1) / 0.8;
-            const sulla = Math.abs(alt - scan + 0.3) < 0.05;
-            const bersaglio = sulla ? bustoCaldo : busto;
-            bersaglio.moveTo(p.x, p.y);
-            bersaglio.lineTo(p.x + Math.cos(ang2) * (vel > 0.35 ? 0.6 + Math.min(8, vel * 1.4) : 0.3), p.y + Math.sin(ang2) * (vel > 0.35 ? 0.6 + Math.min(8, vel * 1.4) : 0.3));
-            continue;
-          }
-          const fascia = FASCE.findIndex((f) => vicino < f.sotto);
-          const percorso = percorsi[fascia === -1 ? FASCE.length - 1 : fascia];
-          percorso.moveTo(p.x, p.y);
-          percorso.lineTo(x2, y2);
-        }
-
-        ctx.lineCap = "round";
-        ctx.strokeStyle = "rgba(224,180,92,0.7)";
-        ctx.lineWidth = 1.6;
-        ctx.stroke(busto);
-        ctx.strokeStyle = "rgba(255,248,230,0.98)";
-        ctx.lineWidth = 2.3;
-        ctx.stroke(bustoCaldo);
-        FASCE.forEach((f, i) => {
-          ctx.strokeStyle = f.colore;
-          ctx.lineWidth = f.larghezza;
-          ctx.stroke(percorsi[i]);
-        });
-      };
-
-      let vivo = true;
-      const giro = () => {
-        if (!vivo) return;
-        if (visibile && !document.hidden) disegna();
-        requestAnimationFrame(giro);
-      };
-      const suMouse = (e: MouseEvent) => {
-        const r = tela.getBoundingClientRect();
-        mouse.x = e.clientX - r.left;
-        mouse.y = e.clientY - r.top;
-      };
-      const suTocco = (e: TouchEvent) => {
-        const t = e.touches[0];
-        if (!t) return;
-        const r = tela.getBoundingClientRect();
-        mouse.x = t.clientX - r.left;
-        mouse.y = t.clientY - r.top;
-        ultimoTocco = performance.now();
-      };
-      // fuori schermo non si disegna: sul telefono la batteria conta
-      const osservatore =
-        "IntersectionObserver" in window
-          ? new IntersectionObserver((v) => {
-              visibile = v[0]?.isIntersecting ?? true;
-            })
-          : null;
-      osservatore?.observe(tela);
-      window.addEventListener("mousemove", suMouse);
-      if (autonoma) {
-        window.addEventListener("touchstart", suTocco, { passive: true });
-        window.addEventListener("touchmove", suTocco, { passive: true });
-      }
-      window.addEventListener("resize", misura);
-      misura();
-      giro();
-
-      return {
-        pulisci: () => {
-          vivo = false;
-          osservatore?.disconnect();
-          window.removeEventListener("mousemove", suMouse);
-          window.removeEventListener("touchstart", suTocco);
-          window.removeEventListener("touchmove", suTocco);
-          window.removeEventListener("resize", misura);
-        },
-      };
-    };
-
     const tela = uno<HTMLCanvasElement>(".au-tela");
 
     /** il contatore 000→100 e la linea d'oro dell'intro, sulla durata data */
@@ -550,7 +316,7 @@ export function Motore({ children }: { children: ReactNode }) {
       }, root);
 
       const heroTela = uno<HTMLCanvasElement>(".au-hero-tela");
-      const particelle = heroTela ? creaParticelleAria(heroTela, true) : null;
+      const particelle = heroTela ? creaOcchio(heroTela, true) : null;
       const ricalcola = () => ScrollTrigger.refresh();
       window.addEventListener("load", ricalcola);
       document.fonts?.ready.then(ricalcola);
@@ -743,7 +509,7 @@ export function Motore({ children }: { children: ReactNode }) {
       }
 
       const heroTela = uno<HTMLCanvasElement>(".au-hero-tela");
-      const particelleAria = heroTela ? creaParticelleAria(heroTela) : null;
+      const particelleAria = heroTela ? creaOcchio(heroTela) : null;
       if (particelleAria) daPulire.push(particelleAria.pulisci);
 
       /* rail: la firma. Si chiude lungo tutta la pagina. ----------------- */

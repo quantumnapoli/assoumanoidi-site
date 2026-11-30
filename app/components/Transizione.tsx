@@ -13,6 +13,14 @@ import { useEffect, useRef } from "react";
 const CHIAVE = "au-trans";
 const EASE = "cubic-bezier(0.76, 0, 0.24, 1)";
 
+/* Il taglio è obliquo: il bordo che avanza sale da destra verso sinistra.
+   Poligoni a quattro punti (alto-sx, alto-dx, basso-dx, basso-sx), sempre con lo stesso numero di vertici
+   così il browser può interpolarli. */
+const CHIUSO_SOTTO = "polygon(0% 135%, 100% 100%, 100% 135%, 0% 135%)";
+const PIENO = "polygon(0% -35%, 100% -35%, 100% 135%, 0% 135%)";
+const ENTRA_FINE = "polygon(0% 0%, 100% -35%, 100% 135%, 0% 135%)";
+const ESCE_FINE = "polygon(0% -35%, 100% -35%, 100% -35%, 0% 0%)";
+
 export function Transizione() {
   const rif = useRef<HTMLDivElement>(null);
 
@@ -32,16 +40,22 @@ export function Transizione() {
         html.classList.remove("au-entra");
         return;
       }
+      const blu = el.querySelector<HTMLElement>(".au-trans-blu");
+      const oro = el.querySelector<HTMLElement>(".au-trans-oro");
+      const logo = el.querySelector<HTMLElement>(".au-trans-logo");
       window.setTimeout(() => {
-        const a = el.animate(
-          [{ transform: "translateY(0)" }, { transform: "translateY(-100%)" }],
-          { duration: 650, easing: EASE, fill: "forwards" },
-        );
+        logo?.animate([{ opacity: 1, transform: "scale(1) rotate(0deg)" }, { opacity: 0, transform: "scale(1.25) rotate(8deg)" }], {
+          duration: 320, easing: "ease-in", fill: "forwards",
+        });
+        // il blu si ritira per primo, il filo d'oro gli va dietro
+        blu?.animate([{ clipPath: PIENO }, { clipPath: ESCE_FINE }], { duration: 720, delay: 180, easing: EASE, fill: "forwards" });
+        const a = oro?.animate([{ clipPath: PIENO }, { clipPath: ESCE_FINE }], { duration: 720, delay: 260, easing: EASE, fill: "forwards" });
+        if (!a) return html.classList.remove("au-entra");
         a.onfinish = () => {
           html.classList.remove("au-entra");
-          a.cancel();
+          el.getAnimations({ subtree: true }).forEach((x) => x.cancel());
         };
-      }, 80);
+      }, 60);
     };
     apri();
 
@@ -62,13 +76,21 @@ export function Transizione() {
         sessionStorage.setItem(CHIAVE, "1");
       } catch {}
       el.style.visibility = "visible";
-      const an = el.animate(
-        [{ transform: "translateY(100%)" }, { transform: "translateY(0)" }],
-        { duration: 480, easing: EASE, fill: "forwards" },
-      );
-      an.onfinish = () => {
+      const blu = el.querySelector<HTMLElement>(".au-trans-blu");
+      const oro = el.querySelector<HTMLElement>(".au-trans-oro");
+      const logo = el.querySelector<HTMLElement>(".au-trans-logo");
+      // il filo d'oro apre il taglio, il blu lo riempie subito dopo, poi entra il simbolo
+      oro?.animate([{ clipPath: CHIUSO_SOTTO }, { clipPath: ENTRA_FINE }], { duration: 620, easing: EASE, fill: "forwards" });
+      const an = blu?.animate([{ clipPath: CHIUSO_SOTTO }, { clipPath: ENTRA_FINE }], { duration: 620, delay: 80, easing: EASE, fill: "forwards" });
+      logo?.animate([{ opacity: 0, transform: "scale(0.6) rotate(-12deg)" }, { opacity: 1, transform: "scale(1) rotate(0deg)" }], {
+        duration: 420, delay: 420, easing: "cubic-bezier(0.34, 1.56, 0.64, 1)", fill: "forwards",
+      });
+      const vai = () => {
         location.href = url.href;
       };
+      if (!an) return vai();
+      // si naviga quando il simbolo è entrato: un attimo per vederlo
+      an.onfinish = () => window.setTimeout(vai, 260);
     };
     document.addEventListener("click", alClic);
 
@@ -76,7 +98,7 @@ export function Transizione() {
     const alRitorno = (e: PageTransitionEvent) => {
       if (!e.persisted) return;
       inCorso = false;
-      el.getAnimations().forEach((x) => x.cancel());
+      el.getAnimations({ subtree: true }).forEach((x) => x.cancel());
       el.style.visibility = "";
       html.classList.remove("au-entra");
     };
@@ -89,7 +111,10 @@ export function Transizione() {
 
   return (
     <div className="au-trans" ref={rif} aria-hidden="true">
-      <img src="/loghi/assoumanoidi-verticale-scuro.svg" alt="" width={240} height={101} />
+      <div className="au-trans-oro" />
+      <div className="au-trans-blu">
+        <img className="au-trans-logo" src="/loghi/assoumanoidi-simbolo-scuro.svg" alt="" width={120} height={120} />
+      </div>
     </div>
   );
 }
