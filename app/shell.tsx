@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { manrope } from "./fonts";
 import { FuturoProvider } from "./components/Futuro";
+import { GETTERMS_LANG, GETTERMS_WIDGET } from "./getterms";
 import type { Lingua } from "./lingue";
 import "./globals.css";
 import "./landing.css";
@@ -63,6 +64,12 @@ export const viewport: Viewport = {
 export function Shell({ lingua, children }: { lingua: Lingua; children: React.ReactNode }) {
   return (
     <html lang={lingua} className={manrope.variable}>
+      <head>
+        <link rel="preload" href={`https://gettermscmp.com/cookie-consent/blocker/${GETTERMS_WIDGET}/${GETTERMS_LANG}?auto=true`} as="script" />
+        {/* eslint-disable-next-line @next/next/no-sync-scripts -- il blocco dei cookie deve girare prima di tutto */}
+        <script type="text/javascript" src={`https://gettermscmp.com/cookie-consent/blocker/${GETTERMS_WIDGET}/${GETTERMS_LANG}?auto=true`} />
+        <script async type="text/javascript" src={`https://gettermscmp.com/cookie-consent/widget/${GETTERMS_WIDGET}/${GETTERMS_LANG}?auto=true`} />
+      </head>
       <body>
         <FuturoProvider lingua={lingua}>{children}</FuturoProvider>
         <script

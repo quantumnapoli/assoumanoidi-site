@@ -43,7 +43,7 @@ const PRIVACY: Record<Lingua, Testo> = {
       {
         titolo: "Cookie e strumenti di analisi",
         testo:
-          "Il sito non usa cookie di profilazione né strumenti di analisi del traffico. Il browser conserva solo un’impostazione della sessione per la presentazione iniziale, che non viene inviata a nessuno.",
+          "Il sito non usa cookie di profilazione né strumenti di analisi del traffico. Il browser conserva solo un’impostazione della sessione per la presentazione iniziale, che non viene inviata a nessuno. Le scelte sui cookie si gestiscono dal banner; la cookie policy completa è linkata in fondo a ogni pagina.",
       },
       {
         titolo: "Hosting",
@@ -88,7 +88,7 @@ const PRIVACY: Record<Lingua, Testo> = {
       {
         titolo: "Cookies and analytics",
         testo:
-          "The site uses no profiling cookies and no traffic analytics tools. The browser only keeps a session setting for the opening presentation, which is not sent to anyone.",
+          "The site uses no profiling cookies and no traffic analytics tools. The browser only keeps a session setting for the opening presentation, which is not sent to anyone. Cookie choices are managed from the banner; the full cookie policy is linked at the bottom of every page.",
       },
       {
         titolo: "Hosting",
