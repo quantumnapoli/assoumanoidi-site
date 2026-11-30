@@ -34,6 +34,7 @@ function Corpo({ t, sito }: { t: TestiNorme; sito: Lingua }) {
             </a>
           ))}
           <a href={`#${t.lingua}-invio`}>
+            <em>@</em>
             <span>{t.invio.titolo}</span>
           </a>
         </nav>
