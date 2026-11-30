@@ -2696,3 +2696,39 @@ div[id] {
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
+
+/* intro già vista in questa sessione: non deve nemmeno comparire (lo script in <head> mette la classe) */
+.au-vista .au-intro {
+  display: none;
+}
+
+/* taglio tra le pagine (vedi components/Transizione.tsx) */
+.au-trans {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--inchiostro);
+  transform: translateY(100%);
+  visibility: hidden;
+  pointer-events: none;
+}
+.au-trans img {
+  width: clamp(150px, 20vw, 240px);
+  height: auto;
+}
+.au-entra .au-trans {
+  transform: none;
+  visibility: visible;
+  pointer-events: auto;
+  /* rete di sicurezza: se lo script non parte la tenda si toglie da sola */
+  animation: au-trans-scadenza 0s linear 4s forwards;
+}
+@keyframes au-trans-scadenza {
+  to {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
