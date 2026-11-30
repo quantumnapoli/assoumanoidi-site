@@ -1,3 +1,4 @@
+import { ESEMPIO_PREMIUM } from "./esempio-premium";
 import { SOCIETA, type Societa } from "./societa";
 
 /**
@@ -138,6 +139,17 @@ export async function produttori(): Promise<{ lista: Produttore[]; fonte: "datab
 export async function produttore(slug: string): Promise<SchedaProduttore | null> {
   const a = await leggi<ApiAzienda>(`/api/directory/${encodeURIComponent(slug)}`);
   if (a?.slug && a.premium) return { ...daApi(a), profilo: a.profile ? daProfilo(a.profile) : null, schedeModelli: a.modelCards ?? [] };
+  return null;
+}
+
+/**
+ * Come `produttore`, ma con `?premium=1` mostra anche la scheda premium di Generative Bionics
+ * (dati raccolti dalla stampa) pur senza un periodo premium in corso: serve per vederla prima del lancio.
+ */
+export async function produttoreConAnteprima(slug: string, premium?: string): Promise<SchedaProduttore | null> {
+  const reale = await produttore(slug);
+  if (reale) return reale;
+  if (premium === "1" && slug === ESEMPIO_PREMIUM.slug) return ESEMPIO_PREMIUM;
   return null;
 }
 

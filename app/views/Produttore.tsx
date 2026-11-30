@@ -38,7 +38,7 @@ export function Produttore({ p, lingua }: { p: SchedaProduttore; lingua: Lingua 
     return (
       <>
         <Nav sottopagina lingua={lingua} voci={NAV(ROTTE)} testi={NAV_TESTI} aderisci={ROTTE.aderisci}
-          altraLingua={pr.esempio ? `/anteprima/scheda-premium?lang=${altra(lingua)}` : `${PAGINE.directory[altra(lingua)]}/${p.slug}`} />
+          altraLingua={pr.esempio ? `${PAGINE.directory[altra(lingua)]}/${p.slug}?premium=1` : `${PAGINE.directory[altra(lingua)]}/${p.slug}`} />
         <ProduttoreTop p={p} pr={pr} lingua={lingua} />
         {!pr.esempio && jsonLd}
         <Piede lingua={lingua} />

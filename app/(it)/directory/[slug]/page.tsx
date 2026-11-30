@@ -1,20 +1,21 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { inLingua, produttore, produttoriPremium } from "../../../dati";
+import { inLingua, produttoreConAnteprima } from "../../../dati";
 import { PAGINE } from "../../../lingue";
 import { Produttore } from "../../../views/Produttore";
 
-export const revalidate = 300;
-export const dynamicParams = true;
+// con ?premium=1 la pagina dipende dall'indirizzo, quindi si genera a ogni richiesta (i dati restano in cache a livello di fetch)
+export const dynamic = "force-dynamic";
 
-export async function generateStaticParams() {
-  return (await produttoriPremium()).map((p) => ({ slug: p.slug }));
-}
+type Q = { premium?: string };
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<Q> }): Promise<Metadata> {
   const { slug } = await params;
-  const p = await produttore(slug);
+  const { premium } = await searchParams;
+  const p = await produttoreConAnteprima(slug, premium);
   if (!p) return {};
+  // la scheda mostrata con ?premium=1 senza un piano in corso non va indicizzata
+  const anteprima = !!p.profilo?.esempio;
   const descr = (p.profilo ? inLingua(p.profilo.tagline, "it") : "") || p.nota;
   return {
     title: `${p.nome} — directory dei costruttori di umanoidi — AssoUmanoidi`,
@@ -23,12 +24,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       canonical: `${PAGINE.directory.it}/${p.slug}`,
       languages: { it: `${PAGINE.directory.it}/${p.slug}`, en: `${PAGINE.directory.en}/${p.slug}`, "x-default": `${PAGINE.directory.it}/${p.slug}` },
     },
+    robots: anteprima ? { index: false, follow: false } : undefined,
     openGraph: p.profilo?.cover ? { images: [p.profilo.cover.url] } : undefined,
   };
 }
 
-export default async function Pagina({ params }: { params: Promise<{ slug: string }> }) {
-  const p = await produttore((await params).slug);
+export default async function Pagina({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<Q> }) {
+  const p = await produttoreConAnteprima((await params).slug, (await searchParams).premium);
   if (!p) notFound();
   return <Produttore p={p} lingua="it" />;
 }
