@@ -350,6 +350,13 @@ export function Home({ lingua }: { lingua: Lingua }) {
               </h2>
               <p className="au-cam-intro">{CAMERE.intro}</p>
 
+              {/* solo da telefono: le tre Camere come tre cerchi che si sovrappongono (il diagramma animato resta sul desktop) */}
+              <div className="au-cam-venn" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+              </div>
+
               <div className="au-cam-passi">
                 {CAMERE.voci.map((v) => (
                   <div className="au-cam-passo" key={v.et}>
