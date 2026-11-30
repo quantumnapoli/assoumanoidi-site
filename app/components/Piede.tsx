@@ -80,6 +80,9 @@ export function Piede({ lingua = "it" }: { lingua?: Lingua }) {
         <span>{PIEDE.paese}</span>
         <LinkFuturo chiave="privacy">{lingua === "en" ? "Privacy policy" : "Privacy"}</LinkFuturo>
         <a href={rotte(lingua).cookie.href}>Cookie policy</a>
+        <a href="/download/assoumanoidi-logo-kit.zip" download>
+          Logo kit (ZIP)
+        </a>
       </div>
     </footer>
   );
