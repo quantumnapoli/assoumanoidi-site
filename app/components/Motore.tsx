@@ -1181,6 +1181,16 @@ export function Motore({ children }: { children: ReactNode }) {
        pixel farebbe atterrare *sotto* la sezione ancora fissa. Tutte le sezioni
        hanno abbastanza spazio in cima da non finire sotto la nav. */
     const vaiA = (bersaglio: Element, immediato = false) => {
+      // Una sezione bloccata (pin) cambia posizione col passare dello scroll: da sopra
+      // il suo rettangolo è all'inizio, da sotto è sulla fine del blocco. Per atterrare
+      // sempre all'inizio si usa dove il pin comincia, che non dipende da dove si è.
+      const pin = ScrollTrigger.getAll().find(
+        (st) => st.pin === bersaglio || (st.trigger === bersaglio && st.pin),
+      );
+      if (pin) {
+        lenis.scrollTo(pin.start, { duration: immediato ? 0 : 1.1, immediate: immediato, lock: true });
+        return;
+      }
       lenis.scrollTo(bersaglio as HTMLElement, {
         offset: 0,
         duration: immediato ? 0 : 1.1,

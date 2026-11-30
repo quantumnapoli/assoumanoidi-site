@@ -1405,43 +1405,123 @@ div[id] {
 .au-rete-griglia {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  border-top: 1px solid var(--linea-c);
-  border-left: 1px solid var(--linea-c);
+  gap: 16px;
 }
 .au-rete-cella {
-  border-right: 1px solid var(--linea-c);
-  border-bottom: 1px solid var(--linea-c);
-  padding: clamp(24px, 3vw, 38px) clamp(20px, 2.4vw, 30px);
-  min-height: 190px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid var(--linea-c);
+  border-radius: 22px;
+  background: #fff;
+  padding: clamp(24px, 3vw, 34px) clamp(22px, 2.6vw, 32px);
+  min-height: 250px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 24px;
-  transition: background 0.25s;
+  gap: 28px;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.45s, border-color 0.45s, background 0.45s, color 0.45s;
+}
+/* filo d'oro che si disegna in alto all'hover */
+.au-rete-cella::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--oro), rgba(212, 162, 58, 0));
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+/* alone che segue l'angolo in alto a destra */
+.au-rete-cella::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: -60px;
+  top: -60px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212, 162, 58, 0.35), rgba(212, 162, 58, 0) 70%);
+  opacity: 0;
+  transition: opacity 0.5s;
 }
 .au-rete-cella:hover {
-  background: var(--carta-2);
+  transform: translateY(-6px);
+  background: var(--inchiostro);
+  border-color: rgba(212, 162, 58, 0.5);
+  box-shadow: 0 30px 60px -28px rgba(11, 29, 58, 0.55);
+  color: var(--su-inchiostro);
 }
-.au-rete-cella em {
+.au-rete-cella:hover::before {
+  transform: scaleX(1);
+}
+.au-rete-cella:hover::after {
+  opacity: 1;
+}
+.au-rete-num {
+  position: absolute;
+  right: 20px;
+  top: 6px;
+  z-index: -1;
   font-family: var(--font-manrope), system-ui, sans-serif;
-  font-variant-numeric: tabular-nums;
-  font-style: normal;
-  font-size: 10px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--acc-su-chiaro);
+  font-weight: 800;
+  font-size: clamp(88px, 9vw, 132px);
+  line-height: 1;
+  letter-spacing: -0.06em;
+  color: rgba(11, 29, 58, 0.05);
+  transition: color 0.45s, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.au-rete-cella:hover .au-rete-num {
+  color: rgba(212, 162, 58, 0.16);
+  transform: translateY(6px);
+}
+.au-rete-icona {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  color: var(--oro);
+  background: rgba(212, 162, 58, 0.12);
+  border: 1px solid rgba(212, 162, 58, 0.35);
+  transition: background 0.45s, color 0.45s, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.au-rete-icona svg {
+  width: 28px;
+  height: 28px;
+}
+.au-rete-cella:hover .au-rete-icona {
+  background: var(--oro);
+  color: var(--inchiostro);
+  transform: rotate(-6deg) scale(1.06);
 }
 .au-rete-cella h3 {
   font-family: var(--font-manrope), system-ui, sans-serif;
-  font-weight: 700;
-  font-size: 21px;
-  letter-spacing: -0.03em;
+  font-weight: 800;
+  font-size: 23px;
+  letter-spacing: -0.035em;
   margin-bottom: 8px;
 }
 .au-rete-cella p {
   font-size: 14.5px;
   line-height: 1.6;
   color: var(--su-carta-m);
+  transition: color 0.45s;
+}
+.au-rete-cella:hover p {
+  color: var(--su-inchiostro-m);
+}
+@media (prefers-reduced-motion: reduce) {
+  .au-rete-cella,
+  .au-rete-cella *,
+  .au-rete-cella::before,
+  .au-rete-cella::after {
+    transition: none !important;
+  }
 }
 .au-rete-nota {
   margin-top: 34px;
@@ -2695,4 +2775,40 @@ div[id] {
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+}
+
+/* intro già vista in questa sessione: non deve nemmeno comparire (lo script in <head> mette la classe) */
+.au-vista .au-intro {
+  display: none;
+}
+
+/* taglio tra le pagine (vedi components/Transizione.tsx) */
+.au-trans {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--inchiostro);
+  transform: translateY(100%);
+  visibility: hidden;
+  pointer-events: none;
+}
+.au-trans img {
+  width: clamp(150px, 20vw, 240px);
+  height: auto;
+}
+.au-entra .au-trans {
+  transform: none;
+  visibility: visible;
+  pointer-events: auto;
+  /* rete di sicurezza: se lo script non parte la tenda si toglie da sola */
+  animation: au-trans-scadenza 0s linear 4s forwards;
+}
+@keyframes au-trans-scadenza {
+  to {
+    visibility: hidden;
+    pointer-events: none;
+  }
 }

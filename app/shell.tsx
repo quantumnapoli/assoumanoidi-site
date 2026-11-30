@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { manrope } from "./fonts";
+import { Transizione } from "./components/Transizione";
 import { FuturoProvider } from "./components/Futuro";
 import { GETTERMS_LANG, GETTERMS_WIDGET } from "./getterms";
 import type { Lingua } from "./lingue";
@@ -63,8 +64,14 @@ export const viewport: Viewport = {
 
 export function Shell({ lingua, children }: { lingua: Lingua; children: React.ReactNode }) {
   return (
-    <html lang={lingua} className={manrope.variable}>
+    <html lang={lingua} className={manrope.variable} suppressHydrationWarning>
       <head>
+        {/* prima del primo disegno: l'intro già vista non riappare, e dopo un taglio la tenda è già chiusa */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var d=document.documentElement,s=sessionStorage;if(s.getItem("au-intro-vista")==="1")d.classList.add("au-vista");if(s.getItem("au-trans")==="1"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("au-entra")}catch(e){}`,
+          }}
+        />
         <link rel="preload" href={`https://gettermscmp.com/cookie-consent/blocker/${GETTERMS_WIDGET}/${GETTERMS_LANG}?auto=true`} as="script" />
         {/* eslint-disable-next-line @next/next/no-sync-scripts -- il blocco dei cookie deve girare prima di tutto */}
         <script type="text/javascript" src={`https://gettermscmp.com/cookie-consent/blocker/${GETTERMS_WIDGET}/${GETTERMS_LANG}?auto=true`} />
@@ -72,6 +79,7 @@ export function Shell({ lingua, children }: { lingua: Lingua; children: React.Re
       </head>
       <body>
         <FuturoProvider lingua={lingua}>{children}</FuturoProvider>
+        <Transizione />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
