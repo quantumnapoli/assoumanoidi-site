@@ -57,7 +57,7 @@ export const metadataRadice = (l: Lingua): Metadata => ({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#0b1d3a",
+  themeColor: "#050d1d",
   width: "device-width",
   initialScale: 1,
 };

@@ -5,7 +5,7 @@
 
 :root {
   /* ---- brand book -------------------------------------------------- */
-  --navy: #0b1d3a;
+  --navy: #050d1d;
   --oro: #d4a23a;
   --bianco: #f4f4f4;
   --grigio: #8d8d8d;
@@ -13,8 +13,8 @@
 
   /* ---- superfici derivate ------------------------------------------ */
   --inchiostro: var(--navy);
-  --inchiostro-2: #10254a;
-  --inchiostro-3: #17325f;
+  --inchiostro-2: #0a1830;
+  --inchiostro-3: #10244a;
   --carta: var(--bianco);
   --carta-2: #e8e8e8;
   --carta-3: #d9d9d9;

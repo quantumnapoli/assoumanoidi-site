@@ -159,7 +159,7 @@ export function Motore({ children }: { children: ReactNode }) {
       if (!ctx) return null;
       let W = 0;
       let H = 0;
-      type Particella = { ox: number; oy: number; x: number; y: number; vx: number; vy: number; r: number };
+      type Particella = { ox: number; oy: number; x: number; y: number; vx: number; vy: number; r: number; f?: boolean };
       let particelle: Particella[] = [];
       const mouse = { x: -1e4, y: -1e4 };
       const RAGGIO = autonoma ? 150 : 260;
@@ -182,6 +182,81 @@ export function Motore({ children }: { children: ReactNode }) {
           const y = Math.random() * H;
           return { ox: x, oy: y, x, y, vx: 0, vy: 0, r: 1 + Math.random() * 1.5 };
         });
+        daiForma(particelle, W, H);
+      };
+
+      /** Una parte delle particelle ha per origine un busto umanoide (testa, collo,
+       * spalle, visiera): si compone da sola all'apertura e, se il mouse la disfa,
+       * la molla la ricompone. Il busto si disegna su una tela fuori schermo e i
+       * punti di arrivo si campionano dai pixel pieni. */
+      const daiForma = (lista: Particella[], w: number, h: number) => {
+        if (w < 360 || h < 300) return;
+        const fuori = document.createElement("canvas");
+        fuori.width = Math.floor(w);
+        fuori.height = Math.floor(h);
+        const c = fuori.getContext("2d");
+        if (!c) return;
+        const S = h * (w < 700 ? 0.5 : 0.66);
+        const cx = w * (w < 700 ? 0.5 : 0.79);
+        const top = h * (w < 700 ? 0.3 : 0.2);
+        c.fillStyle = "#000";
+        // testa
+        c.beginPath();
+        c.ellipse(cx, top + 0.2 * S, 0.165 * S, 0.205 * S, 0, 0, Math.PI * 2);
+        c.fill();
+        // mascella più stretta
+        c.beginPath();
+        c.moveTo(cx - 0.15 * S, top + 0.28 * S);
+        c.quadraticCurveTo(cx - 0.1 * S, top + 0.43 * S, cx, top + 0.44 * S);
+        c.quadraticCurveTo(cx + 0.1 * S, top + 0.43 * S, cx + 0.15 * S, top + 0.28 * S);
+        c.fill();
+        // collo
+        c.fillRect(cx - 0.05 * S, top + 0.38 * S, 0.1 * S, 0.14 * S);
+        // spalle e torace
+        c.beginPath();
+        c.moveTo(cx - 0.46 * S, top + S);
+        c.quadraticCurveTo(cx - 0.44 * S, top + 0.6 * S, cx - 0.1 * S, top + 0.5 * S);
+        c.lineTo(cx + 0.1 * S, top + 0.5 * S);
+        c.quadraticCurveTo(cx + 0.44 * S, top + 0.6 * S, cx + 0.46 * S, top + S);
+        c.closePath();
+        c.fill();
+        // visiera: una fascia vuota sugli occhi, con due punti luce
+        c.globalCompositeOperation = "destination-out";
+        c.beginPath();
+        c.roundRect?.(cx - 0.125 * S, top + 0.165 * S, 0.25 * S, 0.055 * S, 0.027 * S);
+        c.fill();
+        // linee di giuntura: collo e sterno
+        c.fillRect(cx - 0.004 * S, top + 0.56 * S, 0.008 * S, 0.34 * S);
+        c.fillRect(cx - 0.17 * S, top + 0.095 * S, 0.34 * S, 0.004 * S);
+        c.globalCompositeOperation = "source-over";
+        c.fillStyle = "#000";
+        [-1, 1].forEach((l) => {
+          c.beginPath();
+          c.arc(cx + l * 0.06 * S, top + 0.1925 * S, 0.012 * S, 0, Math.PI * 2);
+          c.fill();
+        });
+
+        const dati = c.getImageData(0, 0, fuori.width, fuori.height).data;
+        const punti: Array<[number, number]> = [];
+        for (let y = 0; y < fuori.height; y += 2) {
+          for (let x = 0; x < fuori.width; x += 2) {
+            if (dati[(y * fuori.width + x) * 4 + 3] > 128) punti.push([x, y]);
+          }
+        }
+        if (!punti.length) return;
+        const n = Math.min(punti.length, Math.floor(lista.length * 0.9));
+        for (let i = 0; i < n; i++) {
+          const j = i + Math.floor(Math.random() * (punti.length - i));
+          [punti[i], punti[j]] = [punti[j], punti[i]];
+          const p = lista[i];
+          p.f = true;
+          p.r = 0.8 + Math.random() * 0.6;
+          p.ox = punti[i][0] + (Math.random() - 0.5) * 2;
+          p.oy = punti[i][1] + (Math.random() - 0.5) * 2;
+          // partono sparse: l'apertura è il busto che si compone
+          p.x = Math.random() * w;
+          p.y = Math.random() * h;
+        }
       };
 
       // a migliaia, un stroke() per particella è troppo lento (ogni chiamata ha
@@ -203,6 +278,9 @@ export function Motore({ children }: { children: ReactNode }) {
         ctx.clearRect(0, 0, W, H);
         // Path2D non si svuota: se ne crea uno nuovo per fascia a ogni frame
         const percorsi = FASCE.map(() => new Path2D());
+        // le particelle del busto: un tratto più chiaro e fermo, che si allunga solo in corsa
+        const busto = new Path2D();
+        const bustoCaldo = new Path2D();
 
         for (const p of particelle) {
           const dx = p.x - mouse.x;
@@ -228,6 +306,16 @@ export function Motore({ children }: { children: ReactNode }) {
           const x2 = p.x + Math.cos(ang2) * lunghezza;
           const y2 = p.y + Math.sin(ang2) * lunghezza;
 
+          if (p.f) {
+            // il busto: oro chiaro di base, bianco-caldo dove la scansione lo sfiora
+            const scan = (performance.now() / 4200) % 1.6;
+            const alt = (p.oy / H - 0.1) / 0.8;
+            const sulla = Math.abs(alt - scan + 0.3) < 0.05;
+            const bersaglio = sulla ? bustoCaldo : busto;
+            bersaglio.moveTo(p.x, p.y);
+            bersaglio.lineTo(p.x + Math.cos(ang2) * (vel > 0.35 ? 0.6 + Math.min(8, vel * 1.4) : 0.3), p.y + Math.sin(ang2) * (vel > 0.35 ? 0.6 + Math.min(8, vel * 1.4) : 0.3));
+            continue;
+          }
           const fascia = FASCE.findIndex((f) => vicino < f.sotto);
           const percorso = percorsi[fascia === -1 ? FASCE.length - 1 : fascia];
           percorso.moveTo(p.x, p.y);
@@ -235,6 +323,12 @@ export function Motore({ children }: { children: ReactNode }) {
         }
 
         ctx.lineCap = "round";
+        ctx.strokeStyle = "rgba(224,180,92,0.7)";
+        ctx.lineWidth = 1.6;
+        ctx.stroke(busto);
+        ctx.strokeStyle = "rgba(255,248,230,0.98)";
+        ctx.lineWidth = 2.3;
+        ctx.stroke(bustoCaldo);
         FASCE.forEach((f, i) => {
           ctx.strokeStyle = f.colore;
           ctx.lineWidth = f.larghezza;
