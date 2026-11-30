@@ -31,6 +31,23 @@ function forte(t: string) {
     .map((p, i) => (i % 2 ? <strong key={i}>{p}</strong> : <span key={i}>{p}</span>));
 }
 
+const T = { fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round", strokeLinejoin: "round" } as const;
+/** icone a tratto per le sei voci della rete, nell'ordine di RETE.voci */
+const ICONE_RETE = [
+  // istituzioni: colonnato
+  <svg key="i" viewBox="0 0 32 32" {...T}><path d="M4 12 16 5l12 7M6 12h20M8 12v11M14 12v11M18 12v11M24 12v11M5 23h22M3 27h26" /></svg>,
+  // università: tocco accademico
+  <svg key="u" viewBox="0 0 32 32" {...T}><path d="m2 12 14-6 14 6-14 6-14-6ZM8 15v6c0 2 4 4 8 4s8-2 8-4v-6M30 12v8" /></svg>,
+  // centri di ricerca: provetta
+  <svg key="c" viewBox="0 0 32 32" {...T}><path d="M12 4h8M13 4v9l-6 11a2.5 2.5 0 0 0 2.2 3.6h13.6A2.5 2.5 0 0 0 25 24l-6-11V4M10.5 20h11" /></svg>,
+  // imprese: ingranaggio
+  <svg key="m" viewBox="0 0 32 32" {...T}><circle cx="16" cy="16" r="4.5" /><path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M25.2 6.8l-2.8 2.8M9.6 22.4l-2.8 2.8" /></svg>,
+  // professionisti: valigetta
+  <svg key="p" viewBox="0 0 32 32" {...T}><rect x="4" y="10" width="24" height="16" rx="2.5" /><path d="M11.5 10V7a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v3M4 17h24M14 17v3h4v-3" /></svg>,
+  // cittadini: persone
+  <svg key="z" viewBox="0 0 32 32" {...T}><circle cx="11" cy="11" r="4" /><circle cx="22.5" cy="12.5" r="3" /><path d="M3.5 26c0-4.5 3.4-8 7.5-8s7.5 3.5 7.5 8M20 19.2c.8-.4 1.6-.6 2.5-.6 3.3 0 6 2.8 6 6.4" /></svg>,
+];
+
 export function Home({ lingua }: { lingua: Lingua }) {
   const {
     ADESIONE,
@@ -652,9 +669,10 @@ export function Home({ lingua }: { lingua: Lingua }) {
             </div>
 
             <div className="au-rete-griglia">
-              {RETE.voci.map((v) => (
-                <div className="au-rete-cella" key={v.et}>
-                  <em>{v.et}</em>
+              {RETE.voci.map((v, i) => (
+                <div className="au-rete-cella" key={v.et} style={{ ["--i" as string]: i }}>
+                  <span className="au-rete-num" aria-hidden="true">{v.et}</span>
+                  <span className="au-rete-icona" aria-hidden="true">{ICONE_RETE[i]}</span>
                   <div>
                     <h3>{v.nome}</h3>
                     <p>{v.testo}</p>
