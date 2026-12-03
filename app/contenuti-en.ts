@@ -283,22 +283,22 @@ export const ANAGRAFE = {
 export const RIVISTA = {
   articolo: "Art. 05b — The Journal",
   testata: "Humanoide",
-  occhiello: "Quarterly of culture, innovation and society",
+  occhiello: "Four-monthly journal of culture, innovation and society",
   payoff: ["Ideas", "People", "Future"],
   intro:
-    "Humanoide is AssoUmanoidi’s magazine: stories, ideas and projects to understand today and build the future. Four issues a year on technology, society, science and the philosophy of human–humanoid coexistence.",
-  cadenza: "Quarterly · 4 issues a year",
+    "Humanoide is AssoUmanoidi’s magazine: stories, ideas and projects to understand today and build the future. Three issues a year on technology, society, science and the philosophy of human–humanoid coexistence.",
+  cadenza: "Every four months · 3 issues a year",
   etichette: { numero: "Issue", periodo: "Period", cadenza: "Frequency" },
   scrivi: "Write for Humanoide",
   sito: "Humanoide online",
   ariaNav: "The journal",
   altCopertina: (numero: string, periodo: string) => `Cover of Humanoide ${numero}, ${periodo}`,
   copertinaProva: "Draft cover — not final",
-  uscita: "Issue 1 comes out in March",
+  uscita: "Issue 1 comes out in April",
   cta: "Subscribe to receive it",
   numeroUno: {
     numero: "N.01",
-    periodo: "January–March 2027",
+    periodo: "January–April 2027",
     copertina: "/rivista-copertina.webp",
     sommario: [
       { rubrica: "Technology", titolo: "Human by choice", testo: "Innovation that puts people first." },
@@ -557,7 +557,7 @@ const BIO: Record<string, string[]> = {
     "A digitologist, author and popular communicator of digital culture, he is a consultant and lecturer in digital communication. He has worked for more than thirty years across media, technology and strategy, and has coined neologisms for the digital age, including digitalogia (digitalogy), digitologo (digitologist), Metaprompting strategico (Strategic Metaprompting) and sentimento sintetico (synthetic sentiment). He is the author of essays. He developed Strategic Metaprompting with the 3C Protocol (Compare, Challenge, Curate). He directs the PioneerAIO Research Lab. He is Vice-President and co-founder of the Digital Security Festival and founded Italiamac. He has taught at the Università Vita-Salute San Raffaele and served as a juror for the digital and new technologies category of the Premio eccellenza formazione (PEF), promoted by the Associazione Italiana Formatori. At AssoUmanoidi he is responsible for corporate communication and is Deputy Editor of Humanoide, holding the portfolio for communication and special projects. His personal website is gabrielegobbo.it."
   ],
   "Stefano Colombara": [
-    "Graduated in History and in Education Sciences. Officer at the Emilia-Romagna Region, where he works on professional skills and training. He previously worked in brand and communication strategy. At AssoUmanoidi he is responsible for training activities and for the association’s communication, and complements the Executive Board with management, coordination and organizational skills, focused on structuring training programmes on the Statute, the Code of Ethics, the Charter of Rights and Duties of Humanoids and the Regulations of the Online Humanoid Registry.",
+    "Graduated in History and in Education Sciences. Officer at the Emilia-Romagna Region, where he works on professional skills and training. He previously worked in brand and communication strategy. At AssoUmanoidi he is responsible for internal training and the association’s communication, and complements the Executive Board with management, coordination and organizational skills, focused on structuring training programmes on the Statute, the Code of Ethics, the Charter of Rights and Duties of Humanoids and the Regulations of the Online Humanoid Registry.",
   ],
   "Marco Marsili": [
     "A researcher, analyst, writer and university lecturer, he is Scientific Director of AssoUmanoidi and Editor-in-Chief (legal editor) of Humanoide. A freelance journalist registered with the Italian Order of Journalists, he has held senior editorial roles at news outlets, press agencies, periodicals and book series, and was a professor at the University of Insubria in Varese; he was also scientific and academic coordinator of the Master’s in Communication and Multimedia Journalism. He was a researcher and assistant professor at Ca’ Foscari University of Venice and is currently a researcher at CEI-Iscte, the Centre for International Studies of ISCTE – Instituto Universitário de Lisboa.",

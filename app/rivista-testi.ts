@@ -74,11 +74,11 @@ export const COLOPHON: { it: TestiColophon; en: TestiColophon } = {
       { et: "ISSN", val: "In corso di attribuzione" },
     ],
     pubblicazione: [
-      { titolo: "Periodicità", testo: "Trimestrale – Edizione esclusivamente digitale in formato PDF." },
+      { titolo: "Periodicità", testo: "Quadrimestrale – Edizione esclusivamente digitale in formato PDF." },
       {
         titolo: "Modello di pubblicazione",
         testo:
-          "La rivista adotta il modello Online First (Ahead of Print): i singoli articoli vengono pubblicati in anteprima sul sito humanoideonline.com, completi di data di pubblicazione. Il fascicolo trimestrale in formato PDF costituisce la Version of Record, ovvero l’edizione ufficiale, definitiva e facente fede a fini legali, scientifici e autorali ai sensi della L. n. 47 dell’8 febbraio 1948, e della L. n. 62 del 7 marzo 2001.",
+          "La rivista adotta il modello Online First (Ahead of Print): i singoli articoli vengono pubblicati in anteprima sul sito humanoideonline.com, completi di data di pubblicazione. Il fascicolo quadrimestrale in formato PDF costituisce la Version of Record, ovvero l’edizione ufficiale, definitiva e facente fede a fini legali, scientifici e autorali ai sensi della L. n. 47 dell’8 febbraio 1948, e della L. n. 62 del 7 marzo 2001.",
       },
       {
         titolo: "Lingua",
@@ -88,7 +88,7 @@ export const COLOPHON: { it: TestiColophon; en: TestiColophon } = {
       {
         titolo: "Accesso",
         testo:
-          "L’anteprima dei contenuti pubblicati online (Online First) può essere ad accesso libero o riservato agli abbonati (Paywall). L’edizione ufficiale trimestrale (Version of Record) è invece pubblicata in modalità ad accesso gratuito (Free Access) per il lettore.",
+          "L’anteprima dei contenuti pubblicati online (Online First) può essere ad accesso libero o riservato agli abbonati (Paywall). L’edizione ufficiale quadrimestrale (Version of Record) è invece pubblicata in modalità ad accesso gratuito (Free Access) per il lettore.",
       },
     ],
     legale: [
@@ -106,7 +106,7 @@ export const COLOPHON: { it: TestiColophon; en: TestiColophon } = {
     onlineFirst: {
       titolo: "Humanoide – Online First",
       testo:
-        "Edizione provvisoria pubblicata online su humanoideonline.com in lingua originale, in attesa di paginazione definitiva nel fascicolo trimestrale (Version of Record), con traduzione automatica mediante intelligenza artificiale tramite piattaforma digitale Speaqi.",
+        "Edizione provvisoria pubblicata online su humanoideonline.com in lingua originale, in attesa di paginazione definitiva nel fascicolo quadrimestrale (Version of Record), con traduzione automatica mediante intelligenza artificiale tramite piattaforma digitale Speaqi.",
     },
     etichetteOpzionali: { sedeLegale: "Sede legale", codiceFiscale: "Codice fiscale" },
   },
@@ -135,11 +135,11 @@ export const COLOPHON: { it: TestiColophon; en: TestiColophon } = {
       { et: "ISSN", val: "Pending assignment" },
     ],
     pubblicazione: [
-      { titolo: "Frequency", testo: "Quarterly – Exclusively digital edition in PDF format." },
+      { titolo: "Frequency", testo: "Four-monthly – Exclusively digital edition in PDF format." },
       {
         titolo: "Publication Model",
         testo:
-          "The journal adopts the Online First (Ahead of Print) model: individual articles are published as previews on the website humanoideonline.com, complete with their publication date. The quarterly issue in PDF format constitutes the Version of Record, which is the official, definitive, and legally, scientifically, and authorially binding edition pursuant to Law No. 47 of February 8, 1948, and Law No. 62 of March 7, 2001.",
+          "The journal adopts the Online First (Ahead of Print) model: individual articles are published as previews on the website humanoideonline.com, complete with their publication date. The four-monthly issue in PDF format constitutes the Version of Record, which is the official, definitive, and legally, scientifically, and authorially binding edition pursuant to Law No. 47 of February 8, 1948, and Law No. 62 of March 7, 2001.",
       },
       {
         titolo: "Language",
@@ -149,7 +149,7 @@ export const COLOPHON: { it: TestiColophon; en: TestiColophon } = {
       {
         titolo: "Access",
         testo:
-          "Previews of online content (Online First) may be open access or restricted to subscribers (Paywall). The official quarterly edition (Version of Record) is instead published under a Free Access model for the reader.",
+          "Previews of online content (Online First) may be open access or restricted to subscribers (Paywall). The official four-monthly edition (Version of Record) is instead published under a Free Access model for the reader.",
       },
     ],
     legale: [
@@ -167,7 +167,7 @@ export const COLOPHON: { it: TestiColophon; en: TestiColophon } = {
     onlineFirst: {
       titolo: "Humanoide – Online First",
       testo:
-        "Provisional edition ahead of the quarterly issue (Version of Record) published online on humanoideonline.com in the original language with AI translation available via the Speaqi digital platform.",
+        "Provisional edition ahead of the four-monthly issue (Version of Record) published online on humanoideonline.com in the original language with AI translation available via the Speaqi digital platform.",
     },
     etichetteOpzionali: { sedeLegale: "Registered office", codiceFiscale: "Fiscal code" },
   },
@@ -206,14 +206,14 @@ export const NORME: { it: TestiNorme; en: TestiNorme } = {
       {
         titolo: "Premessa",
         paragrafi: [
-          "Humanoide è la rivista ufficiale dell’Associazione per i diritti degli umanoidi (AssoUmanoidi). È trimestrale, in edizione esclusivamente digitale PDF, e adotta il modello Online First (Ahead of Print). Il fascicolo trimestrale in PDF costituisce la Version of Record, edizione ufficiale, definitiva e facente fede ai fini legali, scientifici e autoriali.",
+          "Humanoide è la rivista ufficiale dell’Associazione per i diritti degli umanoidi (AssoUmanoidi). È quadrimestrale, in edizione esclusivamente digitale PDF, e adotta il modello Online First (Ahead of Print). Il fascicolo quadrimestrale in PDF costituisce la Version of Record, edizione ufficiale, definitiva e facente fede ai fini legali, scientifici e autoriali.",
         ],
       },
       {
         titolo: "Lingua dei contributi",
         paragrafi: [
           "Il contributo originale può essere scritto in qualsiasi lingua l’autore preferisca; sono raccomandate l’inglese e l’italiano. La rivista è multilingue: la traduzione è realizzata automaticamente mediante intelligenza artificiale tramite piattaforma digitale Speaqi. La lingua originale di ciascun contributo è conservata, archiviata e resa disponibile nel PDF e fa fede in caso di divergenze traduttive.",
-          "I contenuti in Online First possono essere ad accesso riservato su abbonamento. La Version of Record trimestrale è pubblicata in modalità ad accesso gratuito (Free Access).",
+          "I contenuti in Online First possono essere ad accesso riservato su abbonamento. La Version of Record quadrimestrale è pubblicata in modalità ad accesso gratuito (Free Access).",
         ],
       },
       {
@@ -336,14 +336,14 @@ export const NORME: { it: TestiNorme; en: TestiNorme } = {
       {
         titolo: "Preamble",
         paragrafi: [
-          "Humanoide is the official journal of the Association for the Rights of Humanoids (AssoUmanoidi). It is a quarterly, digital-only PDF journal and adopts the Online First (Ahead of Print) model. The quarterly PDF issue is the Version of Record: the official, definitive edition valid for legal, scientific and authorship purposes.",
+          "Humanoide is the official journal of the Association for the Rights of Humanoids (AssoUmanoidi). It is a four-monthly, digital-only PDF journal and adopts the Online First (Ahead of Print) model. The four-monthly PDF issue is the Version of Record: the official, definitive edition valid for legal, scientific and authorship purposes.",
         ],
       },
       {
         titolo: "Language of contributions",
         paragrafi: [
           "The original contribution may be written in any language preferred by the author; English and Italian are recommended. The journal is multilingual: translation is provided automatically through artificial intelligence via the Speaqi digital platform. The original language of each contribution is preserved, archived and made available in the PDF and shall prevail in case of translation discrepancies.",
-          "Online First contents may be available under subscription. The quarterly Version of Record is published under a Free Access model.",
+          "Online First contents may be available under subscription. The four-monthly Version of Record is published under a Free Access model.",
         ],
       },
       {
