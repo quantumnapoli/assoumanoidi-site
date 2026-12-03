@@ -866,7 +866,7 @@ export const CARICHE = {
           persona: "Stefano Colombara",
           foto: "/persone/stefano-colombara.webp",
           bio: [
-            "Laureato in Storia e in Scienze della formazione. Funzionario presso la Regione Emilia-Romagna dove si occupa di competenze professionali e formazione. In precedenza, ha lavorato nella strategia di brand e comunicazione. In AssoUmanoidi è responsabile della formazione interna, delle attività formative e della comunicazione associativa, e integra il direttivo con competenze di gestione, coordinamento e organizzazione, orientate a strutturare percorsi formativi su statuto, Codice etico, Carta dei diritti e dei doveri degli umanoidi e Regolamento dell’Anagrafe telematica.",
+            "Laureato in Storia e in Scienze della formazione. Funzionario presso la Regione Emilia-Romagna dove si occupa di competenze professionali e formazione. In precedenza, ha lavorato nella strategia di brand e comunicazione. In AssoUmanoidi è responsabile della formazione interna e della comunicazione associativa, e integra il direttivo con competenze di gestione, coordinamento e organizzazione, orientate a strutturare percorsi formativi su statuto, Codice etico, Carta dei diritti e dei doveri degli umanoidi e Regolamento dell’Anagrafe telematica.",
           ],
         },
         {
