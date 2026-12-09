@@ -54,6 +54,8 @@ export const metadataRadice = (l: Lingua): Metadata => ({
   },
   twitter: { card: "summary_large_image", title: TESTO[l].titolo, description: TESTO[l].descrizione },
   robots: { index: true, follow: true },
+  // verifica del profilo aziendale (ChatGPT)
+  other: { "business-profile-verification": "eAq9hFqVWnRdDoWFicS4lb3mckhGBK1xbPu7j0zBUuU" },
 });
 
 export const viewport: Viewport = {
