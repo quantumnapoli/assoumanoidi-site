@@ -140,14 +140,23 @@ export async function produttori(): Promise<{ lista: Produttore[]; fonte: "datab
 }
 
 /**
- * La pagina di un produttore esiste solo con un piano premium in corso: per tutti gli altri `null` (pagina non trovata)
- * e dalla directory si va direttamente al loro sito. Se l'API non risponde non c'è modo di sapere chi è premium: nessuna pagina.
+ * Scheda di un produttore pubblicato nella directory. Con un piano premium in corso è la scheda completa (indicizzata);
+ * per gli altri è la scheda essenziale, senza profilo: la directory porta queste aziende al loro sito, ma i vecchi
+ * indirizzi /directory/<slug> restano raggiungibili con `noindex` invece di dare 404. Azienda nascosta o inesistente,
+ * o API che non risponde: `null` (pagina non trovata).
  */
 export async function produttore(slug: string): Promise<SchedaProduttore | null> {
   const a = await leggi<ApiAzienda>(`/api/directory/${encodeURIComponent(slug)}`);
-  if (a?.slug && a.premium) return { ...daApi(a), profilo: a.profile ? daProfilo(a.profile) : null, schedeModelli: a.modelCards ?? [] };
-  return null;
+  if (!a?.slug) return null;
+  if (a.premium) return { ...daApi(a), profilo: a.profile ? daProfilo(a.profile) : null, schedeModelli: a.modelCards ?? [] };
+  return essenziale(daApi(a));
 }
+
+/** Scheda senza profilo premium: si mostra, ma non si indicizza. */
+const essenziale = (p: Produttore): SchedaProduttore => ({ ...p, premium: false, profilo: null, schedeModelli: [] });
+
+/** Solo le schede premium vere (non l'anteprima con ?premium=1) vanno nell'indice dei motori di ricerca. */
+export const indicizzabile = (p: SchedaProduttore) => p.premium && !!p.profilo && !p.profilo.esempio;
 
 /**
  * Come `produttore`, ma con `?premium=1` mostra anche la scheda premium di Generative Bionics
@@ -155,7 +164,11 @@ export async function produttore(slug: string): Promise<SchedaProduttore | null>
  */
 export async function produttoreConAnteprima(slug: string, premium?: string): Promise<SchedaProduttore | null> {
   // la scheda in preparazione: solo con ?premium=1, e sempre quella di anteprima (non i dati vecchi della piattaforma)
-  if (PREMIUM_NASCOSTO.has(slug)) return premium === "1" && slug === ESEMPIO_PREMIUM.slug ? ESEMPIO_PREMIUM : null;
+  if (PREMIUM_NASCOSTO.has(slug)) {
+    if (premium === "1" && slug === ESEMPIO_PREMIUM.slug) return ESEMPIO_PREMIUM;
+    const base = await produttore(slug);
+    return base ? essenziale(base) : null;
+  }
   return produttore(slug);
 }
 

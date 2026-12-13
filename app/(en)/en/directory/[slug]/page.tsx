@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { inLingua, produttoreConAnteprima } from "../../../../dati";
+import { indicizzabile, inLingua, produttoreConAnteprima } from "../../../../dati";
 import { PAGINE } from "../../../../lingue";
 import { Produttore } from "../../../../views/Produttore";
 
@@ -14,7 +14,7 @@ export async function generateMetadata({ params, searchParams }: { params: Promi
   const { premium } = await searchParams;
   const p = await produttoreConAnteprima(slug, premium);
   if (!p) return {};
-  // la scheda mostrata con ?premium=1 senza un piano in corso non va indicizzata
+  // si indicizza solo la scheda premium pubblica: l'anteprima con ?premium=1 e le schede essenziali (senza premium) no
   const anteprima = !!p.profilo?.esempio;
   const descr = (p.profilo ? inLingua(p.profilo.tagline, "en") : "") || p.nota;
   return {
@@ -24,7 +24,7 @@ export async function generateMetadata({ params, searchParams }: { params: Promi
       canonical: `${PAGINE.directory.en}/${p.slug}`,
       languages: { it: `${PAGINE.directory.it}/${p.slug}`, en: `${PAGINE.directory.en}/${p.slug}`, "x-default": `${PAGINE.directory.it}/${p.slug}` },
     },
-    robots: anteprima ? { index: false, follow: false } : undefined,
+    robots: anteprima ? { index: false, follow: false } : indicizzabile(p) ? undefined : { index: false, follow: true },
     openGraph: p.profilo?.cover ? { images: [p.profilo.cover.url] } : undefined,
   };
 }
