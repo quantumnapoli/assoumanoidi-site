@@ -5,6 +5,7 @@ import { Nav } from "../components/Nav";
 import { Piede } from "../components/Piede";
 import { Testata } from "../components/Testata";
 import { COLOPHON, DATI_RIVISTA, type TestiColophon } from "../rivista-testi";
+import { ID, jsonLd } from "../seo";
 
 /** Una riga è «in sospeso» quando il documento dice che la pratica è in corso. */
 const inSospeso = (val: string) => /^(in corso|pending)/i.test(val);
@@ -110,6 +111,18 @@ export function Colophon({ lingua }: { lingua: Lingua }) {
         <div lang={lingua}>
           <Corpo t={COLOPHON[lingua]} sito={lingua} />
         </div>
+        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({
+          "@context": "https://schema.org",
+          "@type": "Periodical",
+          "@id": ID.rivista,
+          name: "Humanoide",
+          url: "https://humanoideonline.com",
+          inLanguage: ["it", "en"],
+          publisher: { "@id": ID.org },
+          description: lingua === "it"
+            ? "Rivista quadrimestrale di AssoUmanoidi su umanoidi, intelligenza artificiale e società."
+            : "Four-monthly journal of AssoUmanoidi on humanoids, artificial intelligence and society.",
+        })} />
       </main>
       <Piede lingua={lingua} />
     </>

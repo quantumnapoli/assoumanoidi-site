@@ -4,6 +4,7 @@ import { rotte } from "../rotte";
 import { testi } from "../testi";
 import { Nav } from "../components/Nav";
 import { Piede } from "../components/Piede";
+import { briciole, jsonLd, SITO } from "../seo";
 
 /**
  * Sottodirectory dei modelli di umanoidi: elenco, scheda e confronto. I dati vengono dalla piattaforma (ADR 0013):
@@ -97,7 +98,7 @@ export function Modelli({ voci, lingua, filtri }: { voci: Modello[]; lingua: Lin
       <main className="au-pagina au-mod">
         <header className="au-pag-testa">
           <div className="art">{t.articolo}</div>
-          <h1>{t.soprattitolo}<br /><span className="h">{t.titolo}</span></h1>
+          <h1>{t.soprattitolo}{" "}<br /><span className="h">{t.titolo}</span></h1>
           <div className="au-pag-testa-in">
             <p className="au-pag-intro">{t.intro}</p>
             <div className="au-dir-conti">
@@ -142,6 +143,12 @@ export function Modelli({ voci, lingua, filtri }: { voci: Modello[]; lingua: Lin
           </form>
           <p className="au-mod-nota">{t.nota}</p>
         </section>
+        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: `${t.soprattitolo} ${t.titolo}`,
+          itemListElement: voci.filter(haScheda).map((m, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITO}${base}/${m.slug}`, name: `${m.name} (${m.company.name})` })),
+        })} />
       </main>
     </Guscio>
   );
@@ -186,6 +193,12 @@ export function ModelloPagina({ m, lingua }: { m: Modello; lingua: Lingua }) {
           {m.company.website && <p><a href={m.company.website} target="_blank" rel="noopener noreferrer">{t.sitoAzienda} ↗</a></p>}
           {m.updated && <p className="au-mod-nota">{t.aggiornato} {new Date(m.updated).toLocaleDateString(lingua === "it" ? "it-IT" : "en-GB", { timeZone: "Europe/Rome" })}</p>}
         </section>
+        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(schedaProdotto(m, lingua))} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(briciole([
+          ["AssoUmanoidi", PAGINE.home[lingua]],
+          [`${t.soprattitolo} ${t.titolo}`, PAGINE.modelli[lingua]],
+          [m.name, `${PAGINE.modelli[lingua]}/${m.slug}`],
+        ]))} />
       </main>
     </Guscio>
   );
@@ -209,7 +222,7 @@ export function Confronto({ scelti, lingua }: { scelti: Modello[]; lingua: Lingu
         <header className="au-pag-testa">
           <a className="au-prod-indietro" href={PAGINE.modelli[lingua]}>{t.indietro}</a>
           <div className="art">{t.articolo}</div>
-          <h1>{t.confronto}<br /><span className="h">{t.confrontoTitolo}</span></h1>
+          <h1>{t.confronto}{" "}<br /><span className="h">{t.confrontoTitolo}</span></h1>
         </header>
         <section className="au-pag-corpo">
           {scelti.length < 2 ? <p className="au-not-avviso">{t.pochi}</p> : (
@@ -225,4 +238,34 @@ export function Confronto({ scelti, lingua }: { scelti: Modello[]; lingua: Lingu
       </main>
     </Guscio>
   );
+}
+
+/** La scheda di un modello come Product schema.org: costruttore, specifiche con unità, prezzo dichiarato e fonti. */
+function schedaProdotto(m: Modello, lingua: Lingua) {
+  const unita: Record<keyof Modello["specs"], [string, string, string]> = {
+    height_cm: ["Altezza", "Height", "CMT"],
+    weight_kg: ["Peso", "Weight", "KGM"],
+    dof: ["Gradi di libertà", "Degrees of freedom", "C62"],
+    payload_kg: ["Carico utile", "Payload", "KGM"],
+    battery_h: ["Autonomia", "Battery life", "HUR"],
+    speed_ms: ["Velocità", "Speed", "MTS"],
+  };
+  const spec = (Object.keys(unita) as (keyof Modello["specs"])[])
+    .filter((k) => m.specs[k] != null)
+    .map((k) => ({ "@type": "PropertyValue", name: unita[k][lingua === "it" ? 0 : 1], value: m.specs[k], unitCode: unita[k][2] }));
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: m.name,
+    category: lingua === "it" ? "Robot umanoide" : "Humanoid robot",
+    url: `${SITO}${PAGINE.modelli[lingua]}/${m.slug}`,
+    description: inLingua(m.description, lingua) || undefined,
+    brand: { "@type": "Organization", name: m.company.name, url: m.company.website ?? undefined },
+    manufacturer: { "@type": "Organization", name: m.company.name, url: m.company.website ?? undefined },
+    releaseDate: m.year ? String(m.year) : undefined,
+    additionalProperty: spec.length ? spec : undefined,
+    offers: m.price?.value ? { "@type": "Offer", price: m.price.value, priceCurrency: m.price.currency, description: m.price.text } : undefined,
+    subjectOf: m.sources.map((f) => ({ "@type": "CreativeWork", url: f.url })),
+    dateModified: m.updated ?? undefined,
+  };
 }

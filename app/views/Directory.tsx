@@ -6,6 +6,7 @@ import { testi } from "../testi";
 import { Elenco } from "../components/Elenco";
 import { Nav } from "../components/Nav";
 import { Piede } from "../components/Piede";
+import { jsonLd, SITO } from "../seo";
 
 export async function Directory({ lingua }: { lingua: Lingua }) {
   const { DIRECTORY, SOCIETA_TESTI, NAV, NAV_TESTI } = testi(lingua);
@@ -30,7 +31,7 @@ export async function Directory({ lingua }: { lingua: Lingua }) {
           <div className="art">{DIRECTORY.articolo}</div>
           <h1>
             {DIRECTORY.soprattitolo}
-            <br />
+            {" "}<br />
             <span className="h">{DIRECTORY.titolo}</span>
           </h1>
           <div className="au-pag-testa-in">
@@ -60,6 +61,23 @@ export async function Directory({ lingua }: { lingua: Lingua }) {
           <p className="au-dir-legenda">{DIRECTORY.legenda}</p>
           <p className="au-dir-legenda">{SOCIETA_TESTI.nota}</p>
         </section>
+        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: lingua === "it" ? "Directory dei costruttori di robot umanoidi" : "Directory of humanoid robot builders",
+          numberOfItems: lista.length,
+          itemListElement: lista.map((s, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            item: {
+              "@type": "Organization",
+              name: s.nome,
+              url: s.premium ? `${SITO}${PAGINE.directory[lingua]}/${s.slug}` : s.sito || undefined,
+              sameAs: s.sito || undefined,
+              address: s.paese ? { "@type": "PostalAddress", addressCountry: s.paese } : undefined,
+            },
+          })),
+        })} />
       </main>
 
       <Piede lingua={lingua} />

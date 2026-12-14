@@ -6,6 +6,7 @@ import { testi } from "../testi";
 import { Nav } from "../components/Nav";
 import { Piede } from "../components/Piede";
 import { ProduttoreTop } from "./ProduttoreTop";
+import { briciole, jsonLd as ld_, SITO } from "../seo";
 
 /**
  * Scheda di un produttore della directory. Base per tutti (dati della rilevazione);
@@ -32,7 +33,17 @@ export function Produttore({ p, lingua }: { p: SchedaProduttore; lingua: Lingua 
       ? p.schedeModelli.map((m) => ({ "@type": "Offer", itemOffered: { "@type": "Product", name: m.name, url: `https://assoumanoidi.it${PAGINE.modelli[lingua]}/${m.slug}` } }))
       : undefined,
   };
-  const jsonLd = <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />;
+  const percorso = briciole([
+    ["AssoUmanoidi", PAGINE.home[lingua]],
+    ["Directory", base],
+    [p.nome, `${base}/${p.slug}`],
+  ]);
+  const jsonLd = (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={ld_({ ...ld, "@id": `${SITO}${base}/${p.slug}#azienda` })} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={ld_(percorso)} />
+    </>
+  );
 
   if (pr) {
     return (

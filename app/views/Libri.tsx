@@ -108,7 +108,7 @@ export function Libri({ voci, lingua, token, filone }: { voci: Libro[]; lingua: 
       <main className="au-pagina au-libri">
         <header className="au-pag-testa">
           <div className="art">{t.articolo}</div>
-          <h1>{t.soprattitolo}<br /><span className="h">{t.titolo}</span></h1>
+          <h1>{t.soprattitolo}{" "}<br /><span className="h">{t.titolo}</span></h1>
           <p className="au-pag-intro">{t.intro}</p>
           <nav className="au-lib-filtri" aria-label="Filtri">
             <a href={`${base}${q(token)}`} aria-current={!filone ? "page" : undefined}>{t.tutti} <span>{voci.length}</span></a>

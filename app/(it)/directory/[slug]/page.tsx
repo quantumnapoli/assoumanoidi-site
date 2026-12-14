@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { indicizzabile, inLingua, produttoreConAnteprima } from "../../../dati";
 import { PAGINE } from "../../../lingue";
 import { Produttore } from "../../../views/Produttore";
+import { social } from "../../../seo";
 
 // con ?premium=1 la pagina dipende dall'indirizzo, quindi si genera a ogni richiesta (i dati restano in cache a livello di fetch)
 export const dynamic = "force-dynamic";
@@ -17,7 +18,7 @@ export async function generateMetadata({ params, searchParams }: { params: Promi
   // si indicizza solo la scheda premium pubblica: l'anteprima con ?premium=1 e le schede essenziali (senza premium) no
   const anteprima = !!p.profilo?.esempio;
   const descr = (p.profilo ? inLingua(p.profilo.tagline, "it") : "") || p.nota;
-  return {
+  return social({
     title: `${p.nome} — directory dei costruttori di umanoidi — AssoUmanoidi`,
     description: descr.slice(0, 300),
     alternates: {
@@ -25,8 +26,7 @@ export async function generateMetadata({ params, searchParams }: { params: Promi
       languages: { it: `${PAGINE.directory.it}/${p.slug}`, en: `${PAGINE.directory.en}/${p.slug}`, "x-default": `${PAGINE.directory.it}/${p.slug}` },
     },
     robots: anteprima ? { index: false, follow: false } : indicizzabile(p) ? undefined : { index: false, follow: true },
-    openGraph: p.profilo?.cover ? { images: [p.profilo.cover.url] } : undefined,
-  };
+  }, { lingua: "it", immagine: p.profilo?.cover?.url });
 }
 
 export default async function Pagina({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<Q> }) {

@@ -5,6 +5,7 @@ import { testi } from "../testi";
 import { Nav } from "../components/Nav";
 import { Piede } from "../components/Piede";
 import { TestoFormattato } from "../components/TestoFormattato";
+import { briciole, ID, jsonLd, SITO } from "../seo";
 
 /**
  * Notizie dell'associazione (eventi, comunicati, attività). Le scrive la redazione nell'area riservata
@@ -57,7 +58,7 @@ export function Notizie({ voci, lingua }: { voci: Notizia[]; lingua: Lingua }) {
       <main className="au-pagina au-notizie">
         <header className="au-pag-testa">
           <div className="art">{t.articolo}</div>
-          <h1>{t.soprattitolo}<br /><span className="h">{t.titolo}</span></h1>
+          <h1>{t.soprattitolo}{" "}<br /><span className="h">{t.titolo}</span></h1>
           <p className="au-pag-intro">{t.intro}</p>
         </header>
         <section className="au-pag-corpo">
@@ -82,6 +83,12 @@ export function Notizie({ voci, lingua }: { voci: Notizia[]; lingua: Lingua }) {
             <p className="au-dir-vuoto">{t.vuoto}</p>
           )}
         </section>
+        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: `${t.soprattitolo} — AssoUmanoidi`,
+          itemListElement: voci.map((n, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITO}${base}/${n.slug}`, name: inLingua(n.title, lingua) })),
+        })} />
       </main>
     </Guscio>
   );
@@ -101,9 +108,17 @@ export function NotiziaPagina({ n, lingua }: { n: NotiziaCompleta; lingua: Lingu
     dateModified: n.updated,
     image: n.image ? [n.image.full] : undefined,
     inLanguage: soloIt ? "it" : lingua,
-    author: { "@type": "Organization", name: "AssoUmanoidi", url: "https://assoumanoidi.it" },
-    publisher: { "@type": "Organization", name: "AssoUmanoidi", url: "https://assoumanoidi.it" },
+    url: `${SITO}${PAGINE.notizie[lingua]}/${n.slug}`,
+    mainEntityOfPage: `${SITO}${PAGINE.notizie[lingua]}/${n.slug}`,
+    isAccessibleForFree: true,
+    author: { "@id": ID.org },
+    publisher: { "@id": ID.org },
   };
+  const percorso = briciole([
+    ["AssoUmanoidi", PAGINE.home[lingua]],
+    [t.soprattitolo, PAGINE.notizie[lingua]],
+    [inLingua(n.title, lingua), `${PAGINE.notizie[lingua]}/${n.slug}`],
+  ]);
   return (
     <Guscio lingua={lingua} altraLingua={`${PAGINE.notizie[altra(lingua)]}/${n.slug}`}>
       <main className="au-pagina au-notizia">
@@ -127,7 +142,8 @@ export function NotiziaPagina({ n, lingua }: { n: NotiziaCompleta; lingua: Lingu
               : capoversi(inLingua(n.body, lingua)).map((c, i) => <p key={i}>{c}</p>)}
           </div>
         </section>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(ld)} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(percorso)} />
       </main>
     </Guscio>
   );

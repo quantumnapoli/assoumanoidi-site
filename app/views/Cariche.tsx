@@ -95,7 +95,7 @@ export function Cariche({ lingua }: { lingua: Lingua }) {
           <div className="art">{CARICHE.articolo}</div>
           <h1>
             {CARICHE.soprattitolo}
-            <br />
+            {" "}<br />
             <span className="h">{CARICHE.titolo}</span>
           </h1>
           <div className="au-pag-testa-in">

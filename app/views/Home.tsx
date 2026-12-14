@@ -133,8 +133,10 @@ export function Home({ lingua }: { lingua: Lingua }) {
           <div className="au-hero-copy">
             <div className="au-hero-marchio">{HERO.marchio}</div>
             <h1 aria-label={HERO.titolo.join(" ")}>
-              {HERO.righe.map((riga) => (
+              {HERO.righe.map((riga, i) => (
+                // lo spazio fra le righe tiene separate le parole nel testo letto da motori e assistenti
                 <span className="au-riga" aria-hidden="true" key={riga}>
+                  {i > 0 && " "}
                   <span className="au-riga-in">{marca(riga)}</span>
                 </span>
               ))}
@@ -176,7 +178,7 @@ export function Home({ lingua }: { lingua: Lingua }) {
               <div className="art">{HERO.portale.etichetta}</div>
               <p>
                 {HERO.portale.testo[0]}
-                <br />
+                {" "}<br />
                 <span className="h">{HERO.portale.testo[1]}</span>
               </p>
             </div>
@@ -234,7 +236,7 @@ export function Home({ lingua }: { lingua: Lingua }) {
               <div className="art">{SOCIETA_TESTI.articolo}</div>
               <h2>
                 {SOCIETA_TESTI.titolo[0]}
-                <br />
+                {" "}<br />
                 <span className="h">{SOCIETA_TESTI.titolo[1]}</span>
               </h2>
             </div>
@@ -309,7 +311,7 @@ export function Home({ lingua }: { lingua: Lingua }) {
               <div className="art">{PILASTRI.articolo}</div>
               <h2>
                 {PILASTRI.titolo[0]}
-                <br />
+                {" "}<br />
                 <span className="h">{PILASTRI.titolo[1]}</span>
               </h2>
               <p>{PILASTRI.intro}</p>
@@ -363,7 +365,7 @@ export function Home({ lingua }: { lingua: Lingua }) {
               <div className="art">{CAMERE.articolo}</div>
               <h2>
                 {CAMERE.titolo[0]}
-                <br />
+                {" "}<br />
                 <span className="h">{CAMERE.titolo[1]}</span>
               </h2>
               <p className="au-cam-intro">{CAMERE.intro}</p>
@@ -421,7 +423,7 @@ export function Home({ lingua }: { lingua: Lingua }) {
             <div className="art">{ASIMOV.articolo}</div>
             <h2>
               {ASIMOV.soprattitolo} {ASIMOV.titolo[0]}
-              <br />
+              {" "}<br />
               <span className="h">{ASIMOV.titolo[1]}</span> {ASIMOV.titolo[2]}
             </h2>
             <div className="au-asi-invito" aria-hidden="true">
@@ -662,7 +664,7 @@ export function Home({ lingua }: { lingua: Lingua }) {
               <div className="art">{RETE.articolo}</div>
               <h2>
                 {RETE.titolo[0]}
-                <br />
+                {" "}<br />
                 <span className="h">{RETE.titolo[1]}</span>
               </h2>
               <p>{RETE.intro}</p>
