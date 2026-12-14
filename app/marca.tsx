@@ -19,7 +19,7 @@ export function marca(testo: string): ReactNode[] {
         <span key={`${r}-${i}`}>{p}</span>
       );
     });
-    return r === 0 ? pezzi : [<br key={`br-${r}`} />, ...pezzi];
+    return r === 0 ? pezzi : [" ", <br key={`br-${r}`} />, ...pezzi];
   });
 }
 

@@ -17,7 +17,7 @@ function Corpo({ t, sito }: { t: TestiNorme; sito: Lingua }) {
         <Testata className="au-pag-testata" />
         <h1>
           {t.soprattitolo}
-          <br />
+          {" "}<br />
           <span className="h">{t.titolo}</span>
         </h1>
         <p className="au-pag-intro" style={{ marginTop: 22 }}>

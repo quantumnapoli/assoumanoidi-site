@@ -4,6 +4,7 @@ import { Transizione } from "./components/Transizione";
 import { FuturoProvider } from "./components/Futuro";
 import { GETTERMS_LANG, GETTERMS_WIDGET } from "./getterms";
 import type { Lingua } from "./lingue";
+import { jsonLd, OG_IMMAGINE, organizzazione, SITO, sitoWeb } from "./seo";
 import "./globals.css";
 import "./landing.css";
 import "./pagine.css";
@@ -14,7 +15,6 @@ import "./pagine.css";
  * header a runtime (che renderebbe dinamiche tutte le pagine).
  */
 
-const SITO = "https://assoumanoidi.it";
 
 const TESTO = {
   it: {
@@ -51,8 +51,15 @@ export const metadataRadice = (l: Lingua): Metadata => ({
     siteName: "AssoUmanoidi",
     title: TESTO[l].titolo,
     description: TESTO[l].descrizione,
+    images: [OG_IMMAGINE],
   },
-  twitter: { card: "summary_large_image", title: TESTO[l].titolo, description: TESTO[l].descrizione },
+  twitter: { card: "summary_large_image", title: TESTO[l].titolo, description: TESTO[l].descrizione, images: [OG_IMMAGINE.url] },
+  applicationName: "AssoUmanoidi",
+  authors: [{ name: "AssoUmanoidi", url: SITO }],
+  publisher: "AssoUmanoidi",
+  creator: "AssoUmanoidi",
+  category: l === "it" ? "Associazione culturale" : "Cultural association",
+  formatDetection: { email: false, address: false, telephone: false },
   robots: { index: true, follow: true },
   // verifica del profilo aziendale (ChatGPT)
   other: { "business-profile-verification": "eAq9hFqVWnRdDoWFicS4lb3mckhGBK1xbPu7j0zBUuU" },
@@ -84,18 +91,10 @@ export function Shell({ lingua, children }: { lingua: Lingua; children: React.Re
         <Transizione />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Organization",
-              name: "AssoUmanoidi",
-              alternateName: TESTO[lingua].alternativo,
-              url: SITO,
-              description: TESTO[lingua].descrizione,
-              slogan: TESTO[lingua].slogan,
-              areaServed: "IT",
-            }),
-          }}
+          dangerouslySetInnerHTML={jsonLd({
+            "@context": "https://schema.org",
+            "@graph": [organizzazione(TESTO[lingua].descrizione, TESTO[lingua].alternativo, TESTO[lingua].slogan), sitoWeb(lingua)],
+          })}
         />
       </body>
     </html>

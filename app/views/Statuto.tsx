@@ -24,7 +24,7 @@ export function Statuto({ lingua }: { lingua: Lingua }) {
           <div className="art">{STATUTO.articolo}</div>
           <h1>
             {STATUTO.soprattitolo}
-            <br />
+            {" "}<br />
             <span className="h">{STATUTO.titolo}</span>
           </h1>
           <div className="au-pag-testa-in">
