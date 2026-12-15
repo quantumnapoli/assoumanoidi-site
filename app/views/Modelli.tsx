@@ -226,12 +226,53 @@ export function Confronto({ scelti, lingua }: { scelti: Modello[]; lingua: Lingu
         </header>
         <section className="au-pag-corpo">
           {scelti.length < 2 ? <p className="au-not-avviso">{t.pochi}</p> : (
-            <div className="au-mod-tabella">
-              <table className="au-mod-confronto">
-                <thead><tr><th></th>{scelti.map((m) => <th key={m.slug}><a href={`${PAGINE.modelli[lingua]}/${m.slug}`}>{m.name}</a></th>)}</tr></thead>
-                <tbody>{righe.map((r) => <tr key={r.k}><th scope="row">{r.k}</th>{scelti.map((m) => <td key={m.slug} className="au-mod-num">{r.v(m)}</td>)}</tr>)}</tbody>
-              </table>
-            </div>
+            <>
+              {/* schermi larghi: tabella con l'etichetta a sinistra e un modello per colonna */}
+              <div className="au-cfr-tab" style={{ "--n": scelti.length } as React.CSSProperties}>
+                <table className="au-mod-confronto">
+                  <thead>
+                    <tr>
+                      <th><span className="visually-hidden">{t.confronto}</span></th>
+                      {scelti.map((m) => (
+                        <th key={m.slug} scope="col">
+                          <a href={`${PAGINE.modelli[lingua]}/${m.slug}`}>{m.name}</a>
+                          <span className="au-cfr-az">{m.company.name}</span>
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>{righe.slice(1).map((r) => (
+                    <tr key={r.k}><th scope="row">{r.k}</th>{scelti.map((m) => <td key={m.slug}>{r.v(m)}</td>)}</tr>
+                  ))}</tbody>
+                </table>
+              </div>
+              {/* telefono: i nomi dei modelli restano in alto, ogni voce è un blocco con i valori affiancati */}
+              <div className="au-cfr-mob" style={{ "--n": scelti.length } as React.CSSProperties}>
+                <div className="au-cfr-testa">
+                  {scelti.map((m) => (
+                    <a key={m.slug} href={`${PAGINE.modelli[lingua]}/${m.slug}`}>
+                      <strong>{m.name}</strong>
+                      <span>{m.company.name}</span>
+                    </a>
+                  ))}
+                </div>
+                <dl>
+                  {righe.slice(1).map((r) => (
+                    <div key={r.k} className="au-cfr-voce">
+                      <dt>{r.k}</dt>
+                      <dd>
+                        {scelti.map((m) => (
+                          <span key={m.slug}>
+                            <span className="visually-hidden">{m.name}: </span>
+                            {r.v(m)}
+                          </span>
+                        ))}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </>
           )}
           <p className="au-mod-nota">{t.nota}</p>
         </section>
