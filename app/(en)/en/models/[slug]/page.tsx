@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { haScheda, inLingua, modelli, modello } from "../../../../dati";
+import { haScheda, modelli, modello } from "../../../../dati";
 import { PAGINE } from "../../../../lingue";
-import { ModelloPagina } from "../../../../views/Modelli";
+import { descrizioneModello, ModelloPagina } from "../../../../views/Modelli";
 import { social } from "../../../../seo";
 
 export const revalidate = 300;
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const it = `${PAGINE.modelli.it}/${m.slug}`, en = `${PAGINE.modelli.en}/${m.slug}`;
   return social({
     title: `${m.name} (${m.company.name}) — specs — AssoUmanoidi`,
-    description: (inLingua(m.description, "en") || `${m.name}, ${m.company.name}`).slice(0, 300),
+    description: descrizioneModello(m, "en"),
     alternates: { canonical: en, languages: { it, en, "x-default": it } },
   }, { lingua: "en" });
 }
