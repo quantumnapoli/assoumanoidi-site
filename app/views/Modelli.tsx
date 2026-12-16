@@ -66,6 +66,28 @@ const T = {
 const fmt = (v: number | null, unit: string, l: Lingua) =>
   v === null ? "—" : `${v.toLocaleString(l === "it" ? "it-IT" : "en-GB", { maximumFractionDigits: 2 })}${unit ? ` ${unit}` : ""}`;
 const lab = (m: Record<string, { it: string; en: string }>, k: string | null, l: Lingua) => (k ? m[k]?.[l] ?? k : "—");
+/**
+ * Descrizione per motori di ricerca e anteprime: quella della scheda nella lingua della pagina (mai l'altra lingua:
+ * una pagina inglese con la descrizione in italiano esce male su Google, Bing e Brave), completata con i dati
+ * della scheda quando è corta o manca. Solo dati presenti, niente stime.
+ */
+export function descrizioneModello(m: Modello, lingua: Lingua): string {
+  const testo = ((lingua === "en" ? m.description.en : m.description.it) ?? "").trim();
+  if (testo.length >= 90) return taglia(testo, 200);
+  const tipo = m.kind ? lab(TIPI, m.kind, lingua).toLowerCase() : null;
+  const stato = m.status ? lab(STATI, m.status, lingua).toLowerCase() : null;
+  const dati = (["height_cm", "weight_kg", "dof"] as const)
+    .filter((k) => m.specs[k] != null)
+    .map((k) => { const s = SPECS.find((x) => x.key === k)!; return `${s[lingua].toLowerCase()} ${fmt(m.specs[k], s.unit, lingua)}`; });
+  const chi = lingua === "it" ? `${m.name} di ${m.company.name}` : `${m.name} by ${m.company.name}`;
+  const pezzi = [
+    testo ? testo.replace(/[.\s]+$/, "") + "." : `${chi}${tipo ? `: ${tipo}` : ""}${stato ? `, ${stato}` : ""}.`,
+    dati.length ? dati.join(", ").replace(/^./, (c) => c.toUpperCase()) + "." : "",
+    lingua === "it" ? "Scheda tecnica con fonti e confronto con altri robot umanoidi." : "Spec sheet with sources and comparison with other humanoid robots.",
+  ];
+  return taglia(pezzi.filter(Boolean).join(" "), 200);
+}
+const taglia = (t: string, n: number) => (t.length <= n ? t : t.slice(0, t.lastIndexOf(" ", n - 1)).replace(/[,;:]$/, "") + "…");
 const norm = (s: string) => s.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
 function Guscio({ lingua, altraLingua, children }: { lingua: Lingua; altraLingua: string; children: React.ReactNode }) {
@@ -300,7 +322,7 @@ function schedaProdotto(m: Modello, lingua: Lingua) {
     name: m.name,
     category: lingua === "it" ? "Robot umanoide" : "Humanoid robot",
     url: `${SITO}${PAGINE.modelli[lingua]}/${m.slug}`,
-    description: inLingua(m.description, lingua) || undefined,
+    description: descrizioneModello(m, lingua),
     brand: { "@type": "Organization", name: m.company.name, url: m.company.website ?? undefined },
     manufacturer: { "@type": "Organization", name: m.company.name, url: m.company.website ?? undefined },
     releaseDate: m.year ? String(m.year) : undefined,
