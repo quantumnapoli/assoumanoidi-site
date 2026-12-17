@@ -618,6 +618,7 @@ export const CARICHE = {
         { ruolo: "Member", persona: "Anna Malavisi", nota: "PhD, Associate Professor and Chair · Department of History, Philosophy, and World Perspectives · Western Connecticut State University" },
         { ruolo: "Member", persona: "Carla Petrocelli", nota: "University of Bari Aldo Moro · History of Science and Techniques" },
         { ruolo: "Member", persona: "István Polgár", nota: "University of Oradea, Romania · International Relations and European Studies" },
+        { ruolo: "Member", persona: "Giray Sadik", nota: "PhD, Professor of International Relations · Ankara Yıldırım Beyazıt University, Türkiye · Director of the European Studies Research Center" },
         { ruolo: "Member", persona: "Greg Simons", nota: "PhD, Professor · Department of Journalism, Media and Communication, Faculty of Humanities & Social Science · Daffodil International University, Dhaka, Bangladesh" },
         { ruolo: "Member", persona: "Özgür Tüfekçi", nota: "Karadeniz Technical University, Trabzon · International Relations" },
         { ruolo: "Member", persona: "Giangiacomo Vale", nota: "PhD, Associate Professor of Political Philosophy · Niccolò Cusano University, Rome · Department of Economic, Psychological and Communication Sciences" },

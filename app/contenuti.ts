@@ -977,6 +977,11 @@ export const CARICHE = {
         },
         {
           ruolo: "Membro",
+          persona: "Giray Sadik",
+          nota: "PhD, professore di Relazioni internazionali · Ankara Yıldırım Beyazıt University, Turchia · Direttore del Centro di ricerca di studi europei",
+        },
+        {
+          ruolo: "Membro",
           persona: "Greg Simons",
           nota: "PhD, professore · Dipartimento di Giornalismo, media e comunicazione, Facoltà di Scienze umane e sociali · Daffodil International University, Dacca, Bangladesh",
         },
