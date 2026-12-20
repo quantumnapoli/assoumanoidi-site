@@ -977,11 +977,6 @@ export const CARICHE = {
         },
         {
           ruolo: "Membro",
-          persona: "Iztok Prezelj",
-          nota: "PhD, professore · Cattedra di Studi sulla difesa · Direttore del Centro di ricerca sulla difesa · Facoltà di Scienze sociali, Università di Lubiana, Slovenia",
-        },
-        {
-          ruolo: "Membro",
           persona: "Giray Sadik",
           nota: "PhD, professore di Relazioni internazionali · Ankara Yıldırım Beyazıt University, Turchia · Direttore del Centro di ricerca di studi europei",
         },
