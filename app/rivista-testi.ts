@@ -83,12 +83,12 @@ export const COLOPHON: { it: TestiColophon; en: TestiColophon } = {
       {
         titolo: "Lingua",
         testo:
-          "Rivista multilingue con traduzione automatica mediante intelligenza artificiale tramite piattaforma digitale Speaqi. La lingua originale di ciascun contributo è conservata, archiviata e resa disponibile nel PDF e fa fede in caso di divergenze traduttive.",
+          "La rivista è in lingua inglese, ibrida: sezione scientifica e magazine. La traduzione automatica mediante intelligenza artificiale è disponibile tramite la piattaforma Speaqi; in caso di divergenze fa fede l’originale.",
       },
       {
         titolo: "Accesso",
         testo:
-          "L’anteprima dei contenuti pubblicati online (Online First) può essere ad accesso libero o riservato agli abbonati (Paywall). L’edizione ufficiale quadrimestrale (Version of Record) è invece pubblicata in modalità ad accesso gratuito (Free Access) per il lettore.",
+          "Full open access: tutti i contenuti, Online First e Version of Record, sono liberamente leggibili e scaricabili, senza iscrizione né pagamento. Nessuna APC. Indici e abstract sono sempre aperti.",
       },
     ],
     legale: [
@@ -144,12 +144,12 @@ export const COLOPHON: { it: TestiColophon; en: TestiColophon } = {
       {
         titolo: "Language",
         testo:
-          "Multilingual journal featuring automatic artificial intelligence translation via the Speaqi digital platform. The original language of each contribution is preserved, archived, and made available in the PDF, and shall prevail in the event of translation discrepancies.",
+          "The journal is in English and hybrid: scientific section and magazine. Automatic AI translation is available on the Speaqi platform; the original prevails in case of discrepancies.",
       },
       {
         titolo: "Access",
         testo:
-          "Previews of online content (Online First) may be open access or restricted to subscribers (Paywall). The official four-monthly edition (Version of Record) is instead published under a Free Access model for the reader.",
+          "Full open access: all content, Online First and Version of Record, is freely readable and downloadable, with no registration or payment. No APC. Tables of contents and abstracts are always open.",
       },
     ],
     legale: [
