@@ -212,22 +212,21 @@ export const NORME: { it: TestiNorme; en: TestiNorme } = {
       {
         titolo: "Lingua dei contributi",
         paragrafi: [
-          "Il contributo originale può essere scritto in qualsiasi lingua l’autore preferisca; sono raccomandate l’inglese e l’italiano. La rivista è multilingue: la traduzione è realizzata automaticamente mediante intelligenza artificiale tramite piattaforma digitale Speaqi. La lingua originale di ciascun contributo è conservata, archiviata e resa disponibile nel PDF e fa fede in caso di divergenze traduttive.",
-          "I contenuti in Online First possono essere ad accesso riservato su abbonamento. La Version of Record quadrimestrale è pubblicata in modalità ad accesso gratuito (Free Access).",
+          "La lingua dei contributi, degli abstract e della Version of Record è l’inglese. La traduzione automatica mediante intelligenza artificiale è disponibile tramite la piattaforma Speaqi; in caso di divergenze fa fede l’originale.",
+          "Full open access: la Version of Record è sempre gratuita; l’Online First è gratuito, con riserva di un futuro abbonamento non retroattivo. Indici e abstract sono sempre aperti. Non sono previste APC; la registrazione per le notifiche è facoltativa.",
         ],
       },
       {
         numero: "1",
         titolo: "Tipi di contributo e lunghezza",
         voci: [
-          { et: "Articolo magazine", testo: "8.000–12.000 caratteri, spazi inclusi." },
-          { et: "Saggio scientifico", testo: "15.000–25.000 caratteri, spazi inclusi, previo accordo con la redazione." },
-          { et: "Recensione", testo: "3.000–5.000 caratteri, spazi inclusi." },
-          { et: "Intervista o reportage", testo: "5.000–8.000 caratteri, spazi inclusi." },
+          { et: "Articolo scientifico", testo: "6.000–12.000 caratteri. Sottomissione aperta, valutazione single-blind del Comitato scientifico, che decide direttamente." },
+          { et: "Saggio (magazine)", testo: "8.000–15.000 caratteri, su invito, valutato dalla Direzione, non referato." },
+          { et: "Intervista (magazine)", testo: "5.000–8.000 caratteri, su invito, valutata dalla Direzione, non referata." },
           { et: "Nota biografica", testo: "300–400 caratteri, spazi inclusi, in calce all’articolo." },
         ],
         dopo: [
-          "Per gli articoli di taglio magazine non sono previste note né bibliografia finale. Per i saggi scientifici concordati sono ammesse note essenziali, massimo 15, e una bibliografia finale in stile autore-data.",
+          "I contributi magazine non prevedono note né bibliografia finale. Gli articoli scientifici comprendono abstract, note essenziali (massimo 15) e bibliografia finale in stile autore-data, con pagine numerate progressivamente.",
         ],
       },
       {
@@ -291,7 +290,7 @@ export const NORME: { it: TestiNorme; en: TestiNorme } = {
           {
             et: "Riferimenti scientifici",
             testo:
-              "per i saggi, usare il sistema autore-data nel testo (es. Rossi 2026, 12) e la bibliografia finale concordata.",
+              "per gli articoli scientifici, usare il sistema autore-data nel testo (es. Rossi 2026, 12) e la bibliografia finale concordata.",
           },
         ],
       },
@@ -311,7 +310,7 @@ export const NORME: { it: TestiNorme; en: TestiNorme } = {
           },
         ],
         dopo: [
-          "L’autore dichiara che il contributo è originale, non pubblicato e non in valutazione presso altre sedi; che possiede i diritti per eventuali immagini; e che acconsente al trattamento dei dati ex Regolamento UE 2016/679 (GDPR).",
+          "L’autore dichiara che il contributo è originale, non pubblicato e non in valutazione presso altre sedi; che possiede i diritti per eventuali immagini; e che acconsente al trattamento dei dati ex Regolamento UE 2016/679 (GDPR). Dichiara inoltre eventuali finanziamenti e conflitti di interesse, indica se lo possiede il proprio ORCID e accetta il Codice etico e i termini per i contributi, pubblicati su humanoideonline.com.",
           "La lingua originale specificata dall’autore fa fede in caso di divergenze traduttive.",
         ],
       },
@@ -342,22 +341,21 @@ export const NORME: { it: TestiNorme; en: TestiNorme } = {
       {
         titolo: "Language of contributions",
         paragrafi: [
-          "The original contribution may be written in any language preferred by the author; English and Italian are recommended. The journal is multilingual: translation is provided automatically through artificial intelligence via the Speaqi digital platform. The original language of each contribution is preserved, archived and made available in the PDF and shall prevail in case of translation discrepancies.",
-          "Online First contents may be available under subscription. The four-monthly Version of Record is published under a Free Access model.",
+          "Contributions, abstracts and the Version of Record are in English. Automatic AI translation is available on the Speaqi platform; the original prevails in case of discrepancies.",
+          "Full open access: the Version of Record is always free; Online First is free, with reservation of a future, non-retroactive subscription. Tables of contents and abstracts are always open. No APC; registration for notifications is optional.",
         ],
       },
       {
         numero: "1",
         titolo: "Contribution types and length",
         voci: [
-          { et: "Magazine article", testo: "8,000–12,000 characters, including spaces." },
-          { et: "Scientific essay", testo: "15,000–25,000 characters, including spaces, by prior agreement with the editorial board." },
-          { et: "Review", testo: "3,000–5,000 characters, including spaces." },
-          { et: "Interview or reportage", testo: "5,000–8,000 characters, including spaces." },
+          { et: "Scientific article", testo: "6,000–12,000 characters. Open submission, single-blind assessment by the Scientific Committee, which decides directly." },
+          { et: "Essay (magazine)", testo: "8,000–15,000 characters, by invitation, assessed by the Board, not peer-reviewed." },
+          { et: "Interview (magazine)", testo: "5,000–8,000 characters, by invitation, assessed by the Board, not peer-reviewed." },
           { et: "Biographical note", testo: "300–400 characters, including spaces, at the end of the article." },
         ],
         dopo: [
-          "For magazine-style articles, no notes or final bibliography are required. For agreed scientific essays, essential notes are allowed, up to 15, plus a final author-date bibliography.",
+          "Magazine contributions have no notes or final bibliography. Scientific articles include an abstract, essential notes (up to 15) and a final author-date bibliography, with progressive page numbering.",
         ],
       },
       {
@@ -418,7 +416,7 @@ export const NORME: { it: TestiNorme; en: TestiNorme } = {
           {
             et: "Scientific references",
             testo:
-              "for essays, use the author-date system in the text (e.g. Rossi 2026, 12) and the agreed final bibliography.",
+              "for scientific articles, use the author-date system in the text (e.g. Rossi 2026, 12) and the agreed final bibliography.",
           },
         ],
       },
@@ -438,7 +436,7 @@ export const NORME: { it: TestiNorme; en: TestiNorme } = {
           },
         ],
         dopo: [
-          "The author declares that the contribution is original, unpublished and not under consideration elsewhere; that they hold the rights to any images; and that they consent to data processing under EU Regulation 2016/679 (GDPR).",
+          "The author declares that the contribution is original, unpublished and not under consideration elsewhere; that they hold the rights to any images; and that they consent to data processing under EU Regulation 2016/679 (GDPR). They also declare any funding and conflicts of interest, provide their ORCID if they have one, and accept the Code of ethics and the terms for contributions published on humanoideonline.com.",
           "The original language specified by the author shall prevail in case of translation discrepancies.",
         ],
       },
