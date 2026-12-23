@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { SOCIETA, SOCIETA_CONTI } from "../societa";
 import { vista } from "../societa-en";
-import { daFile } from "../dati";
+import { conti, produttori } from "../dati";
 import { PAGINE, altra, type Lingua } from "../lingue";
 import { marca } from "../marca";
 import { rotte } from "../rotte";
@@ -48,7 +47,7 @@ const ICONE_RETE = [
   <svg key="z" viewBox="0 0 32 32" {...T}><circle cx="11" cy="11" r="4" /><circle cx="22.5" cy="12.5" r="3" /><path d="M3.5 26c0-4.5 3.4-8 7.5-8s7.5 3.5 7.5 8M20 19.2c.8-.4 1.6-.6 2.5-.6 3.3 0 6 2.8 6 6.4" /></svg>,
 ];
 
-export function Home({ lingua }: { lingua: Lingua }) {
+export async function Home({ lingua }: { lingua: Lingua }) {
   const {
     ADESIONE,
     ASIMOV,
@@ -67,7 +66,10 @@ export function Home({ lingua }: { lingua: Lingua }) {
     SOCIETA_TESTI,
   } = testi(lingua);
   const ROTTE = rotte(lingua);
-  const costruttori = SOCIETA.map((s) => vista(daFile(s), lingua));
+  // dal database, come la directory: i numeri della home e quelli della directory sono gli stessi
+  const { lista } = await produttori();
+  const SOCIETA_CONTI = conti(lista);
+  const costruttori = lista.map((s) => vista(s, lingua));
 
   return (
     <>
@@ -272,9 +274,8 @@ export function Home({ lingua }: { lingua: Lingua }) {
                   <a
                     className={`au-soc-chip${c.sulMercato ? " mercato" : ""}`}
                     key={c.nome}
-                    href={c.sito}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    // senza sito ufficiale si va alla directory
+                    {...(c.sito ? { href: c.sito, target: "_blank", rel: "noopener noreferrer" } : { href: PAGINE.directory[lingua] })}
                   >
                     <span className="au-soc-sigla" aria-hidden="true">
                       {c.nome[0]}

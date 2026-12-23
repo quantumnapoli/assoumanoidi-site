@@ -171,8 +171,10 @@ export function Elenco({
                     {s.premium ? (
                       // solo chi ha un piano premium in corso ha la propria pagina; gli altri portano al sito dell'azienda
                       <a href={`${base}/${s.slug}`}>{s.nome}</a>
-                    ) : (
+                    ) : s.sito ? (
                       <a href={s.sito} target="_blank" rel="noopener noreferrer">{s.nome}</a>
+                    ) : (
+                      s.nome
                     )}
                     {s.premium && <span className="au-dir-premium" title={t.premium}><i aria-hidden="true">★</i> {t.premium}</span>}
                   </h2>
@@ -197,17 +199,22 @@ export function Elenco({
                 <span>{s.usi.length ? s.usi.join(" · ") : "—"}</span>
               </div>
 
-              <a
-                className="au-dir-sito"
-                href={s.sito}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Sito di ${s.nome}`}
-              >
-                <i className={s.sitoVerificato ? "ok" : undefined} aria-hidden="true" />
-                {s.dominio}
-                <span aria-hidden="true">↗</span>
-              </a>
+              {s.sito ? (
+                <a
+                  className="au-dir-sito"
+                  href={s.sito}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Sito di ${s.nome}`}
+                >
+                  <i className={s.sitoVerificato ? "ok" : undefined} aria-hidden="true" />
+                  {s.dominio}
+                  <span aria-hidden="true">↗</span>
+                </a>
+              ) : (
+                // sito ufficiale non trovato: la colonna resta al suo posto, senza un link vuoto
+                <span className="au-dir-sito">—</span>
+              )}
             </li>
           ))}
         </ul>

@@ -7,7 +7,7 @@
  */
 
 /** Data dell'ultima rilevazione (ISO): l'unico punto da aggiornare. */
-const DATA_RILEVAZIONE = "2026-11-12";
+const DATA_RILEVAZIONE = "2026-12-23";
 const formatta = (locale: string) =>
   new Date(`${DATA_RILEVAZIONE}T00:00:00Z`).toLocaleDateString(locale, {
     day: "numeric",
