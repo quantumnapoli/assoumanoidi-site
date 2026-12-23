@@ -10,7 +10,9 @@ import type { Lingua } from "./lingue";
  */
 
 const PAESE: Record<string, string> = {
+  "Arabia Saudita": "Saudi Arabia",
   Australia: "Australia",
+  Austria: "Austria",
   Canada: "Canada",
   Cina: "China",
   "Corea del Sud": "South Korea",
