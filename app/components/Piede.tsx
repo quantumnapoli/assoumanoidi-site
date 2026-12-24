@@ -1,5 +1,6 @@
 import type { Lingua } from "../lingue";
 import { rotte } from "../rotte";
+import { INDIRIZZO, SEDE } from "../sede";
 import { testi } from "../testi";
 import { LinkFuturo } from "./Futuro";
 
@@ -77,7 +78,12 @@ export function Piede({ lingua = "it" }: { lingua?: Lingua }) {
         <span>
           © {new Date().getFullYear()} AssoUmanoidi — {PIEDE.copyright}
         </span>
-        <span>{PIEDE.paese}</span>
+        <span>
+          {INDIRIZZO}, {PIEDE.paese}
+        </span>
+        <span>
+          {lingua === "en" ? "Tax code" : "Codice fiscale"} {SEDE.codiceFiscale}
+        </span>
         <LinkFuturo chiave="privacy">{lingua === "en" ? "Privacy policy" : "Privacy"}</LinkFuturo>
         <a href={rotte(lingua).cookie.href}>Cookie policy</a>
         <a href="/download/assoumanoidi-logo-kit.zip" download>

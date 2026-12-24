@@ -1,3 +1,4 @@
+import { SEDE } from "./sede";
 import type { Metadata } from "next";
 import { SOCIAL } from "./contenuti";
 import type { Lingua } from "./lingue";
@@ -60,7 +61,8 @@ export function organizzazione(descrizione: string, alternativo: string, slogan:
     description: descrizione,
     slogan,
     nonprofitStatus: "NonprofitType",
-    address: { "@type": "PostalAddress", addressLocality: "Matera", addressCountry: "IT" },
+    address: { "@type": "PostalAddress", streetAddress: SEDE.via, postalCode: SEDE.cap, addressLocality: SEDE.comune, addressRegion: SEDE.provincia, addressCountry: "IT" },
+    taxID: SEDE.codiceFiscale,
     areaServed: "IT",
     knowsAbout: ["robot umanoidi", "humanoid robots", "etica dei robot", "robot ethics", "intelligenza artificiale", "artificial intelligence", "diritti degli umanoidi"],
     sameAs: [...SOCIAL.map((s) => s.href), "https://humanoideonline.com"],

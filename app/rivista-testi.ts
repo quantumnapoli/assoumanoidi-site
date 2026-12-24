@@ -15,14 +15,16 @@
  * caporali «…» per le citazioni, trattino medio spaziato ( – ) per gli incisi.
  */
 
+import { INDIRIZZO, SEDE } from "./sede";
+
 /**
  * Dati che i documenti lasciavano come segnaposto. Finché sono vuoti la pagina
  * non mostra la riga (o mostra una frase neutra): non si pubblicano mai
  * «[sede legale]» o «[email redazione]» alla lettera.
  */
 export const DATI_RIVISTA = {
-  sedeLegale: "",
-  codiceFiscale: "",
+  sedeLegale: INDIRIZZO as string,
+  codiceFiscale: SEDE.codiceFiscale as string,
   emailRedazione: "",
   emailDirezione: "",
 };
@@ -169,7 +171,7 @@ export const COLOPHON: { it: TestiColophon; en: TestiColophon } = {
       testo:
         "Provisional edition ahead of the four-monthly issue (Version of Record) published online on humanoideonline.com in the original language with AI translation available via the Speaqi digital platform.",
     },
-    etichetteOpzionali: { sedeLegale: "Registered office", codiceFiscale: "Fiscal code" },
+    etichetteOpzionali: { sedeLegale: "Registered office", codiceFiscale: "Tax code" },
   },
 };
 
