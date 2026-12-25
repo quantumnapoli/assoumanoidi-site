@@ -61,9 +61,9 @@ export const metadataRadice = (l: Lingua): Metadata => ({
   category: l === "it" ? "Associazione culturale" : "Cultural association",
   formatDetection: { email: false, address: false, telephone: false },
   robots: { index: true, follow: true },
-  // verifica del profilo aziendale (ChatGPT)
   // Google Search Console
   verification: { google: "xBhuiL-3JSw8kyelVUl7xx4F-C-haIuvebRFSdoFZU4" },
+  // verifica del profilo aziendale (ChatGPT)
   other: { "business-profile-verification": "eAq9hFqVWnRdDoWFicS4lb3mckhGBK1xbPu7j0zBUuU" },
 });
 
