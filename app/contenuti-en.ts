@@ -26,7 +26,17 @@ export const NAV = (r: Rotte): VoceNav[] => [
       { testo: "Governing bodies", href: r.cariche.href },
     ],
   },
-  { testo: "Directory", href: r.directory.href },
+  {
+    testo: "Directory",
+    href: r.directory.href,
+    sotto: [
+      { testo: "Builders", href: r.directory.href },
+      { testo: "Models and comparison", href: r.modelli.href },
+      { testo: "Life size", href: r.altezze.href },
+      { testo: "Industry figures", href: r.numeri.href },
+      { testo: "FAQ", href: r.domande.href },
+    ],
+  },
   { testo: "Ethics", href: r.etica },
   { testo: "Charter", href: r.carta },
   { testo: "Registry", href: r.anagrafe },
@@ -43,6 +53,7 @@ export const NAV = (r: Rotte): VoceNav[] => [
 ];
 
 export const NAV_TESTI = {
+  cerca: "Search the site",
   home: "AssoUmanoidi — home",
   inizio: "AssoUmanoidi — top of page",
   aderisci: "Join",
@@ -461,6 +472,16 @@ export const PIEDE = {
         { testo: "Governing bodies", chiave: "cariche" as ChiaveFutura },
         { testo: "Code of Ethics", chiave: "codiceEtico" as ChiaveFutura },
         { testo: "Scientific Council", chiave: "consiglioScientifico" as ChiaveFutura },
+      ],
+    },
+    {
+      titolo: "Observatory",
+      voci: [
+        { testo: "Builders", chiave: "directory" as ChiaveFutura },
+        { testo: "Models and comparison", chiave: "modelli" as ChiaveFutura },
+        { testo: "Life size", chiave: "altezze" as ChiaveFutura },
+        { testo: "Industry figures", chiave: "numeri" as ChiaveFutura },
+        { testo: "FAQ", chiave: "domande" as ChiaveFutura },
       ],
     },
     {

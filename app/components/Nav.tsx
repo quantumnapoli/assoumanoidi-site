@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import type { NAV_TESTI, VoceNav } from "../contenuti";
 import type { Lingua } from "../lingue";
+import { Ricerca } from "./Ricerca";
 
 /**
  * `sottopagina` serve alle pagine che non sono la landing (/directory, /statuto…):
@@ -87,6 +88,7 @@ export function Nav({
         </ul>
 
         <div className="nav-destra">
+          <Ricerca lingua={lingua} etichetta={testi.cerca} />
           {selettore}
           <a className="btn btn-sm btn-pieno" href={dove(aderisci)}>
             {testi.aderisci}

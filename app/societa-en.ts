@@ -137,3 +137,12 @@ export function vista(s: Produttore, l: Lingua): RigaDirectory {
     usi: en ? s.usi.map((u) => tr(USO, u)) : s.usi,
   };
 }
+
+/* ---------------------------------------------------------------- paesi: nome, indirizzo e frase con la preposizione giusta */
+
+export const nomePaese = (it: string, l: Lingua) => (l === "en" ? tr(PAESE, it) : it);
+
+const IN_IT: Record<string, string> = { "Stati Uniti": "negli", "Regno Unito": "nel", Taiwan: "a", Singapore: "a", "Hong Kong": "a" };
+/** «in Cina», «negli Stati Uniti», «nel Regno Unito»; in inglese «in the United States». */
+export const inPaese = (it: string, l: Lingua) =>
+  l === "it" ? `${IN_IT[it] ?? "in"} ${it}` : `in ${["Stati Uniti", "Regno Unito", "Repubblica Ceca"].includes(it) ? "the " : ""}${nomePaese(it, l)}`;

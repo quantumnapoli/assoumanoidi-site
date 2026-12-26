@@ -50,6 +50,9 @@ export async function llmsBreve(): Promise<string> {
     `- [Statuto](${url(PAGINE.statuto.it)}): testo integrale dello statuto`,
     `- [Directory dei costruttori](${url(PAGINE.directory.it)}): elenco filtrabile delle aziende e degli istituti che sviluppano robot umanoidi, con mappa per paese`,
     `- [Modelli di umanoidi](${url(PAGINE.modelli.it)}): schede tecniche dei robot (altezza, peso, gradi di libertà, prezzo) con le fonti`,
+    `- [A grandezza naturale](${url(PAGINE.altezze.it)}): i robot umanoidi in fila per altezza, in scala con una persona`,
+    `- [I numeri della robotica umanoide](${url(PAGINE.numeri.it)}): costruttori per paese e stadio, altezze, primati, prezzi; dati in CSV (${SITO}/dati/costruttori-it.csv, ${SITO}/dati/modelli-it.csv)`,
+    `- [Domande e risposte](${url(PAGINE.domande.it)}): che cos'è un umanoide, quanto costa, chi lo costruisce, anche in Italia`,
     `- [Notizie](${url(PAGINE.notizie.it)}): comunicati e notizie dell'associazione`,
     `- [Rivista Humanoide — colophon](${url(PAGINE.colophon.it)}) e [norme per gli autori](${url(PAGINE.normeAutori.it)})`,
     "",
@@ -57,6 +60,7 @@ export async function llmsBreve(): Promise<string> {
     "",
     `- [Home](${url(PAGINE.home.en)}) · [About](${url(PAGINE.chiSiamo.en)}) · [Board](${url(PAGINE.cariche.en)}) · [Statute](${url(PAGINE.statuto.en)})`,
     `- [Humanoid builders directory](${url(PAGINE.directory.en)}) · [Humanoid models](${url(PAGINE.modelli.en)}) · [News](${url(PAGINE.notizie.en)})`,
+    `- [Life size](${url(PAGINE.altezze.en)}) · [Industry figures](${url(PAGINE.numeri.en)}) · [FAQ](${url(PAGINE.domande.en)})`,
     `- [Journal colophon](${url(PAGINE.colophon.en)}) · [Author guidelines](${url(PAGINE.normeAutori.en)})`,
   ];
   if (news.length) {

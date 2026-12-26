@@ -1,4 +1,4 @@
-import type { Lingua } from "./lingue";
+import { PAGINE, type Lingua } from "./lingue";
 
 /**
  * Destinazioni del sito, per lingua.
@@ -28,6 +28,10 @@ export type ChiaveFutura =
   | "statuto"
   | "cariche"
   | "directory"
+  | "modelli"
+  | "altezze"
+  | "numeri"
+  | "domande"
   | "colophon"
   | "normeAutori"
   | "codiceEtico"
@@ -60,6 +64,10 @@ const IT: Rotte = {
   statuto: { href: "/statuto", pronta: true },
   cariche: { href: "/cariche-sociali", pronta: true },
   directory: { href: "/directory", pronta: true },
+  modelli: { href: PAGINE.modelli.it, pronta: true },
+  altezze: { href: PAGINE.altezze.it, pronta: true },
+  numeri: { href: PAGINE.numeri.it, pronta: true },
+  domande: { href: PAGINE.domande.it, pronta: true },
   colophon: { href: "/rivista/colophon", pronta: true },
   normeAutori: { href: "/rivista/norme-per-autori", pronta: true },
   codiceEtico: { href: "/codice-etico", pronta: false },
@@ -77,6 +85,10 @@ const EN: Rotte = {
   statuto: { href: "/en/statute", pronta: true },
   cariche: { href: "/en/board", pronta: true },
   directory: { href: "/en/directory", pronta: true },
+  modelli: { href: PAGINE.modelli.en, pronta: true },
+  altezze: { href: PAGINE.altezze.en, pronta: true },
+  numeri: { href: PAGINE.numeri.en, pronta: true },
+  domande: { href: PAGINE.domande.en, pronta: true },
   colophon: { href: "/en/journal/colophon", pronta: true },
   normeAutori: { href: "/en/journal/author-guidelines", pronta: true },
   codiceEtico: { href: "/en/code-of-ethics", pronta: false },
