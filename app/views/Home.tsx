@@ -296,6 +296,15 @@ export async function Home({ lingua }: { lingua: Lingua }) {
             ))}
           </div>
 
+          <ul className="au-prova">
+            {(lingua === "it"
+              ? [["altezze", "Quanto sono alti accanto a te?", "Metti la tua altezza e mettiti in fila con i robot veri."], ["modelli", "Mettine quattro a confronto", "Altezza, peso, prezzo: ogni dato con la sua fonte."], ["numeri", "Il settore in cifre", "Paesi, misure e prezzi, sempre aggiornati e da scaricare."]] as const
+              : [["altezze", "How tall are they next to you?", "Enter your height and line up with real robots."], ["modelli", "Compare up to four", "Height, weight, price: every figure with its source."], ["numeri", "The industry in figures", "Countries, sizes and prices, always current and free to download."]] as const
+            ).map(([k, titolo, testo]) => (
+              <li key={k}><a href={PAGINE[k][lingua]}><strong>{titolo}</strong><span>{testo}</span></a></li>
+            ))}
+          </ul>
+
           <div className="au-soc-piede">
             <span className="au-soc-nota">{SOCIETA_TESTI.nota}</span>
             <Link className="btn btn-sm btn-linea" href={ROTTE.directory.href} prefetch>

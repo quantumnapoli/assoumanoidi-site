@@ -1,9 +1,11 @@
 import { haScheda, inLingua, type Modello } from "../dati";
 import { PAGINE, altra, type Lingua } from "../lingue";
-import { rotte } from "../rotte";
-import { testi } from "../testi";
-import { Nav } from "../components/Nav";
-import { Piede } from "../components/Piede";
+import { fmt, lab, MAX_CONFRONTO, norm, NATURE, SPECS, STATI, TIPI } from "../modelli-comuni";
+import { Guscio } from "../components/Guscio";
+import { Sagoma, type TipoSagoma } from "../components/Sagoma";
+import { TabellaModelli, type VoceModello } from "../components/TabellaModelli";
+import { intero } from "../osservatorio";
+import { nomePaese } from "../societa-en";
 import { briciole, jsonLd, SITO } from "../seo";
 
 /**
@@ -11,39 +13,15 @@ import { briciole, jsonLd, SITO } from "../seo";
  * ogni valore ha una fonte; un dato mancante si mostra come «—», mai stimato.
  */
 
-const SPECS = [
-  { key: "height_cm", it: "Altezza", en: "Height", unit: "cm" },
-  { key: "weight_kg", it: "Peso", en: "Weight", unit: "kg" },
-  { key: "dof", it: "Gradi di libertà", en: "Degrees of freedom", unit: "" },
-  { key: "payload_kg", it: "Carico utile", en: "Payload", unit: "kg" },
-  { key: "battery_h", it: "Autonomia", en: "Battery life", unit: "h" },
-  { key: "speed_ms", it: "Velocità massima", en: "Top speed", unit: "m/s" },
-] as const;
-
-const STATI: Record<string, { it: string; en: string }> = {
-  "in vendita": { it: "In vendita", en: "On sale" }, "pre-ordine": { it: "Pre-ordine", en: "Pre-order" },
-  pilota: { it: "In pilota", en: "Pilot" }, prototipo: { it: "Prototipo", en: "Prototype" },
-  annunciato: { it: "Annunciato", en: "Announced" }, ritirato: { it: "Ritirato", en: "Discontinued" },
-};
-const TIPI: Record<string, { it: string; en: string }> = {
-  umanoide: { it: "Umanoide", en: "Humanoid" }, "umanoide su ruote": { it: "Umanoide su ruote", en: "Wheeled humanoid" },
-  "parte superiore": { it: "Solo busto", en: "Upper body" }, mano: { it: "Mano robotica", en: "Robotic hand" }, altro: { it: "Altro", en: "Other" },
-};
-const NATURE: Record<string, { it: string; en: string }> = {
-  dichiarato: { it: "dichiarato dal produttore", en: "manufacturer's claim" },
-  "test indipendente": { it: "test indipendente", en: "independent test" }, dimostrato: { it: "dimostrato", en: "demonstrated" },
-};
-
-export const MAX_CONFRONTO = 4;
+export { MAX_CONFRONTO };
 
 const T = {
   it: {
     articolo: "AssoUmanoidi — Modelli", soprattitolo: "Modelli", titolo: "di umanoidi.",
     intro: "I robot umanoidi delle aziende della directory, con le schede tecniche. Ogni dato ha la sua fonte; quando manca resta vuoto.",
     modelli: "modelli", conSchede: "con scheda tecnica", inVendita: "in vendita",
-    cerca: "Cerca modello o azienda", stato: "Tutti gli stati", tipo: "Tutti i tipi", filtra: "Filtra", azzera: "Azzera",
-    modello: "Modello", azienda: "Azienda", statoCol: "Stato", prezzo: "Prezzo", anno: "Anno", confronta: "Confronta i selezionati",
-    aiuto: `Seleziona da 2 a ${MAX_CONFRONTO} modelli con scheda e premi «Confronta».`, inPrep: "scheda in preparazione", vuoto: "Nessun modello con questi filtri.",
+    azienda: "Azienda", statoCol: "Stato", prezzo: "Prezzo", anno: "Anno",
+    altezze: "Quanto sono alti accanto a te? →", accanto: "Accanto a una persona di 170 cm", simili: "Alti più o meno uguale", stessa: "Altri modelli di", confrontali: "Confrontali fianco a fianco",
     indietro: "← Tutti i modelli", fonti: "Fonti", verificato: "Dati verificati sulla fonte del produttore o su due fonti concordi.",
     parziale: "Dati parziali: in corso di verifica.", aggiornato: "Scheda aggiornata il", sitoAzienda: "Sito dell'azienda",
     confronto: "Confronto", confrontoTitolo: "fra modelli.", pochi: `Scegli da 2 a ${MAX_CONFRONTO} modelli dall'elenco.`, tipoCol: "Tipo",
@@ -53,9 +31,8 @@ const T = {
     articolo: "AssoUmanoidi — Models", soprattitolo: "Humanoid", titolo: "models.",
     intro: "The humanoid robots of the companies in our directory, with their specs. Every figure has a source; when missing, it stays blank.",
     modelli: "models", conSchede: "with specs", inVendita: "on sale",
-    cerca: "Search model or company", stato: "All statuses", tipo: "All types", filtra: "Filter", azzera: "Reset",
-    modello: "Model", azienda: "Company", statoCol: "Status", prezzo: "Price", anno: "Year", confronta: "Compare selected",
-    aiuto: `Select 2 to ${MAX_CONFRONTO} models with specs and press “Compare”.`, inPrep: "specs in preparation", vuoto: "No models match these filters.",
+    azienda: "Company", statoCol: "Status", prezzo: "Price", anno: "Year",
+    altezze: "How tall are they next to you? →", accanto: "Next to a 170 cm person", simili: "About the same height", stessa: "More models by", confrontali: "Compare them side by side",
     indietro: "← All models", fonti: "Sources", verificato: "Figures checked against the manufacturer or two matching sources.",
     parziale: "Partial figures: being verified.", aggiornato: "Specs updated on", sitoAzienda: "Company website",
     confronto: "Compare", confrontoTitolo: "humanoid models.", pochi: `Pick 2 to ${MAX_CONFRONTO} models from the list.`, tipoCol: "Type",
@@ -63,9 +40,6 @@ const T = {
   },
 } as const;
 
-const fmt = (v: number | null, unit: string, l: Lingua) =>
-  v === null ? "—" : `${v.toLocaleString(l === "it" ? "it-IT" : "en-GB", { maximumFractionDigits: 2 })}${unit ? ` ${unit}` : ""}`;
-const lab = (m: Record<string, { it: string; en: string }>, k: string | null, l: Lingua) => (k ? m[k]?.[l] ?? k : "—");
 /**
  * Descrizione per motori di ricerca e anteprime: quella della scheda nella lingua della pagina (mai l'altra lingua:
  * una pagina inglese con la descrizione in italiano esce male su Google, Bing e Brave), completata con i dati
@@ -88,41 +62,29 @@ export function descrizioneModello(m: Modello, lingua: Lingua): string {
   return taglia(pezzi.filter(Boolean).join(" "), 200);
 }
 const taglia = (t: string, n: number) => (t.length <= n ? t : t.slice(0, t.lastIndexOf(" ", n - 1)).replace(/[,;:]$/, "") + "…");
-const norm = (s: string) => s.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
-function Guscio({ lingua, altraLingua, children }: { lingua: Lingua; altraLingua: string; children: React.ReactNode }) {
-  const { NAV, NAV_TESTI } = testi(lingua);
-  const ROTTE = rotte(lingua);
-  return (
-    <>
-      <Nav sottopagina lingua={lingua} voci={NAV(ROTTE)} testi={NAV_TESTI} aderisci={ROTTE.aderisci} altraLingua={altraLingua} />
-      {children}
-      <Piede lingua={lingua} />
-    </>
-  );
-}
-
-export type Filtri = { q?: string; stato?: string; tipo?: string };
-
-export function Modelli({ voci, lingua, filtri }: { voci: Modello[]; lingua: Lingua; filtri: Filtri }) {
+export function Modelli({ voci, lingua }: { voci: Modello[]; lingua: Lingua }) {
   const t = T[lingua];
   const base = PAGINE.modelli[lingua];
-  const q = norm((filtri.q ?? "").trim());
-  const stato = filtri.stato && STATI[filtri.stato] ? filtri.stato : "";
-  const tipo = filtri.tipo && TIPI[filtri.tipo] ? filtri.tipo : "";
-  const mostrati = voci
-    .filter((m) => (!stato || m.status === stato) && (!tipo || m.kind === tipo) && (!q || norm(`${m.name} ${m.company.name}`).includes(q)))
-    // prima le schede con dati, poi le altre; in ordine di azienda
-    .sort((a, b) => Number(haScheda(b)) - Number(haScheda(a)) || a.company.name.localeCompare(b.company.name, "it") || a.name.localeCompare(b.name, "it"));
-  const qs = new URLSearchParams(Object.entries({ q: filtri.q ?? "", stato, tipo }).filter(([, v]) => v)).toString();
+  // prima le schede con dati, poi le altre; in ordine di azienda. Al browser vanno solo i campi della tabella
+  const righe = [...voci]
+    .sort((a, b) => Number(haScheda(b)) - Number(haScheda(a)) || a.company.name.localeCompare(b.company.name, "it") || a.name.localeCompare(b.name, "it"))
+    .map((m): VoceModello => ({
+      slug: m.slug, name: m.name, kind: m.kind, status: m.status, year: m.year, azienda: m.company.name, scheda: haScheda(m), prezzo: m.price?.text ?? null,
+      paese: (m.company.country ?? "").split(" / ").filter(Boolean).map((c) => nomePaese(c, lingua)).join(" "),
+      specs: { height_cm: m.specs.height_cm, weight_kg: m.specs.weight_kg, dof: m.specs.dof },
+    }));
   return (
-    <Guscio lingua={lingua} altraLingua={`${PAGINE.modelli[altra(lingua)]}${qs ? `?${qs}` : ""}`}>
+    <Guscio lingua={lingua} altraLingua={PAGINE.modelli[altra(lingua)]}>
       <main className="au-pagina au-mod">
         <header className="au-pag-testa">
           <div className="art">{t.articolo}</div>
           <h1>{t.soprattitolo}{" "}<br /><span className="h">{t.titolo}</span></h1>
           <div className="au-pag-testa-in">
-            <p className="au-pag-intro">{t.intro}</p>
+            <div>
+              <p className="au-pag-intro">{t.intro}</p>
+              <p className="au-mod-link"><a href={PAGINE.altezze[lingua]}>{t.altezze}</a></p>
+            </div>
             <div className="au-dir-conti">
               <div><b className="dati">{voci.length}</b><span>{t.modelli}</span></div>
               <div><b className="dati">{voci.filter(haScheda).length}</b><span>{t.conSchede}</span></div>
@@ -131,38 +93,7 @@ export function Modelli({ voci, lingua, filtri }: { voci: Modello[]; lingua: Lin
           </div>
         </header>
         <section className="au-pag-corpo">
-          <form className="au-mod-filtri" action={base}>
-            <input type="search" name="q" defaultValue={filtri.q ?? ""} placeholder={t.cerca} aria-label={t.cerca} />
-            <select name="stato" defaultValue={stato} aria-label={t.statoCol}><option value="">{t.stato}</option>{Object.entries(STATI).map(([k, v]) => <option key={k} value={k}>{v[lingua]}</option>)}</select>
-            <select name="tipo" defaultValue={tipo} aria-label={t.tipoCol}><option value="">{t.tipo}</option>{Object.entries(TIPI).map(([k, v]) => <option key={k} value={k}>{v[lingua]}</option>)}</select>
-            <button>{t.filtra}</button>
-            {qs && <a href={base}>{t.azzera}</a>}
-          </form>
-          <form action={`${base}/${lingua === "it" ? "confronto" : "compare"}`}>
-            <p className="au-mod-aiuto">{t.aiuto} <button className="au-mod-confronta">{t.confronta}</button></p>
-            <div className="au-mod-tabella">
-              <table>
-                <thead><tr><th aria-label={t.confronta}></th><th>{t.modello}</th><th>{t.azienda}</th><th>{t.statoCol}</th>
-                  {SPECS.slice(0, 3).map((s) => <th key={s.key}>{s[lingua]}</th>)}<th>{t.prezzo}</th></tr></thead>
-                <tbody>
-                  {mostrati.length ? mostrati.map((m) => {
-                    const scheda = haScheda(m);
-                    return (
-                      <tr key={m.slug} className={scheda ? "" : "vuota"}>
-                        <td>{scheda && <input type="checkbox" name="m" value={m.slug} aria-label={`${t.confronta}: ${m.name}`} />}</td>
-                        <td>{scheda ? <a href={`${base}/${m.slug}`}><strong>{m.name}</strong></a> : <strong>{m.name}</strong>}
-                          {!scheda && <span className="au-mod-prep">{t.inPrep}</span>}</td>
-                        <td>{m.company.name}</td>
-                        <td>{lab(STATI, m.status, lingua)}</td>
-                        {SPECS.slice(0, 3).map((s) => <td key={s.key} className="au-mod-num">{fmt(m.specs[s.key], s.unit, lingua)}</td>)}
-                        <td className="au-mod-num">{m.price?.text ?? "—"}</td>
-                      </tr>
-                    );
-                  }) : <tr><td colSpan={8}>{t.vuoto}</td></tr>}
-                </tbody>
-              </table>
-            </div>
-          </form>
+          <TabellaModelli voci={righe} lingua={lingua} base={base} />
           <p className="au-mod-nota">{t.nota}</p>
         </section>
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({
@@ -192,15 +123,44 @@ function Fonti({ m, lingua }: { m: Modello; lingua: Lingua }) {
   );
 }
 
-export function ModelloPagina({ m, lingua }: { m: Modello; lingua: Lingua }) {
+/** Modelli vicini: quelli interi con l'altezza più prossima (di altre aziende) e gli altri della stessa azienda. */
+function Vicini({ m, tutti, lingua }: { m: Modello; tutti: Modello[]; lingua: Lingua }) {
   const t = T[lingua];
+  const base = PAGINE.modelli[lingua];
+  const altri = tutti.filter((x) => haScheda(x) && x.slug !== m.slug);
+  const h = m.specs.height_cm;
+  const simili = h && intero(m)
+    ? altri.filter((x) => intero(x) && x.specs.height_cm && x.company.slug !== m.company.slug && Math.abs(x.specs.height_cm - h) <= 10)
+        .sort((a, b) => Number(b.kind === m.kind) - Number(a.kind === m.kind) || Math.abs(a.specs.height_cm! - h) - Math.abs(b.specs.height_cm! - h)).slice(0, 3)
+    : [];
+  const stessa = altri.filter((x) => x.company.slug === m.company.slug).slice(0, 6);
+  const card = (x: Modello) => (
+    <li key={x.slug}><a href={`${base}/${x.slug}`}><strong>{x.name}</strong><span>{x.company.name}</span><em className="dati">{[fmt(x.specs.height_cm, "cm", lingua), fmt(x.specs.weight_kg, "kg", lingua)].filter((v) => v !== "—").join(" · ") || lab(TIPI, x.kind, lingua)}</em></a></li>
+  );
+  return (
+    <>
+      {simili.length > 0 && (
+        <>
+          <h2>{t.simili}</h2>
+          <ul className="au-vicini">{simili.map(card)}</ul>
+          <p className="au-mod-link"><a href={`${base}/${lingua === "it" ? "confronto" : "compare"}?${[m, ...simili].map((x) => `m=${encodeURIComponent(x.slug)}`).join("&")}`}>{t.confrontali} →</a></p>
+        </>
+      )}
+      {stessa.length > 0 && <><h2>{t.stessa} {m.company.name}</h2><ul className="au-vicini">{stessa.map(card)}</ul></>}
+    </>
+  );
+}
+
+export function ModelloPagina({ m, tutti, lingua }: { m: Modello; tutti: Modello[]; lingua: Lingua }) {
+  const t = T[lingua];
+  const alto = intero(m) ? m.specs.height_cm : null;
   const descr = inLingua(m.description, lingua);
   return (
     <Guscio lingua={lingua} altraLingua={`${PAGINE.modelli[altra(lingua)]}/${m.slug}`}>
       <main className="au-pagina au-mod">
         <header className="au-pag-testa">
           <a className="au-prod-indietro" href={PAGINE.modelli[lingua]}>{t.indietro}</a>
-          <div className="art">{[m.company.name, m.company.country].filter(Boolean).join(" · ")}</div>
+          <div className="art">{[m.company.name, (m.company.country ?? "").split(" / ").filter(Boolean).map((c) => nomePaese(c, lingua)).join(" / ")].filter(Boolean).join(" · ")}</div>
           <h1>{m.name}</h1>
           <p className="au-lib-tag">{[lab(TIPI, m.kind, lingua), lab(STATI, m.status, lingua), m.year].filter((x) => x && x !== "—").join(" · ")}</p>
         </header>
@@ -211,6 +171,16 @@ export function ModelloPagina({ m, lingua }: { m: Modello; lingua: Lingua }) {
             <div><dt>{t.prezzo}</dt><dd>{m.price?.text ?? "—"}</dd></div>
             <div><dt>{t.anno}</dt><dd>{m.year ?? "—"}</dd></div>
           </dl>
+          {alto && (
+            <figure className="au-fianco">
+              <div style={{ "--tetto": Math.max(alto, 170) } as React.CSSProperties}>
+                <span><Sagoma tipo="persona" altezza={`${(170 / Math.max(alto, 170)) * 100}%`} /><em className="dati">170 cm</em></span>
+                <span><Sagoma tipo={m.kind as TipoSagoma} altezza={`${(alto / Math.max(alto, 170)) * 100}%`} /><em className="dati">{fmt(alto, "cm", lingua)}</em></span>
+              </div>
+              <figcaption>{t.accanto}. <a href={PAGINE.altezze[lingua]}>{t.altezze}</a></figcaption>
+            </figure>
+          )}
+          <Vicini m={m} tutti={tutti} lingua={lingua} />
           <Fonti m={m} lingua={lingua} />
           {m.company.website && <p><a href={m.company.website} target="_blank" rel="noopener noreferrer">{t.sitoAzienda} ↗</a></p>}
           {m.updated && <p className="au-mod-nota">{t.aggiornato} {new Date(m.updated).toLocaleDateString(lingua === "it" ? "it-IT" : "en-GB", { timeZone: "Europe/Rome" })}</p>}

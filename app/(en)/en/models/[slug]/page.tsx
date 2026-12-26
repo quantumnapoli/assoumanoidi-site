@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { haScheda, modelli, modello } from "../../../../dati";
 import { PAGINE } from "../../../../lingue";
 import { descrizioneModello, ModelloPagina } from "../../../../views/Modelli";
-import { social } from "../../../../seo";
+import { SITO, social } from "../../../../seo";
 
 export const revalidate = 300;
 export const dynamicParams = true;
@@ -20,11 +20,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: `${m.name} (${m.company.name}) — specs — AssoUmanoidi`,
     description: descrizioneModello(m, "en"),
     alternates: { canonical: en, languages: { it, en, "x-default": it } },
-  }, { lingua: "en" });
+  }, { lingua: "en", immagine: `${SITO}/og/modello-en/${m.slug}` });
 }
 
 export default async function Pagina({ params }: { params: Promise<{ slug: string }> }) {
   const m = await modello((await params).slug);
   if (!m) notFound();
-  return <ModelloPagina m={m} lingua="en" />;
+  return <ModelloPagina m={m} tutti={await modelli()} lingua="en" />;
 }

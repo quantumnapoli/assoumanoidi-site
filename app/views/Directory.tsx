@@ -1,5 +1,7 @@
-import { conti, produttori } from "../dati";
-import { vista } from "../societa-en";
+import { conti, haScheda, modelli, produttori } from "../dati";
+import { norm } from "../modelli-comuni";
+import { MINIMO_PAESE, pagPaese, perPaese } from "../osservatorio";
+import { nomePaese, vista } from "../societa-en";
 import { PAGINE, altra, type Lingua } from "../lingue";
 import { rotte } from "../rotte";
 import { testi } from "../testi";
@@ -11,7 +13,8 @@ import { jsonLd, SITO } from "../seo";
 export async function Directory({ lingua }: { lingua: Lingua }) {
   const { DIRECTORY, SOCIETA_TESTI, NAV, NAV_TESTI } = testi(lingua);
   const ROTTE = rotte(lingua);
-  const { lista } = await produttori();
+  const [{ lista }, mod] = await Promise.all([produttori(), modelli()]);
+  const schede = Object.fromEntries(mod.filter(haScheda).map((m) => [`${m.company.slug}|${norm(m.name)}`, m.slug]));
   const righe = lista.map((s) => vista(s, lingua));
   const SOCIETA_CONTI = conti(lista);
 
@@ -57,7 +60,11 @@ export async function Directory({ lingua }: { lingua: Lingua }) {
         </header>
 
         <section className="au-pag-corpo">
-          <Elenco righe={righe} t={DIRECTORY} lingua={lingua} base={PAGINE.directory[lingua]} />
+          <Elenco righe={righe} t={DIRECTORY} lingua={lingua} base={PAGINE.directory[lingua]} schede={schede} baseModelli={PAGINE.modelli[lingua]} />
+          <nav className="au-paesi" aria-label={lingua === "it" ? "Costruttori per paese" : "Builders by country"}>
+            <h2>{lingua === "it" ? "Costruttori per paese" : "Builders by country"}</h2>
+            <ul>{perPaese(lista).filter((p) => p.aziende.length >= MINIMO_PAESE).map((p) => <li key={p.paese}><a href={pagPaese(p.paese, lingua)}>{nomePaese(p.paese, lingua)} <span className="dati">{p.aziende.length}</span></a></li>)}</ul>
+          </nav>
           <p className="au-dir-legenda">{DIRECTORY.legenda}</p>
           <p className="au-dir-legenda">{SOCIETA_TESTI.nota}</p>
         </section>

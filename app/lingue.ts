@@ -19,6 +19,9 @@ export const PAGINE = {
   notizie: { it: "/notizie", en: "/en/news" },
   libri: { it: "/libri", en: "/en/books" },
   modelli: { it: "/modelli", en: "/en/models" },
+  altezze: { it: "/modelli/a-grandezza-naturale", en: "/en/models/life-size" },
+  numeri: { it: "/numeri", en: "/en/facts" },
+  domande: { it: "/domande", en: "/en/faq" },
 } as const;
 
 export type Pagina = keyof typeof PAGINE;

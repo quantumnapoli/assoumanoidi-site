@@ -1,8 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { DIRECTORY } from "../contenuti";
 import type { RigaDirectory } from "../societa-en";
+import { norm } from "../modelli-comuni";
 import { MappaAziende } from "./MappaAziende";
 
 /**
@@ -20,12 +21,17 @@ export function Elenco({
   t,
   lingua,
   base,
+  schede,
+  baseModelli,
 }: {
   righe: RigaDirectory[];
   t: typeof DIRECTORY;
   lingua: string;
   /** indirizzo della directory nella lingua della pagina: la scheda è `${base}/${slug}` */
   base: string;
+  /** `azienda|modello` normalizzati → slug della scheda tecnica */
+  schede: Record<string, string>;
+  baseModelli: string;
 }) {
   const unici = (campo: (s: RigaDirectory) => string) =>
     Array.from(new Set(righe.map(campo))).sort((a, b) => a.localeCompare(b, lingua));
@@ -36,6 +42,16 @@ export function Elenco({
   const [tipo, setTipo] = useState(TUTTE);
   const [paese, setPaese] = useState<string | null>(null);
 
+  const [tutte, setTutte] = useState(false);
+
+  // la ricerca del sito porta qui con ?q=nome dell'azienda: si scende subito al risultato
+  useEffect(() => {
+    const q = new URLSearchParams(location.search).get("q");
+    if (!q) return;
+    setCerca(q);
+    requestAnimationFrame(() => document.querySelector(".au-dir-attrezzi")?.scrollIntoView({ block: "start" }));
+  }, []);
+
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const aree = useMemo(() => unici((s) => s.area), [righe]);
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -44,17 +60,14 @@ export function Elenco({
   const tipi = useMemo(() => unici((s) => s.tipo), [righe]);
 
   const filtrate = useMemo(() => {
-    const q = cerca.trim().toLowerCase();
+    const q = norm(cerca.trim());
     const trovate = righe.filter((s) => {
       if (area !== TUTTE && s.area !== area) return false;
       if (stadio !== TUTTE && s.stadio !== stadio) return false;
       if (tipo !== TUTTE && s.tipo !== tipo) return false;
       if (paese && !s.paeseIt.includes(paese)) return false;
       if (!q) return true;
-      return [s.nome, s.paese, s.area, s.tipo, s.stadio, ...s.modelli, ...s.usi]
-        .join(" ")
-        .toLowerCase()
-        .includes(q);
+      return norm([s.nome, s.paese, s.area, s.tipo, s.stadio, ...s.modelli, ...s.usi].join(" ")).includes(q);
     });
     // chi ha il premium in corso sta in cima, in ordine alfabetico; gli altri seguono nell'ordine di prima (già alfabetico)
     const premium = trovate.filter((s) => s.premium).sort((a, b) => a.nome.localeCompare(b.nome, "it", { sensitivity: "base" }));
@@ -62,6 +75,8 @@ export function Elenco({
   }, [righe, cerca, area, stadio, tipo, paese]);
 
   const filtrato = area !== TUTTE || stadio !== TUTTE || tipo !== TUTTE || cerca.trim() !== "" || !!paese;
+  // le righe oltre le prime 40 restano nell'HTML, solo nascoste: la pagina intera sul telefono era lunga 80 schermate
+  const limite = tutte || filtrato ? Infinity : 40;
 
   return (
     <>
@@ -145,6 +160,7 @@ export function Elenco({
             <li
               className={`au-dir-riga${s.sulMercato ? " mercato" : ""}${s.premium ? " premium" : ""}`}
               key={s.nome}
+              hidden={i >= limite}
             >
               <span className="au-dir-num dati" aria-hidden="true">
                 {String(i + 1).padStart(2, "0")}
@@ -186,7 +202,12 @@ export function Elenco({
 
               <div className="au-dir-campo">
                 <em>{t.colonne.modelli}</em>
-                <span>{s.modelli.length ? s.modelli.join(", ") : "—"}</span>
+                <span>
+                  {s.modelli.length ? s.modelli.map((m, j) => {
+                    const scheda = schede[`${s.slug}|${norm(m)}`];
+                    return <span key={m}>{j > 0 && ", "}{scheda ? <a className="au-dir-modello" href={`${baseModelli}/${scheda}`}>{m}</a> : m}</span>;
+                  }) : "—"}
+                </span>
               </div>
 
               <div className="au-dir-campo">
@@ -220,6 +241,13 @@ export function Elenco({
         </ul>
       ) : (
         <p className="au-dir-vuoto">{t.vuoto}</p>
+      )}
+      {filtrate.length > limite && (
+        <p className="au-altri">
+          <button type="button" className="btn btn-lg btn-linea" onClick={() => setTutte(true)}>
+            {lingua === "it" ? `Mostra tutti (altri ${filtrate.length - limite})` : `Show all (${filtrate.length - limite} more)`}
+          </button>
+        </p>
       )}
     </>
   );

@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
-import { haScheda, libriPubblici, modelli, notizie, produttoriPremium } from "./dati";
+import { haScheda, libriPubblici, modelli, notizie, produttori, produttoriPremium } from "./dati";
+import { MINIMO_PAESE, pagPaese, perPaese } from "./osservatorio";
 import { PAGINE, type Pagina } from "./lingue";
 
 const SITO = "https://assoumanoidi.it";
@@ -20,5 +21,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const schede = (await produttoriPremium()).flatMap((p) => coppia(`${PAGINE.directory.it}/${p.slug}`, `${PAGINE.directory.en}/${p.slug}`));
   const news = (await notizie(50)).flatMap((n) => coppia(`${PAGINE.notizie.it}/${n.slug}`, `${PAGINE.notizie.en}/${n.slug}`, n.date));
   const mod = (await modelli()).filter(haScheda).flatMap((m) => coppia(`${PAGINE.modelli.it}/${m.slug}`, `${PAGINE.modelli.en}/${m.slug}`, m.updated ?? undefined));
-  return [...pagine, ...schede, ...news, ...mod];
+  const paesi = perPaese((await produttori()).lista).filter((p) => p.aziende.length >= MINIMO_PAESE).flatMap((p) => coppia(pagPaese(p.paese, "it"), pagPaese(p.paese, "en")));
+  return [...pagine, ...paesi, ...schede, ...news, ...mod];
 }

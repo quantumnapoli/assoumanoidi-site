@@ -31,7 +31,17 @@ export const NAV = (r: Rotte): VoceNav[] => [
       { testo: "Cariche sociali", href: r.cariche.href },
     ],
   },
-  { testo: "Directory", href: r.directory.href },
+  {
+    testo: "Directory",
+    href: r.directory.href,
+    sotto: [
+      { testo: "Costruttori", href: r.directory.href },
+      { testo: "Modelli e confronto", href: r.modelli.href },
+      { testo: "A grandezza naturale", href: r.altezze.href },
+      { testo: "I numeri del settore", href: r.numeri.href },
+      { testo: "Domande frequenti", href: r.domande.href },
+    ],
+  },
   { testo: "Etica", href: r.etica },
   { testo: "Carta", href: r.carta },
   { testo: "Anagrafe", href: r.anagrafe },
@@ -49,6 +59,7 @@ export const NAV = (r: Rotte): VoceNav[] => [
 
 /** Stringhe della barra di navigazione (componente client: arrivano come props). */
 export const NAV_TESTI = {
+  cerca: "Cerca nel sito",
   home: "AssoUmanoidi — home",
   inizio: "AssoUmanoidi — inizio pagina",
   aderisci: "Aderisci",
@@ -517,6 +528,16 @@ export const PIEDE = {
         { testo: "Cariche sociali", chiave: "cariche" as ChiaveFutura },
         { testo: "Codice etico", chiave: "codiceEtico" as ChiaveFutura },
         { testo: "Consiglio scientifico", chiave: "consiglioScientifico" as ChiaveFutura },
+      ],
+    },
+    {
+      titolo: "Osservatorio",
+      voci: [
+        { testo: "Costruttori", chiave: "directory" as ChiaveFutura },
+        { testo: "Modelli e confronto", chiave: "modelli" as ChiaveFutura },
+        { testo: "A grandezza naturale", chiave: "altezze" as ChiaveFutura },
+        { testo: "I numeri del settore", chiave: "numeri" as ChiaveFutura },
+        { testo: "Domande frequenti", chiave: "domande" as ChiaveFutura },
       ],
     },
     {
