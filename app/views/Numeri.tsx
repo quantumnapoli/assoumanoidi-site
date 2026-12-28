@@ -1,8 +1,9 @@
 import { conti, haScheda, modelli, produttori } from "../dati";
 import { PAGINE, altra, type Lingua } from "../lingue";
-import { conMisura, conta, mediana, MINIMO_PAESE, oggi, pagPaese, perPaese, prezziUsd } from "../osservatorio";
+import { conMisura, conta, mediana, MINIMO_PAESE, giorno, oggi, pagPaese, perPaese, conPrezzo } from "../osservatorio";
 import { nomePaese, vista } from "../societa-en";
-import { prezzo } from "../modelli-comuni";
+import { cambio } from "../cambio";
+import { prezzo, prezzoFonte } from "../modelli-comuni";
 import { Condividi } from "../components/Condividi";
 import { Guscio, Testa } from "../components/Guscio";
 import { ID, jsonLd, SITO } from "../seo";
@@ -30,11 +31,11 @@ function Barre({ voci, totale, lingua }: { voci: Voce[]; totale: number; lingua:
 
 export async function Numeri({ lingua }: { lingua: Lingua }) {
   const it = lingua === "it";
-  const [{ lista }, tutti] = await Promise.all([produttori(), modelli()]);
+  const [{ lista }, tutti, cb] = await Promise.all([produttori(), modelli(), cambio()]);
   const c = conti(lista);
   const paesi = perPaese(lista);
   const righe = lista.map((p) => vista(p, lingua));
-  const alti = conMisura(tutti, "height_cm"), pesi = conMisura(tutti, "weight_kg"), prezzi = prezziUsd(tutti);
+  const alti = conMisura(tutti, "height_cm"), pesi = conMisura(tutti, "weight_kg"), prezzi = conPrezzo(tutti);
   const base = PAGINE.modelli[lingua];
   const n = (v: number | null) => (v == null ? "—" : v.toLocaleString(it ? "it-IT" : "en-GB", { maximumFractionDigits: 1, useGrouping: "always" }));
 
@@ -109,10 +110,10 @@ export async function Numeri({ lingua }: { lingua: Lingua }) {
             {prezzi.length > 0 && (
               <article className="largo">
                 <h2>{it ? "Quanto costano" : "What they cost"}</h2>
-                <p>{it ? `I ${prezzi.length} umanoidi interi con un prezzo pubblico in dollari, dal più economico. Prezzi come pubblicati: configurazione, tasse e spedizione possono cambiarli.` : `The ${prezzi.length} full humanoids with a public price in US dollars, cheapest first. Prices as published: configuration, taxes and shipping may change them.`}</p>
+                <p>{it ? `I ${prezzi.length} umanoidi interi con un prezzo pubblico, dal più economico. Il segno ≈ indica una cifra convertita al cambio della Banca centrale europea del ${giorno(cb.data, lingua)}. Configurazione, tasse e spedizione possono cambiarla.` : `The ${prezzi.length} full humanoids with a public price, cheapest first. The ≈ sign marks a figure converted at the European Central Bank rate of ${giorno(cb.data, lingua)}. Configuration, taxes and shipping may change it.`}</p>
                 <div className="au-mod-tabella piana"><table>
-                  <thead><tr><th>{it ? "Modello" : "Model"}</th><th>{it ? "Azienda" : "Company"}</th><th>{it ? "Prezzo in dollari" : "Price in US dollars"}</th></tr></thead>
-                  <tbody>{prezzi.map((m) => <tr key={m.slug}><td><a href={`${base}/${m.slug}`}>{m.name}</a></td><td>{m.company.name}</td><td className="au-mod-num">{prezzo(m.price, lingua)}</td></tr>)}</tbody>
+                  <thead><tr><th>{it ? "Modello" : "Model"}</th><th>{it ? "Azienda" : "Company"}</th><th>{it ? "Prezzo in euro" : "Price in euros"}</th><th className="solo-largo">{it ? "Prezzo della fonte" : "Price at source"}</th></tr></thead>
+                  <tbody>{prezzi.map((m) => <tr key={m.slug}><td><a href={`${base}/${m.slug}`}>{m.name}</a></td><td>{m.company.name}</td><td className="au-mod-num">{prezzo(m.price, lingua)}</td><td className="au-mod-num solo-largo">{prezzoFonte(m.price!, lingua)}</td></tr>)}</tbody>
                 </table></div>
               </article>
             )}

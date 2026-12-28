@@ -1998,3 +1998,5 @@
 .au-alt-sotto ul { columns: 2 300px; column-gap: 40px; }
 .au-not-corpo .au-vicini { padding: 0; margin: 16px 0; max-width: none; }
 .au-not-corpo .au-vicini a { text-decoration: none; }
+.au-mod-fonte { display: block; margin-top: 4px; font-size: 13px; font-weight: 500; color: var(--su-inchiostro-m); }
+@media (max-width: 640px) { .solo-largo { display: none; } }

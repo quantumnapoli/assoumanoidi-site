@@ -25,10 +25,10 @@ export async function GET(_: Request, { params }: { params: Promise<{ file: stri
     righe = [it ? ["nome", "paese", "area", "natura", "stadio", "modelli", "impieghi", "sito"] : ["name", "country", "area", "type", "stage", "models", "uses", "website"],
       ...lista.map((p) => vista(p, l)).map((v) => [v.nome, v.paese, v.area, v.tipo, v.stadio, v.modelli.join("; "), v.usi.join("; "), v.sito])];
   } else {
-    righe = [it ? ["modello", "azienda", "tipo", "stato", "anno", "altezza_cm", "peso_kg", "gradi_liberta", "carico_kg", "autonomia_h", "velocita_ms", "prezzo", "valuta", "scheda", "fonti"]
-      : ["model", "company", "type", "status", "year", "height_cm", "weight_kg", "dof", "payload_kg", "battery_h", "speed_ms", "price", "currency", "page", "sources"],
+    righe = [it ? ["modello", "azienda", "tipo", "stato", "anno", "altezza_cm", "peso_kg", "gradi_liberta", "carico_kg", "autonomia_h", "velocita_ms", "prezzo_eur", "prezzo_fonte", "valuta_fonte", "scheda", "fonti"]
+      : ["model", "company", "type", "status", "year", "height_cm", "weight_kg", "dof", "payload_kg", "battery_h", "speed_ms", "price_eur", "source_price", "source_currency", "page", "sources"],
       ...(await modelli()).filter(haScheda).map((m) => [m.name, m.company.name, m.kind ? lab(TIPI, m.kind, l) : null, m.status ? lab(STATI, m.status, l) : null, m.year,
-        m.specs.height_cm, m.specs.weight_kg, m.specs.dof, m.specs.payload_kg, m.specs.battery_h, m.specs.speed_ms, m.price?.value ?? null, m.price?.value ? m.price.currency : null,
+        m.specs.height_cm, m.specs.weight_kg, m.specs.dof, m.specs.payload_kg, m.specs.battery_h, m.specs.speed_ms, m.price?.eur ?? null, m.price?.value ?? null, m.price?.value ? m.price.currency : null,
         `${SITO}${PAGINE.modelli[l]}/${m.slug}`, m.sources.map((s) => s.url).join(" ")])];
   }
   // il BOM serve a Excel per leggere gli accenti

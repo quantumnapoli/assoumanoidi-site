@@ -32,16 +32,23 @@ export const fmt = (v: number | null, unit: string, l: Lingua) =>
 export const lab = (m: Record<string, { it: string; en: string }>, k: string | null, l: Lingua) => (k ? m[k]?.[l] ?? k : "—");
 export const norm = (s: string) => s.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
-/**
- * Prezzo in un formato solo, dalla cifra e dalla valuta: le fonti lo scrivono ognuna a modo suo («$20,000», «78 000 USD»,
- * «$173K»). La valuta resta quella della fonte, senza conversioni; una cifra tonda «K» si dichiara approssimata.
- */
-export function prezzo(p: { text: string; value: number | null; currency: string } | null, l: Lingua): string {
+type Prezzo = { text: string; value: number | null; currency: string; eur: number | null } | null;
+
+const cifra = (v: number, valuta: string, l: Lingua) => {
+  const n = v.toLocaleString(l === "it" ? "it-IT" : "en-GB", { maximumFractionDigits: 0, useGrouping: "always" });
+  const segno = { USD: "$", EUR: "€", CNY: "yuan" }[valuta] ?? valuta;
+  return l === "it" || segno.length > 1 ? `${n}\u00a0${segno}` : `${segno}${n}`;
+};
+/** «$173K»: la fonte stessa dà una cifra tonda. */
+const tonda = (p: NonNullable<Prezzo>) => /\dk\b/i.test(p.text);
+
+/** Prezzo in euro; «≈» quando la cifra è convertita dal cambio o la fonte la dà arrotondata. */
+export function prezzo(p: Prezzo, l: Lingua): string {
   if (!p) return "—";
-  if (p.value == null) return p.text;
-  const it = l === "it";
-  const n = p.value.toLocaleString(it ? "it-IT" : "en-GB", { maximumFractionDigits: 0, useGrouping: "always" });
-  const segno = { USD: "$", EUR: "€", CNY: "yuan" }[p.currency] ?? p.currency;
-  const cifra = it || segno.length > 1 ? `${n}\u00a0${segno}` : `${segno}${n}`;
-  return /\dk\b/i.test(p.text) ? `${it ? "circa" : "about"} ${cifra}` : cifra;
+  if (p.eur == null) return prezzoFonte(p, l);
+  return `${p.currency !== "EUR" || tonda(p) ? "≈\u00a0" : ""}${cifra(p.eur, "EUR", l)}`;
 }
+
+/** Lo stesso prezzo nella valuta della fonte, in un formato solo («$20,000», «78 000 USD» e «$173K» arrivano ognuno a modo suo). */
+export const prezzoFonte = (p: NonNullable<Prezzo>, l: Lingua): string =>
+  p.value == null ? p.text : `${tonda(p) ? "≈\u00a0" : ""}${cifra(p.value, p.currency, l)}`;

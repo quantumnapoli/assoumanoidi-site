@@ -31,13 +31,14 @@ export function conta(voci: string[]) {
   return [...m.entries()].map(([nome, n]) => ({ nome, n })).sort((a, b) => b.n - a.n);
 }
 
-/** Prezzi in dollari di umanoidi interi: le altre valute non si convertono, il cambio invecchia. */
-export const prezziUsd = (l: Modello[]) =>
-  l.filter((m) => haScheda(m) && intero(m) && m.price?.value && m.price.currency === "USD").sort((a, b) => a.price!.value! - b.price!.value!);
+/** Umanoidi interi con un prezzo pubblico, dal più economico: si confrontano in euro. */
+export const conPrezzo = (l: Modello[]) =>
+  l.filter((m) => haScheda(m) && intero(m) && m.price?.eur).sort((a, b) => a.price!.eur! - b.price!.eur!);
 
 /** Sotto questa soglia la pagina di un paese sarebbe quasi vuota: non esiste. */
 export const MINIMO_PAESE = 3;
 export const slugPaese = (it: string, l: Lingua) => slugDi(nomePaese(it, l));
 export const pagPaese = (it: string, l: Lingua) => `${l === "it" ? "/directory/paese" : "/en/directory/country"}/${slugPaese(it, l)}`;
 
-export const oggi = (l: Lingua) => new Date().toLocaleDateString(l === "it" ? "it-IT" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Rome" });
+export const giorno = (d: string | Date, l: Lingua) => new Date(d).toLocaleDateString(l === "it" ? "it-IT" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Rome" });
+export const oggi = (l: Lingua) => giorno(new Date(), l);
