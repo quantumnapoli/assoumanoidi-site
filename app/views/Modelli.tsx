@@ -1,6 +1,6 @@
 import { haScheda, inLingua, type Modello } from "../dati";
 import { PAGINE, altra, type Lingua } from "../lingue";
-import { fmt, lab, MAX_CONFRONTO, norm, NATURE, SPECS, STATI, TIPI } from "../modelli-comuni";
+import { fmt, lab, MAX_CONFRONTO, norm, NATURE, prezzo, SPECS, STATI, TIPI } from "../modelli-comuni";
 import { Guscio } from "../components/Guscio";
 import { Sagoma, type TipoSagoma } from "../components/Sagoma";
 import { TabellaModelli, type VoceModello } from "../components/TabellaModelli";
@@ -70,7 +70,7 @@ export function Modelli({ voci, lingua }: { voci: Modello[]; lingua: Lingua }) {
   const righe = [...voci]
     .sort((a, b) => Number(haScheda(b)) - Number(haScheda(a)) || a.company.name.localeCompare(b.company.name, "it") || a.name.localeCompare(b.name, "it"))
     .map((m): VoceModello => ({
-      slug: m.slug, name: m.name, kind: m.kind, status: m.status, year: m.year, azienda: m.company.name, scheda: haScheda(m), prezzo: m.price?.text ?? null,
+      slug: m.slug, name: m.name, kind: m.kind, status: m.status, year: m.year, azienda: m.company.name, scheda: haScheda(m), prezzo: m.price ? prezzo(m.price, lingua) : null,
       paese: (m.company.country ?? "").split(" / ").filter(Boolean).map((c) => nomePaese(c, lingua)).join(" "),
       specs: { height_cm: m.specs.height_cm, weight_kg: m.specs.weight_kg, dof: m.specs.dof },
     }));
@@ -168,7 +168,7 @@ export function ModelloPagina({ m, tutti, lingua }: { m: Modello; tutti: Modello
           {descr && <p lang={lingua === "en" && !m.description.en ? "it" : undefined}>{descr}</p>}
           <dl className="au-mod-scheda">
             {SPECS.map((s) => <div key={s.key}><dt>{s[lingua]}</dt><dd className="au-mod-num">{fmt(m.specs[s.key], s.unit, lingua)}</dd></div>)}
-            <div><dt>{t.prezzo}</dt><dd>{m.price?.text ?? "—"}</dd></div>
+            <div><dt>{t.prezzo}</dt><dd>{prezzo(m.price, lingua)}</dd></div>
             <div><dt>{t.anno}</dt><dd>{m.year ?? "—"}</dd></div>
           </dl>
           {alto && (
@@ -205,7 +205,7 @@ export function Confronto({ scelti, lingua }: { scelti: Modello[]; lingua: Lingu
     { k: t.statoCol, v: (m) => lab(STATI, m.status, lingua) },
     { k: t.anno, v: (m) => m.year ?? "—" },
     ...SPECS.map((s) => ({ k: s[lingua], v: (m: Modello) => fmt(m.specs[s.key], s.unit, lingua) })),
-    { k: t.prezzo, v: (m) => m.price?.text ?? "—" },
+    { k: t.prezzo, v: (m) => prezzo(m.price, lingua) },
     { k: t.fonti, v: (m) => m.sources.length },
   ];
   return (

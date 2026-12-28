@@ -2,6 +2,7 @@ import { conti, haScheda, modelli, produttori } from "../dati";
 import { PAGINE, altra, type Lingua } from "../lingue";
 import { conMisura, conta, mediana, MINIMO_PAESE, oggi, pagPaese, perPaese, prezziUsd } from "../osservatorio";
 import { nomePaese, vista } from "../societa-en";
+import { prezzo } from "../modelli-comuni";
 import { Condividi } from "../components/Condividi";
 import { Guscio, Testa } from "../components/Guscio";
 import { ID, jsonLd, SITO } from "../seo";
@@ -111,7 +112,7 @@ export async function Numeri({ lingua }: { lingua: Lingua }) {
                 <p>{it ? `I ${prezzi.length} umanoidi interi con un prezzo pubblico in dollari, dal più economico. Prezzi come pubblicati: configurazione, tasse e spedizione possono cambiarli.` : `The ${prezzi.length} full humanoids with a public price in US dollars, cheapest first. Prices as published: configuration, taxes and shipping may change them.`}</p>
                 <div className="au-mod-tabella piana"><table>
                   <thead><tr><th>{it ? "Modello" : "Model"}</th><th>{it ? "Azienda" : "Company"}</th><th>{it ? "Prezzo in dollari" : "Price in US dollars"}</th></tr></thead>
-                  <tbody>{prezzi.map((m) => <tr key={m.slug}><td><a href={`${base}/${m.slug}`}>{m.name}</a></td><td>{m.company.name}</td><td className="au-mod-num">{n(m.price!.value)} $</td></tr>)}</tbody>
+                  <tbody>{prezzi.map((m) => <tr key={m.slug}><td><a href={`${base}/${m.slug}`}>{m.name}</a></td><td>{m.company.name}</td><td className="au-mod-num">{prezzo(m.price, lingua)}</td></tr>)}</tbody>
                 </table></div>
               </article>
             )}

@@ -1,3 +1,4 @@
+import { prezzo } from "../modelli-comuni";
 import { capoversi, inLingua, type Modello, type SchedaProduttore, type SchedaPremium } from "../dati";
 import { PAGINE, type Lingua } from "../lingue";
 import { vista } from "../societa-en";
@@ -76,7 +77,7 @@ function CartaModello({ m, lingua }: { m: Modello; lingua: Lingua }) {
             {specs.map((k) => <div key={k}><dt>{t.spec[k]}</dt><dd>{num(m.specs[k]!, lingua)}<small>{UNITA[k]}</small></dd></div>)}
           </dl>
         )}
-        {m.price && <p className="au-top-prezzo">{m.price.text}</p>}
+        {m.price && <p className="au-top-prezzo">{prezzo(m.price, lingua)}</p>}
         <p className="au-top-azioni">
           <a href={`${PAGINE.modelli[lingua]}/${m.slug}`}>{t.scheda}</a>
         </p>

@@ -1,4 +1,5 @@
 import { conti, haScheda, inLingua, modelli, notizie, produttori, type Modello } from "./dati";
+import { prezzo } from "./modelli-comuni";
 import { PAGINE } from "./lingue";
 import { RILEVAZIONE } from "./societa";
 import { SITO } from "./seo";
@@ -128,7 +129,7 @@ export async function llmsCompleto(): Promise<string> {
       r.push(`### ${m.name} (${m.company.name})`, "", `Pagina: ${url(`${PAGINE.modelli.it}/${m.slug}`)}`);
       if (m.status || m.year) r.push(`Stato: ${m.status ?? "n.d."}${m.year ? ` · anno ${m.year}` : ""}`);
       if (spec.length) r.push(`Specifiche: ${spec.join(" · ")}`);
-      if (m.price?.text) r.push(`Prezzo: ${m.price.text}`);
+      if (m.price?.text) r.push(`Prezzo: ${prezzo(m.price, "it")}`);
       const d = inLingua(m.description, "it");
       if (d) r.push("", piano(d));
       if (m.sources.length) r.push("", `Fonti: ${m.sources.map((f) => f.url).join(" · ")}`);
