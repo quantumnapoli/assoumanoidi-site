@@ -1,6 +1,6 @@
 import { haScheda, inLingua, type Modello } from "../dati";
 import { PAGINE, altra, type Lingua } from "../lingue";
-import { fmt, lab, MAX_CONFRONTO, norm, NATURE, SPECS, STATI, TIPI } from "../modelli-comuni";
+import { fmt, lab, MAX_CONFRONTO, norm, NATURE, prezzo, prezzoFonte, SPECS, STATI, TIPI } from "../modelli-comuni";
 import { Guscio } from "../components/Guscio";
 import { Sagoma, type TipoSagoma } from "../components/Sagoma";
 import { TabellaModelli, type VoceModello } from "../components/TabellaModelli";
@@ -22,10 +22,10 @@ const T = {
     modelli: "modelli", conSchede: "con scheda tecnica", inVendita: "in vendita",
     azienda: "Azienda", statoCol: "Stato", prezzo: "Prezzo", anno: "Anno",
     altezze: "Quanto sono alti accanto a te? →", accanto: "Accanto a una persona di 170 cm", simili: "Alti più o meno uguale", stessa: "Altri modelli di", confrontali: "Confrontali fianco a fianco",
-    indietro: "← Tutti i modelli", fonti: "Fonti", verificato: "Dati verificati sulla fonte del produttore o su due fonti concordi.",
+    indietro: "← Tutti i modelli", fonti: "Fonti", fonte: "alla fonte", verificato: "Dati verificati sulla fonte del produttore o su due fonti concordi.",
     parziale: "Dati parziali: in corso di verifica.", aggiornato: "Scheda aggiornata il", sitoAzienda: "Sito dell'azienda",
     confronto: "Confronto", confrontoTitolo: "fra modelli.", pochi: `Scegli da 2 a ${MAX_CONFRONTO} modelli dall'elenco.`, tipoCol: "Tipo",
-    nota: "I valori sono quelli dichiarati dalle fonti indicate e possono riferirsi a versioni o configurazioni diverse: confrontali con cautela.",
+    nota: "I valori sono quelli dichiarati dalle fonti indicate e possono riferirsi a versioni o configurazioni diverse: confrontali con cautela. I prezzi con ≈ sono convertiti in euro al cambio della Banca centrale europea.",
   },
   en: {
     articolo: "AssoUmanoidi — Models", soprattitolo: "Humanoid", titolo: "models.",
@@ -33,10 +33,10 @@ const T = {
     modelli: "models", conSchede: "with specs", inVendita: "on sale",
     azienda: "Company", statoCol: "Status", prezzo: "Price", anno: "Year",
     altezze: "How tall are they next to you? →", accanto: "Next to a 170 cm person", simili: "About the same height", stessa: "More models by", confrontali: "Compare them side by side",
-    indietro: "← All models", fonti: "Sources", verificato: "Figures checked against the manufacturer or two matching sources.",
+    indietro: "← All models", fonti: "Sources", fonte: "at source", verificato: "Figures checked against the manufacturer or two matching sources.",
     parziale: "Partial figures: being verified.", aggiornato: "Specs updated on", sitoAzienda: "Company website",
     confronto: "Compare", confrontoTitolo: "humanoid models.", pochi: `Pick 2 to ${MAX_CONFRONTO} models from the list.`, tipoCol: "Type",
-    nota: "Figures are as stated by the sources listed and may refer to different versions or configurations: compare with care.",
+    nota: "Figures are as stated by the sources listed and may refer to different versions or configurations: compare with care. Prices with ≈ are converted to euros at the European Central Bank rate.",
   },
 } as const;
 
@@ -70,7 +70,7 @@ export function Modelli({ voci, lingua }: { voci: Modello[]; lingua: Lingua }) {
   const righe = [...voci]
     .sort((a, b) => Number(haScheda(b)) - Number(haScheda(a)) || a.company.name.localeCompare(b.company.name, "it") || a.name.localeCompare(b.name, "it"))
     .map((m): VoceModello => ({
-      slug: m.slug, name: m.name, kind: m.kind, status: m.status, year: m.year, azienda: m.company.name, scheda: haScheda(m), prezzo: m.price?.text ?? null,
+      slug: m.slug, name: m.name, kind: m.kind, status: m.status, year: m.year, azienda: m.company.name, scheda: haScheda(m), prezzo: m.price ? prezzo(m.price, lingua) : null,
       paese: (m.company.country ?? "").split(" / ").filter(Boolean).map((c) => nomePaese(c, lingua)).join(" "),
       specs: { height_cm: m.specs.height_cm, weight_kg: m.specs.weight_kg, dof: m.specs.dof },
     }));
@@ -168,7 +168,7 @@ export function ModelloPagina({ m, tutti, lingua }: { m: Modello; tutti: Modello
           {descr && <p lang={lingua === "en" && !m.description.en ? "it" : undefined}>{descr}</p>}
           <dl className="au-mod-scheda">
             {SPECS.map((s) => <div key={s.key}><dt>{s[lingua]}</dt><dd className="au-mod-num">{fmt(m.specs[s.key], s.unit, lingua)}</dd></div>)}
-            <div><dt>{t.prezzo}</dt><dd>{m.price?.text ?? "—"}</dd></div>
+            <div><dt>{t.prezzo}</dt><dd>{prezzo(m.price, lingua)}{m.price && m.price.currency !== "EUR" && m.price.eur != null && <small className="au-mod-fonte">{t.fonte} {prezzoFonte(m.price, lingua)}</small>}</dd></div>
             <div><dt>{t.anno}</dt><dd>{m.year ?? "—"}</dd></div>
           </dl>
           {alto && (
@@ -205,7 +205,7 @@ export function Confronto({ scelti, lingua }: { scelti: Modello[]; lingua: Lingu
     { k: t.statoCol, v: (m) => lab(STATI, m.status, lingua) },
     { k: t.anno, v: (m) => m.year ?? "—" },
     ...SPECS.map((s) => ({ k: s[lingua], v: (m: Modello) => fmt(m.specs[s.key], s.unit, lingua) })),
-    { k: t.prezzo, v: (m) => m.price?.text ?? "—" },
+    { k: t.prezzo, v: (m) => prezzo(m.price, lingua) },
     { k: t.fonti, v: (m) => m.sources.length },
   ];
   return (

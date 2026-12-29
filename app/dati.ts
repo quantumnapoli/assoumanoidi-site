@@ -1,4 +1,5 @@
 import { ESEMPIO_PREMIUM } from "./esempio-premium";
+import { cambio, inEuro } from "./cambio";
 import { SOCIETA, type Societa } from "./societa";
 
 /**
@@ -148,7 +149,7 @@ export async function produttori(): Promise<{ lista: Produttore[]; fonte: "datab
 export async function produttore(slug: string): Promise<SchedaProduttore | null> {
   const a = await leggi<ApiAzienda>(`/api/directory/${encodeURIComponent(slug)}`);
   if (!a?.slug) return null;
-  if (a.premium) return { ...daApi(a), profilo: a.profile ? daProfilo(a.profile) : null, schedeModelli: a.modelCards ?? [] };
+  if (a.premium) return { ...daApi(a), profilo: a.profile ? daProfilo(a.profile) : null, schedeModelli: await conEuro(a.modelCards ?? []) };
   return essenziale(daApi(a));
 }
 
@@ -265,7 +266,8 @@ export type Modello = {
   company: { name: string; slug: string; country: string | null; website: string | null };
   kind: string | null; status: string | null; year: number | null;
   specs: Record<"height_cm" | "weight_kg" | "dof" | "payload_kg" | "battery_h" | "speed_ms", number | null>;
-  price: { text: string; value: number | null; currency: string } | null;
+  /** `eur`: la cifra convertita al cambio BCE del giorno (vedi cambio.ts), aggiunta qui alla lettura */
+  price: { text: string; value: number | null; currency: string; eur: number | null } | null;
   description: Bilingue; sources: Fonte[]; verification: "verificato" | "parziale"; updated: string | null;
 };
 
@@ -274,10 +276,16 @@ export const haScheda = (m: Modello) => m.sources.length > 0;
 
 export async function modelli(): Promise<Modello[]> {
   const r = await leggi<{ items: Modello[] }>("/api/modelli");
-  return r?.items ?? [];
+  return conEuro(r?.items ?? []);
+}
+
+async function conEuro(l: Modello[]): Promise<Modello[]> {
+  if (!l.some((m) => m.price)) return l;
+  const c = await cambio();
+  return l.map((m) => (m.price ? { ...m, price: { ...m.price, eur: m.price.value == null ? null : inEuro(m.price.value, m.price.currency, c) } } : m));
 }
 
 export async function modello(slug: string): Promise<Modello | null> {
   const r = await leggi<Modello>(`/api/modelli/${encodeURIComponent(slug)}`);
-  return r?.slug && haScheda(r) ? r : null;
+  return r?.slug && haScheda(r) ? (await conEuro([r]))[0] : null;
 }

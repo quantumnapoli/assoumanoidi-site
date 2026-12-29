@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import { conti, haScheda, modelli, produttori } from "../dati";
 import { PAGINE, altra, type Lingua } from "../lingue";
-import { conMisura, intero, mediana, pagPaese, perPaese, prezziUsd } from "../osservatorio";
+import { conMisura, intero, mediana, pagPaese, perPaese, conPrezzo } from "../osservatorio";
+import { prezzo } from "../modelli-comuni";
 import { nomePaese } from "../societa-en";
 import { rotte } from "../rotte";
 import { Guscio, Testa } from "../components/Guscio";
@@ -16,7 +17,7 @@ async function domande(l: Lingua): Promise<Domanda[]> {
   const c = conti(lista), paesi = perPaese(lista);
   const num = (v: number) => v.toLocaleString(it ? "it-IT" : "en-GB", { useGrouping: "always" });
   const elenco = (v: string[]) => new Intl.ListFormat(l, { type: "conjunction" }).format(v);
-  const alti = conMisura(tutti, "height_cm"), pesi = conMisura(tutti, "weight_kg"), prezzi = prezziUsd(tutti);
+  const alti = conMisura(tutti, "height_cm"), pesi = conMisura(tutti, "weight_kg"), prezzi = conPrezzo(tutti);
   const italiane = paesi.find((p) => p.paese === "Italia")?.aziende ?? [];
   const vendita = tutti.filter((m) => haScheda(m) && intero(m) && m.status === "in vendita");
   const r: (Domanda | false)[] = [
@@ -34,8 +35,8 @@ async function domande(l: Lingua): Promise<Domanda[]> {
       r: it ? `Nella directory ci sono ${italiane.length} realtà italiane: ${elenco(italiane.map((p) => (p.modelli.length ? `${p.nome} (${p.modelli.join(", ")})` : p.nome)))}.` : `The directory lists ${italiane.length} Italian organisations: ${elenco(italiane.map((p) => (p.modelli.length ? `${p.nome} (${p.modelli.join(", ")})` : p.nome)))}.`,
       ...(italiane.length >= 3 ? { vai: [pagPaese("Italia", l), it ? "Costruttori in Italia" : "Builders in Italy"] as [string, string] } : {}) },
     prezzi.length > 1 && { d: it ? "Quanto costa un robot umanoide?" : "How much does a humanoid robot cost?",
-      r: it ? `Dipende molto dal modello, e la maggior parte dei costruttori non pubblica un prezzo. Fra i ${prezzi.length} umanoidi interi con un prezzo pubblico in dollari si va dai ${num(prezzi[0].price!.value!)} dollari di ${prezzi[0].name} (${prezzi[0].company.name}) ai ${num(prezzi.at(-1)!.price!.value!)} di ${prezzi.at(-1)!.name} (${prezzi.at(-1)!.company.name}). Configurazione, tasse e spedizione possono cambiare la cifra.`
-        : `It varies widely, and most builders publish no price. Among the ${prezzi.length} full humanoids with a public price in US dollars, figures range from $${num(prezzi[0].price!.value!)} for ${prezzi[0].name} (${prezzi[0].company.name}) to $${num(prezzi.at(-1)!.price!.value!)} for ${prezzi.at(-1)!.name} (${prezzi.at(-1)!.company.name}). Configuration, taxes and shipping may change the amount.`,
+      r: it ? `Dipende molto dal modello, e la maggior parte dei costruttori non pubblica un prezzo. Fra i ${prezzi.length} umanoidi interi con un prezzo pubblico si va da ${prezzo(prezzi[0].price, l)} per ${prezzi[0].name} (${prezzi[0].company.name}) a ${prezzo(prezzi.at(-1)!.price, l)} per ${prezzi.at(-1)!.name} (${prezzi.at(-1)!.company.name}). Le cifre con ≈ sono convertite in euro al cambio della Banca centrale europea; configurazione, tasse e spedizione possono cambiarle.`
+        : `It varies widely, and most builders publish no price. Among the ${prezzi.length} full humanoids with a public price, figures range from ${prezzo(prezzi[0].price, l)} for ${prezzi[0].name} (${prezzi[0].company.name}) to ${prezzo(prezzi.at(-1)!.price, l)} for ${prezzi.at(-1)!.name} (${prezzi.at(-1)!.company.name}). Figures with ≈ are converted to euros at the European Central Bank rate; configuration, taxes and shipping may change them.`,
       vai: [PAGINE.numeri[l], it ? "La tabella dei prezzi" : "The price table"] },
     vendita.length > 0 && { d: it ? "Si può già comprare un robot umanoide?" : "Can you already buy a humanoid robot?",
       r: it ? `Sì. Secondo le schede del sito risultano in vendita ${elenco(vendita.map((m) => `${m.name} (${m.company.name})`))}. Altri accettano preordini o lavorano solo in progetti pilota con aziende.` : `Yes. According to our model pages, those on sale include ${elenco(vendita.map((m) => `${m.name} (${m.company.name})`))}. Others take pre-orders or work only in pilot projects with companies.`,
